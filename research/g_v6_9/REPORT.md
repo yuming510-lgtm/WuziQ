@@ -53,6 +53,7 @@ CSV：[`results/training_metrics.csv`](results/training_metrics.csv)。所有里
 - 原始 30K 对局与样本：[`raw_selfplay_G20000_G49999.zip`](raw_selfplay_G20000_G49999.zip)（逐局 JSON 与 NPZ）；工作区展开目录为 `raw/selfplay/reference400_empty/`。
 - Google Drive V6.9 目录：[恢复快照文件夹](https://drive.google.com/drive/folders/1Tk9gkA0MwzMMB6rueZB-IpFWLVrVx6Qq)；G50K 最终恢复包：[V6.9_milestone-G50000.zip](https://drive.google.com/file/d/1aHbOEr0l99n3RW3TBCAsE-2wp-gzP9Fq/view?usp=drivesdk)。
 - G50K 快照 SHA-256：`132fff13a1c117c65a720b420c70d757a92888dffae3207e522db3fccde13e72`；回下载哈希、完整文件校验和空目录恢复均已通过。Drive 另保留最新两份滚动快照及各永久训练里程碑。
+- Drive 目录中另保留一份 G45,216 有效恢复包，历史文件名误标为 `milestone-G45216`；它不是正式里程碑，也未替换 G45,000。该包保留以免丢失有效恢复点。
 - 有关 `last_snapshot_total_cpu_seconds` 的遗留元数据：该字段仍为 0，是初始化后未更新的显示字段，不参与恢复或续训边界；权威 CPU 数值来自完整训练状态的 `705868.951` 秒及 `new_training_cpu_seconds`。恢复包内模型、优化器、回放池和随机状态均经过独立验证。
 
 测试：`python -m pytest -q tests/test_alphazero_g_v6_9.py`（3 项通过）。
