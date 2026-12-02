@@ -1,0 +1,143 @@
+{
+  "opponent_search_comparison": [
+    {
+      "configured_budget_seconds": null,
+      "dataset": "V6.8 reused historical",
+      "games": 240,
+      "mean_completed_depth": 0.0,
+      "mean_cpu_seconds_per_move": 0.001052025895343498,
+      "mean_elapsed_seconds_per_move": 0.0009007206650167521,
+      "mean_nodes_per_move": 44.14797825348284,
+      "opponent": "A",
+      "opponent_turns": 5886,
+      "timeout_fraction": 0.0
+    },
+    {
+      "configured_budget_seconds": null,
+      "dataset": "V7.1 new environment",
+      "games": 240,
+      "mean_completed_depth": 0.0,
+      "mean_cpu_seconds_per_move": 0.0009687442833019342,
+      "mean_elapsed_seconds_per_move": 0.0007802098817155569,
+      "mean_nodes_per_move": 45.954648956356735,
+      "opponent": "A",
+      "opponent_turns": 5270,
+      "timeout_fraction": 0.0
+    },
+    {
+      "configured_budget_seconds": 0.05,
+      "dataset": "V6.8 reused historical",
+      "games": 240,
+      "mean_completed_depth": 1.0017921146953406,
+      "mean_cpu_seconds_per_move": 0.04169155454002434,
+      "mean_elapsed_seconds_per_move": 0.045183818340047505,
+      "mean_nodes_per_move": 569.2120669056153,
+      "opponent": "B@50ms",
+      "opponent_turns": 1674,
+      "timeout_fraction": 1.0
+    },
+    {
+      "configured_budget_seconds": 0.05,
+      "dataset": "V7.1 new environment",
+      "games": 240,
+      "mean_completed_depth": 1.0,
+      "mean_cpu_seconds_per_move": 0.04160725139256405,
+      "mean_elapsed_seconds_per_move": 0.04523319972238115,
+      "mean_nodes_per_move": 599.9987397605545,
+      "opponent": "B@50ms",
+      "opponent_turns": 1587,
+      "timeout_fraction": 1.0
+    },
+    {
+      "configured_budget_seconds": 0.05,
+      "dataset": "V6.8 reused historical",
+      "games": 240,
+      "mean_completed_depth": 1.393572426641826,
+      "mean_cpu_seconds_per_move": 0.04213825213274364,
+      "mean_elapsed_seconds_per_move": 0.04531616493899742,
+      "mean_nodes_per_move": 288.9306008383791,
+      "opponent": "C@50ms",
+      "opponent_turns": 2147,
+      "timeout_fraction": 1.0
+    },
+    {
+      "configured_budget_seconds": 0.05,
+      "dataset": "V7.1 new environment",
+      "games": 240,
+      "mean_completed_depth": 1.4663120567375887,
+      "mean_cpu_seconds_per_move": 0.04180271850221674,
+      "mean_elapsed_seconds_per_move": 0.04524778373942876,
+      "mean_nodes_per_move": 300.2796985815603,
+      "opponent": "C@50ms",
+      "opponent_turns": 2256,
+      "timeout_fraction": 1.0
+    },
+    {
+      "configured_budget_seconds": 0.2,
+      "dataset": "V6.8 reused historical",
+      "games": 240,
+      "mean_completed_depth": 2.36514657980456,
+      "mean_cpu_seconds_per_move": 0.19137345635797995,
+      "mean_elapsed_seconds_per_move": 0.19508043403181669,
+      "mean_nodes_per_move": 1450.242019543974,
+      "opponent": "C@200ms",
+      "opponent_turns": 3070,
+      "timeout_fraction": 0.9986970684039088
+    },
+    {
+      "configured_budget_seconds": 0.2,
+      "dataset": "V7.1 new environment",
+      "games": 240,
+      "mean_completed_depth": 2.42080378250591,
+      "mean_cpu_seconds_per_move": 0.19111633744748444,
+      "mean_elapsed_seconds_per_move": 0.19494791010097207,
+      "mean_nodes_per_move": 1557.5092874029044,
+      "opponent": "C@200ms",
+      "opponent_turns": 2961,
+      "timeout_fraction": 0.9979736575481256
+    }
+  ],
+  "v6_8_preflight": {
+    "cpu_count_visible": 3,
+    "cpu_quota": "200000 100000",
+    "cpu_stat_before": "usage_usec 44177921131\nuser_usec 42812328907\nsystem_usec 1365592224\nnice_usec 0\nnr_periods 384189\nnr_throttled 97567\nthrottled_usec 8546487786\nnr_bursts 0\nburst_usec 0",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "disk_free_bytes": 9661038592,
+    "disk_total_bytes": 33770192896,
+    "memory_current_bytes": "3693699072",
+    "memory_limit_bytes": "8589934592",
+    "torch_interop_threads": 3,
+    "torch_threads": 3,
+    "torch_version": "2.15.0+cpu"
+  },
+  "v7_1_preflight": {
+    "cpu_quota": "200000 100000",
+    "cpu_stat": "usage_usec 43545393795\nuser_usec 41455094742\nsystem_usec 2090299053\nnice_usec 0\nnr_periods 477007\nnr_throttled 262\nthrottled_usec 17066719\nnr_bursts 0\nburst_usec 0",
+    "cpu_visible": 3,
+    "cuda_available": false,
+    "disk_free_bytes": 6507757568,
+    "disk_total_bytes": 33770192896,
+    "evaluation_torch_threads": 3,
+    "historical_v6_8_preflight": {
+      "cpu_count_visible": 3,
+      "cpu_quota": "200000 100000",
+      "cpu_stat_before": "usage_usec 44177921131\nuser_usec 42812328907\nsystem_usec 1365592224\nnice_usec 0\nnr_periods 384189\nnr_throttled 97567\nthrottled_usec 8546487786\nnr_bursts 0\nburst_usec 0",
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "disk_free_bytes": 9661038592,
+      "disk_total_bytes": 33770192896,
+      "memory_current_bytes": "3693699072",
+      "memory_limit_bytes": "8589934592",
+      "torch_interop_threads": 3,
+      "torch_threads": 3,
+      "torch_version": "2.15.0+cpu"
+    },
+    "memory_current_bytes": "2426392576",
+    "memory_limit_bytes": "8589934592",
+    "python": "Python 3.12.14",
+    "torch": "2.15.0+cpu",
+    "torch_interop_threads_preflight": 3,
+    "torch_threads_preflight": 3
+  }
+}

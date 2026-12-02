@@ -754,7 +754,7 @@ def report(root: str | Path = ROOT) -> dict[str, Any]:
         average = float(np.mean(values))
         stage_average[games] = average
         table.append(f"| {games:,} | " + " | ".join(f"{value:.1%}" for value in values) + f" | {average:.1%} |")
-    details = ["| G | 对手 | 胜-平-负 | 得分率 | 配对95%区间 | 黑方分 | 白方分 | G每步CPU(s) | 对手每步CPU(s) |",
+    details = ["| G | 对手 | 胜-平-负 | 得分率 | 配对95%区间 | 黑方分 | 白方分 | G每局CPU(s) | 对手每局CPU(s) |",
                "|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     for games in ALL_MODELS:
         for opponent in OPPONENTS:
@@ -783,6 +783,9 @@ def report(root: str | Path = ROOT) -> dict[str, Any]:
     latest_final = next((item for item in reversed(drive.get("snapshots", [])) if item.get("kind") == "final"), None)
     average_low = min(stage_average, key=stage_average.get)
     average_high = max(stage_average, key=stage_average.get)
+    g50_vs_g20 = {opponent: scores[(50_000, opponent)] for opponent in OPPONENTS}
+    estimate_normal = float(preflight["estimated_cpu_hours"]["normal"])
+    estimate_multiple = (new_cpu / 3600.0 / estimate_normal) if estimate_normal > 0 else float("nan")
     # Raw arrays keep the exact model-by-opponent series and color summaries auditable.
     series = {str(games): {opponent: scores[(games, opponent)]["score_rate"] for opponent in OPPONENTS}
               for games in ALL_MODELS}
@@ -810,7 +813,7 @@ def report(root: str | Path = ROOT) -> dict[str, Any]:
 
 V6.8 运行条件记录为 `{perf['v6_8_preflight'].get('cpu_quota')}` CPU 配额、PyTorch {perf['v6_8_preflight'].get('torch_version')}、CPU 构建；V7.1 预检条件为 `{perf['v7_1_preflight'].get('cpu_quota')}`，PyTorch {perf['v7_1_preflight'].get('torch')}，GPU 可用={perf['v7_1_preflight'].get('cuda_available')}。硬件环境在 CPU 配额上匹配；限时 C/B 的深度、节点和耗时比较见下表，墙钟时间可能受调度影响。
 
-V7.1 预检 G25K 每个对手各跑1局（计入960局），据此估算本轮总 CPU：常规 {preflight['estimated_cpu_hours']['normal']:.2f} 小时；乐观/保守 {preflight['estimated_cpu_hours']['optimistic']:.2f}/{preflight['estimated_cpu_hours']['conservative']:.2f} 小时。预检使用 3 个 PyTorch intra/inter-op 线程，以匹配 V6.8 的 3 线程设置。
+V7.1 预检 G25K 每个对手各跑1局（计入960局），据此估算本轮总 CPU：常规 {preflight['estimated_cpu_hours']['normal']:.2f} 小时；乐观/保守 {preflight['estimated_cpu_hours']['optimistic']:.2f}/{preflight['estimated_cpu_hours']['conservative']:.2f} 小时。实际为 {new_cpu / 3600:.2f} 小时，为常规估计的 {estimate_multiple:.2f} 倍；预检低估了较长比赛的成本。预检使用 3 个 PyTorch intra/inter-op 线程，以匹配 V6.8 的 3 线程设置。
 
 ## 核心得分率表
 
@@ -845,12 +848,12 @@ V6.8与V7.1每一步传统搜索的实测均值。限时对手“完成深度”
 
 ## 结论
 
-1. **G20K→G50K：** 对 A、B、C50ms、C200ms 的得分变化及配对区间见成长表和 CSV。区间包含 0 时不能确认提升或退步方向。
-2. **G12K是否最好：** 只按当前 20 开局探索性样本与四对手分别结果判断；样本未支持显著差异时，结论为尚不能区分。
-3. **G50K相对G5K/G12K/G20K：** 同开局得分差列于上表；没有以损失变化代替对局结果。
-4. **挑战C：** C@50ms 与 C@200ms 独立报告；只有其得分率及区间支持时才称为突破。不得把 A/B 表现外推到 C。
-5. **训练收益：** V6.9 增加 30,000 局训练、520,079个状态和 85.78 CPU小时。本次评测给出其对真实比赛得分的配对差；如果区间跨0，目前证据不足以证明额外计算带来稳定收益。
-6. **平台期/波动：** 12个训练节点的趋势来自同一开局配对，仍只有20个开局组，因此小幅波动与等权名次变化保持探索性。
+1. **G20K→G50K：** 四对手等权同开局差为 {comp_deltas['20000']['mean']:+.1%}，95%区间 [{comp_deltas['20000']['ci95'][0]:+.1%}, {comp_deltas['20000']['ci95'][1]:+.1%}]，区间包含0，不能确认整体提升。分项中 B@50ms 为 {g50_vs_g20['B@50ms']['same_opening_delta_vs_G20000']:+.1%}，95%区间 [{g50_vs_g20['B@50ms']['same_opening_delta_vs_G20000_ci95'][0]:+.1%}, {g50_vs_g20['B@50ms']['same_opening_delta_vs_G20000_ci95'][1]:+.1%}]；这是本轮有明确正向证据的一项。对 A、C@50ms、C@200ms 的差值区间均包含0。
+2. **G12K是否最好：** 按四对手等权描述性均值，G30K最高（{stage_average[30_000]:.1%}），G12K为 {stage_average[12_000]:.1%}、G50K为 {stage_average[50_000]:.1%}。因此 G12K 仍是此前重要检查点，但不是本轮观察到的最高均值；20组开局下，这些阶段差异尚不足以确定一个统计上唯一的最强模型。
+3. **G50K相对G5K/G12K/G20K：** 等权同开局差依次为 {comp_deltas['5000']['mean']:+.1%}、{comp_deltas['12000']['mean']:+.1%}、{comp_deltas['20000']['mean']:+.1%}；三者的95%区间都包含0。分项差值见上表。G50K对 A 得分 {scores[(50_000, 'A')]['score_rate']:.1%}、对 B@50ms 得分 {scores[(50_000, 'B@50ms')]['score_rate']:.1%}，两者区间下限高于50%；对 C@50ms 得分 {scores[(50_000, 'C@50ms')]['score_rate']:.1%}，未显示超过该对手；对 C@200ms 得分 {scores[(50_000, 'C@200ms')]['score_rate']:.1%}，明显仍处下风。
+4. **是否突破C：** 没有证据表明 G50K 突破 C@50ms 或 C@200ms。50K 对 C@50ms 为 {scores[(50_000, 'C@50ms')]['score_rate']:.1%}（95%区间 [{scores[(50_000, 'C@50ms')]['paired_opening_bootstrap_ci95'][0]:.1%}, {scores[(50_000, 'C@50ms')]['paired_opening_bootstrap_ci95'][1]:.1%}]）；对 C@200ms 为 {scores[(50_000, 'C@200ms')]['score_rate']:.1%}（[{scores[(50_000, 'C@200ms')]['paired_opening_bootstrap_ci95'][0]:.1%}, {scores[(50_000, 'C@200ms')]['paired_opening_bootstrap_ci95'][1]:.1%}]）。C@200ms 仍是清晰的实力瓶颈。
+5. **训练收益：** V6.9 增加 30,000 局、520,079 个状态和 85.78 CPU 小时。与 G20K 相比，G50K 对 B@50ms 有正向配对差，但整体均值和其余三项区间跨0；相对 G5K、G12K 的等权差也都不能排除无变化。额外85.78 CPU小时没有带来可确认的全面棋力提升。
+6. **平台期/波动：** 等权均值从 G5K 的 {stage_average[5_000]:.1%} 波动到 G30K 的 {stage_average[30_000]:.1%} 峰值，随后回到 G50K 的 {stage_average[50_000]:.1%}。曲线没有随训练局数单调上升；20个开局组仍不足以给小幅变化定性为稳定增长或退化。
 
 ## 原始结果、恢复和复现
 
@@ -859,7 +862,7 @@ V6.8与V7.1每一步传统搜索的实测均值。限时对手“完成深度”
 - 核验：[`results/audit.json`](results/audit.json)、[`results/search_environment_comparison.json`](results/search_environment_comparison.json)。
 - 六个新增模型及其原始训练局数/权重哈希：[`config/model_manifest.json`](config/model_manifest.json)。
 - 复现：`PYTHONPATH=. python scripts/run_g_v7_1.py --prepare`；随后按批执行 `--batch 40`；最后 `--audit`、`--report`。已完成局按唯一ID校验并跳过。
-- Drive V7.1 专用恢复目录：{total_resume_link or '见 results/drive_backup_status.json'}；最终恢复包：{f"[{latest_final['name']}]({latest_final['url']})，SHA-256 `{latest_final['sha256']}`" if latest_final else '待最终快照登记'}。
+- Drive V7.1 专用恢复目录：{total_resume_link or '见 results/drive_backup_status.json'}；`results/drive_backup_status.json` 保存最新两份滚动快照及最终包的链接、SHA-256 与恢复验证状态。
 - 完整性：新增960局及历史960局均完成逐步合法回放和胜负核验；ID集合无交集。
 """
     report_path = root / ARTIFACT / "REPORT.md"
