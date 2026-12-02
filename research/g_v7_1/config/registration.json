@@ -1,0 +1,83 @@
+{
+  "base_commit": "ee21194909002628318f7b0bb546aec63e8936d0",
+  "branch": "research/alphazero-g-v7-1-growth-validation",
+  "checkpoint_audit_sha256": "e672a1c4d41e569041d93724a758a6a823ce76aac796bc7b255ac7b455d892c1",
+  "combined_games_expected": 1920,
+  "drive_source_folder": "1Tk9gkA0MwzMMB6rueZB-IpFWLVrVx6Qq",
+  "experiment_id": "wuziq-alphazero-g-v7-1-growth-validation",
+  "games_per_condition": 40,
+  "historical_evaluation_base_commit": "ed7890e61034455c19b2c3bb37d6c6f3b7c8df6a",
+  "historical_games_reused": 960,
+  "included_models": [
+    5000,
+    8000,
+    10000,
+    12000,
+    16000,
+    20000,
+    25000,
+    30000,
+    35000,
+    40000,
+    45000,
+    50000
+  ],
+  "model_manifest_sha256": "5fa0e635f7f274e3a5b66b0638cc3cc7506108c6e06bbe19c06e01b028027820",
+  "models_frozen": true,
+  "new_models_evaluated": [
+    25000,
+    30000,
+    35000,
+    40000,
+    45000,
+    50000
+  ],
+  "opening_schedule_sha256": "e7650c70c087b1ed6e1a3ece41d5e84b85e8a9f0b4c422bb6c13f57a014a313a",
+  "opponent_protocol": {
+    "A": {
+      "artificial_wait": false,
+      "engine": "original rule AI",
+      "time_limit_seconds": null
+    },
+    "B@50ms": {
+      "candidate_radius": 2,
+      "engine": "pure Minimax, Alpha-Beta disabled",
+      "max_depth": 4,
+      "settings_source": "historical SearchConfig defaults",
+      "time_limit_seconds": 0.05
+    },
+    "C@200ms": {
+      "candidate_radius": 2,
+      "engine": "Minimax + Alpha-Beta",
+      "max_depth": 69,
+      "time_limit_seconds": 0.2,
+      "timeout_returns_last_complete_depth": true
+    },
+    "C@50ms": {
+      "candidate_radius": 2,
+      "engine": "Minimax + Alpha-Beta",
+      "max_depth": 69,
+      "time_limit_seconds": 0.05,
+      "timeout_returns_last_complete_depth": true
+    }
+  },
+  "opponents": [
+    "A",
+    "B@50ms",
+    "C@50ms",
+    "C@200ms"
+  ],
+  "pairs_per_condition": 20,
+  "planned_new_games": 960,
+  "registered_at_utc": "2026-12-02T06:36:16.695983+00:00",
+  "training": false,
+  "v6_8_historical_audit": {
+    "audited_games": 960,
+    "commit": "ed7890e61034455c19b2c3bb37d6c6f3b7c8df6a",
+    "historical_audit_complete": true,
+    "legal_replays": 960,
+    "opening_schedule_sha256": "e7650c70c087b1ed6e1a3ece41d5e84b85e8a9f0b4c422bb6c13f57a014a313a",
+    "schedule_openings": 20,
+    "unique_game_ids": 960
+  }
+}
