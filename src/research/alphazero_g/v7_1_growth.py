@@ -983,6 +983,7 @@ def register_snapshot(root: str | Path, row: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("snapshot was uploaded outside the independent V7.1 Drive directory")
     if any(item.get("snapshot_id") == row.get("snapshot_id") for item in status["snapshots"]):
         raise ValueError("duplicate snapshot ID")
+    row["drive_present"] = True
     status["snapshots"].append(row)
     status["latest_verified_snapshot"] = row["snapshot_id"]
     status["latest_games"] = int(row["completed_games"])
@@ -999,10 +1000,12 @@ def register_snapshot(root: str | Path, row: dict[str, Any]) -> dict[str, Any]:
 def audit_drive_folder(root: str | Path = ROOT) -> dict[str, Any]:
     status_path = artifact_path(root) / "results/drive_backup_status.json"
     status = json.loads(status_path.read_text(encoding="utf-8"))
-    rolling = [row for row in status["snapshots"] if row.get("kind") == "rolling"]
-    finals = [row for row in status["snapshots"] if row.get("kind") == "final"]
+    rolling_all = [row for row in status["snapshots"] if row.get("kind") == "rolling"]
+    rolling = [row for row in rolling_all if row.get("drive_present", True)]
+    finals = [row for row in status["snapshots"] if row.get("kind") == "final" and row.get("drive_present", True)]
     result = {"folder_id": status["folder_id"], "folder_url": status["folder_url"],
-              "verified_snapshots": len(status["snapshots"]), "rolling_snapshots_retained": len(rolling),
+              "verified_snapshots": len(status["snapshots"]), "rolling_snapshots_uploaded": len(rolling_all),
+              "rolling_snapshots_retained": len(rolling),
               "final_snapshots": len(finals), "latest_game_count": status["latest_games"],
               "recent_rolling": rolling[-2:], "final": finals[-1] if finals else None}
     return result

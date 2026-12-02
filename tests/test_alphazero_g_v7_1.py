@@ -45,3 +45,20 @@ def test_snapshot_restore_rejects_archive_path_traversal(tmp_path):
     with pytest.raises(ValueError, match="unsafe archive member"):
         v7.restore_snapshot_archive(archive_path, destination)
     assert not (tmp_path / "escaped.txt").exists()
+
+
+def test_snapshot_registration_accepts_verified_older_progress(tmp_path):
+    result_dir = tmp_path / v7.ARTIFACT / "results"
+    result_dir.mkdir(parents=True)
+    progress = {"completed_games": 2, "completed_game_ids": ["g1", "g2"],
+                "cumulative_game_cpu_seconds": 9.0}
+    (result_dir / "progress.json").write_text(json.dumps(progress))
+    row = {"snapshot_id": "s1", "kind": "rolling", "folder_id": "folder1",
+           "folder_url": "https://drive.google.com/drive/folders/folder1",
+           "sha256": "abc", "downloaded_sha256": "abc",
+           "empty_directory_restore": True, "completed_games": 1,
+           "completed_game_ids": ["g1"], "cumulative_game_cpu_seconds": 4.0}
+    result = v7.register_snapshot(tmp_path, row)
+    assert result["status"]["latest_games"] == 1
+    assert result["progress"]["completed_games"] == 2
+    assert result["status"]["snapshots"][0]["drive_present"] is True
