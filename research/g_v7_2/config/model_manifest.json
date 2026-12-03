@@ -1,0 +1,29 @@
+{
+  "board_size": 9,
+  "experiment_id": "wuziq-alphazero-g-v7-2-sensitivity",
+  "frozen_source": "G30000 full state",
+  "inference_search_noise": false,
+  "models": [
+    {
+      "buffer_rows": 10000,
+      "environment_states": 522270,
+      "games": 30000,
+      "id": "G30000",
+      "optimizer_updates": 29999,
+      "path": "research/g_v7_2/models/G30000.pt",
+      "sha256": "fe8bfbac45ba1dcce090c48aedcbf7b1cac457ad3c21621192ad6f2dabc2cb2c"
+    },
+    {
+      "buffer_rows": 10000,
+      "environment_states": 609232,
+      "games": 35000,
+      "id": "R1_G35000",
+      "optimizer_updates": 34999,
+      "path": "research/g_v7_2/models/R1_G35000.pt",
+      "sha256": "48ef2fde2dbe586932276003f2c57326882f007d45fd19eda56859c1b4235eec"
+    }
+  ],
+  "n_in_row": 5,
+  "network": "V6 standard AlphaZero reference 4-plane CNN, 32/64/128 channels",
+  "training_search_simulations": 400
+}

@@ -1,0 +1,109 @@
+{
+  "E1_pilot_mean_cpu_seconds_by_budget_opponent": {
+    "1600:C@200ms": 15.061122787999999,
+    "1600:C@50ms": 13.600939036,
+    "3200:C@200ms": 29.49206199400001,
+    "3200:C@50ms": 26.56787601700001,
+    "400:C@200ms": 3.9044797429999996,
+    "400:C@50ms": 3.638214492,
+    "800:C@200ms": 7.499079894000001,
+    "800:C@50ms": 6.969636739000002
+  },
+  "E2_pilot_mean_cpu_seconds_by_opponent": {
+    "A": 2.344080286999997,
+    "B@50ms": 1.2501927250000335
+  },
+  "basis": "Measured official game CPU from E1/E2 pilots and measured self-play training state cost; 0.75x/1.0x/1.6x variance band; 2-core CPU quota converts CPU to wall estimate.",
+  "budget_fits": true,
+  "cpu_budget_hard_cap_hours": 80,
+  "created_at_utc": "2026-12-03T00:31:57.648080+00:00",
+  "estimate_components_cpu_hours": {
+    "E1": 1.19,
+    "E2_final_new_games": 0.41,
+    "R2_R3_training_remaining": 27.05,
+    "stage_checkpoint_evaluations": 0.08
+  },
+  "estimate_cpu_hours": {
+    "conservative": 45.97,
+    "normal": 28.73,
+    "optimistic": 21.55
+  },
+  "estimated_wall_hours_at_2_cpu_quota": {
+    "conservative": 22.98,
+    "normal": 14.37,
+    "optimistic": 10.77
+  },
+  "experiment_id": "wuziq-alphazero-g-v7-2-sensitivity",
+  "official_pilot_games": {
+    "E1": 8,
+    "E1_progress": {
+      "completed_game_ids": [
+        "G30000_PUCT1600_vs_C200ms_o00_B",
+        "G30000_PUCT1600_vs_C50ms_o00_B",
+        "G30000_PUCT3200_vs_C200ms_o00_B",
+        "G30000_PUCT3200_vs_C50ms_o00_B",
+        "G30000_PUCT400_vs_C200ms_o00_B",
+        "G30000_PUCT400_vs_C50ms_o00_B",
+        "G30000_PUCT800_vs_C200ms_o00_B",
+        "G30000_PUCT800_vs_C50ms_o00_B"
+      ],
+      "completed_games": 8,
+      "cumulative_game_cpu_seconds": 106.733411,
+      "experiment_id": "wuziq-alphazero-g-v7-2-sensitivity-E1",
+      "last_game_id": null,
+      "planned_games": 320,
+      "reused_games": 0,
+      "total_effective_games": 8,
+      "updated_at_utc": "2026-12-03T00:31:56.986562+00:00"
+    },
+    "E2": 2,
+    "E2_progress": {
+      "completed_game_ids": [
+        "G30000_PUCT400_vs_A_o00_B",
+        "G30000_PUCT400_vs_B50ms_o00_B"
+      ],
+      "completed_games": 2,
+      "cumulative_game_cpu_seconds": 3.594273,
+      "experiment_id": "wuziq-alphazero-g-v7-2-sensitivity-E2",
+      "last_game_id": null,
+      "planned_games": 640,
+      "reused_games": 0,
+      "total_effective_games": 2,
+      "updated_at_utc": "2026-12-03T00:31:57.309029+00:00"
+    }
+  },
+  "preflight_complete": true,
+  "replay_memory_estimate": {
+    "R3_100k_rows_estimated_bytes_including_python_overhead": 236060000,
+    "actual_sample_row_numpy_bytes": 1628,
+    "memory_limit_bytes": 8589934592
+  },
+  "resource_snapshot": {
+    "cpu_quota": "200000 100000",
+    "cpu_stat": "usage_usec 419788277\nuser_usec 381382517\nsystem_usec 38405760\nnice_usec 0\nnr_periods 6172\nnr_throttled 549\nthrottled_usec 41922117\nnr_bursts 0\nburst_usec 0",
+    "cuda_available": false,
+    "disk_free_bytes": 6175621120,
+    "drive_folder_id": "10FKHK0nENRxPJ0Ta96apvW2hOHcVqWZd",
+    "memory_current_bytes": "2412535808",
+    "memory_limit_bytes": "8589934592",
+    "torch_threads": 3,
+    "torch_version": "2.15.0+cpu",
+    "visible_cpus": 3
+  },
+  "training_measured_cpu_per_game": {
+    "R2_buffer50000": {
+      "cpu_seconds": 94.66225615504663,
+      "cpu_seconds_per_game": 9.466225615504664,
+      "games_done": 10
+    },
+    "R3_buffer100000": {
+      "cpu_seconds": 100.09616929694312,
+      "cpu_seconds_per_game": 10.009616929694312,
+      "games_done": 10
+    }
+  },
+  "training_pilot_games": {
+    "R2_buffer50000": 10,
+    "R3_buffer100000": 10
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "E1": {
+    "budgets": [
+      400,
+      800,
+      1600,
+      3200
+    ],
+    "c_puct": 5.0,
+    "games_per_condition": 40,
+    "opponents": [
+      "C@50ms",
+      "C@200ms"
+    ],
+    "pairs_per_condition": 20,
+    "root_noise": false,
+    "temperature": 0.001,
+    "total_games": 320
+  },
+  "E2": {
+    "games_per_condition": 40,
+    "models": [
+      "G30000",
+      "R1_G35000",
+      "R2_G35000",
+      "R3_G35000"
+    ],
+    "opponents": [
+      "A",
+      "B@50ms",
+      "C@50ms",
+      "C@200ms"
+    ],
+    "pairs_per_condition": 20,
+    "planned_games": 640,
+    "reuse_from_E1": [
+      "G30000 vs C@50ms at PUCT-400",
+      "G30000 vs C@200ms at PUCT-400"
+    ]
+  },
+  "arms": {
+    "R1_historical_G35K": {
+      "buffer_capacity_augmented_rows": 10000,
+      "source_core_config_sha256": "ed39282807bc1d6a681ffa3afdeb4452587d117b29b18d372e06cb98c079d660",
+      "training_config_sha256": "2fc4970bea3eee92416947164ca86792773db88320aef0a401f9904b6dedc62e"
+    },
+    "R2_buffer50000": {
+      "buffer_capacity_augmented_rows": 50000,
+      "source_core_config_sha256": "ed39282807bc1d6a681ffa3afdeb4452587d117b29b18d372e06cb98c079d660",
+      "training_config_sha256": "bb62ff241717192988f4c91cd4cf75865266461059a62f74405231a08db399ed"
+    },
+    "R3_buffer100000": {
+      "buffer_capacity_augmented_rows": 100000,
+      "source_core_config_sha256": "ed39282807bc1d6a681ffa3afdeb4452587d117b29b18d372e06cb98c079d660",
+      "training_config_sha256": "654c6c1998df45020d38f9234bc07027e257e089714aa910991130827640917c"
+    }
+  },
+  "branch": "research/alphazero-g-v7-2-sensitivity",
+  "drive_folder_id": "10FKHK0nENRxPJ0Ta96apvW2hOHcVqWZd",
+  "drive_folder_url": "https://drive.google.com/drive/folders/10FKHK0nENRxPJ0Ta96apvW2hOHcVqWZd",
+  "evaluation_base_commit": "aa6ce6725beb98fb917ccf406db87a67599e69dd",
+  "experiment_id": "wuziq-alphazero-g-v7-2-sensitivity",
+  "g30000_model_sha256": "fe8bfbac45ba1dcce090c48aedcbf7b1cac457ad3c21621192ad6f2dabc2cb2c",
+  "g30000_state_sha256": "e9a44473fe788d095bb72210f9093ff60ede59dcc8e107a55708fd90917c118d",
+  "g35000_reuse_model_sha256": "48ef2fde2dbe586932276003f2c57326882f007d45fd19eda56859c1b4235eec",
+  "g35000_reuse_state_sha256": "91c6556a121d46de7c5cc6a70e395ee72174454cfede2766c0f3662183f5a07f",
+  "opening_schedule_sha256": "aa30868df953cd9d2547378b70ad248029e97f80c3d2aae5b35dc6cb6d1276d6",
+  "registered_at_utc": "2026-12-03T00:17:45.388667+00:00",
+  "training": {
+    "adam": true,
+    "augmentation_factor": 8,
+    "batch_size": 512,
+    "board_size": 9,
+    "epochs": 5,
+    "kl_target": 0.02,
+    "learning_rate": 0.002,
+    "max_additional_games_per_arm": 5000,
+    "milestones": [
+      31000,
+      32000,
+      33000,
+      34000,
+      35000
+    ],
+    "n_in_row": 5,
+    "opening_distribution": "empty board",
+    "seed": 590502,
+    "simulations_per_move": 400,
+    "variable_only": "replay buffer capacity"
+  },
+  "training_base_commit": "ee21194909002628318f7b0bb546aec63e8936d0"
+}

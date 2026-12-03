@@ -291,6 +291,7 @@ def train_reference_arm(
     stop_at_cpu_seconds: float | None = None,
     artifact_dir: str | Path | None = None,
     progress_experiment_id: str | None = None,
+    on_game_complete=None,
 ) -> dict[str, Any]:
     """Train one independent reference model, checkpointing after each game."""
     root = Path(root)
@@ -373,7 +374,8 @@ def train_reference_arm(
             )
             _save_game(root, arm, record, states, probs, values, artifact_dir=artifact_root)
             play_data = [(states[i], probs[i], float(values[i])) for i in range(len(values))]
-        replay.extend(augment_reference_data(play_data))
+        augmented = augment_reference_data(play_data)
+        replay.extend(augmented)
         loss = entropy = 0.0
         if len(replay) > int(config["training"]["batch_size"]):
             loss, entropy, lr_multiplier = _policy_update(
@@ -397,6 +399,21 @@ def train_reference_arm(
                 handle.flush()
                 os.fsync(handle.fileno())
             seen_games.add(game_id)
+        if on_game_complete is not None:
+            on_game_complete({
+                "game_id": game_id,
+                "game_count": int(game_count),
+                "environment_states": int(state_count),
+                "update_count": int(update_count),
+                "replay_rows": int(len(replay)),
+                "augmented_rows_added": int(len(augmented)),
+                "raw_states_added": int(record["training_state_count"]),
+                "loss": float(loss),
+                "entropy": float(entropy),
+                "policy_loss": float(getattr(model, "last_policy_loss", 0.0)),
+                "value_loss": float(getattr(model, "last_value_loss", 0.0)),
+                "lr_multiplier": float(lr_multiplier),
+            })
         total_cpu_seconds = base_cpu_seconds + time.process_time() - session_cpu_started
         payload = _checkpoint_payload(
             model, arm=arm, config_hash=config_hash, game_count=game_count,

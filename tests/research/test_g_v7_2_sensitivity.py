@@ -1,0 +1,31 @@
+from src.research.alphazero_g.v7_2_sensitivity import (
+    _condition_seed,
+    replay_age_summary,
+)
+
+
+def test_replay_capacity_counts_augmented_rows_and_tracks_age_cohorts():
+    events = [
+        {"game_count": 30_001, "augmented_rows_added": 16},
+        {"game_count": 30_002, "augmented_rows_added": 20_000},
+    ]
+    result = replay_age_summary(events, current_games=30_002, capacity=10_000)
+    assert result["buffer_rows_reconstructed"] == 10_000
+    assert result["age_bins_rows"]["checkpoint_origin_unknown"] == 0
+    assert result["age_bins_rows"]["0_99_games"] == 10_000
+    assert result["known_age_rows"] == 10_000
+
+
+def test_initial_g30000_replay_rows_are_explicitly_left_censored():
+    result = replay_age_summary([], current_games=30_000, capacity=50_000)
+    assert result["buffer_rows_reconstructed"] == 10_000
+    assert result["age_bins_rows"]["checkpoint_origin_unknown"] == 10_000
+    assert result["mean_age_games_known_rows"] is None
+
+
+def test_color_pair_uses_distinct_deterministic_seeds():
+    schedule = {"seed": 720_201}
+    black = _condition_seed(schedule, 7, "B")
+    white = _condition_seed(schedule, 7, "W")
+    assert black != white
+    assert black == _condition_seed(schedule, 7, "B")
