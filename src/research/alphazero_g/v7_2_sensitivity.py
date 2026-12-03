@@ -487,6 +487,11 @@ def train_batch(root: str | Path = ROOT, *, games_per_arm: int = 125) -> dict[st
         torch.set_num_interop_threads(1)
     except RuntimeError:
         pass
+    starting_counts = {
+        arm: int(_read_training_state(artifact, arm)[1]["game_count"])
+        for arm in ("R2_buffer50000", "R3_buffer100000")
+    }
+    require_synchronized_counts(starting_counts)
     starts = {}
     results = {}
     for arm, capacity in (("R2_buffer50000", 50_000), ("R3_buffer100000", 100_000)):
@@ -542,6 +547,68 @@ def train_batch(root: str | Path = ROOT, *, games_per_arm: int = 125) -> dict[st
             "results": results, "progress": progress,
             "new_training_games": sum(progress[a] - starts[a] for a in progress),
             "resources": _resource_metadata()}
+
+
+def require_synchronized_counts(counts: dict[str, int]) -> None:
+    """Prevent paired arms from silently drifting after an interrupted batch."""
+    required = {"R2_buffer50000", "R3_buffer100000"}
+    if set(counts) != required:
+        raise ValueError(f"training count map must contain {sorted(required)}")
+    values = {int(value) for value in counts.values()}
+    if len(values) != 1:
+        raise ValueError(f"paired replay-buffer arms are not synchronized: {counts}")
+
+
+def advance_arm_to(root: str | Path = ROOT, *, arm: str, target_games: int) -> dict[str, Any]:
+    """Resume only a lagging arm to the other arm's saved game count.
+
+    This is recovery orchestration only: the same checkpoint, config, seed,
+    optimizer, replay buffer and per-game training function are used.
+    """
+    root = Path(root).resolve()
+    artifact = artifact_path(root)
+    capacities = {"R2_buffer50000": 50_000, "R3_buffer100000": 100_000}
+    if arm not in capacities:
+        raise ValueError(f"unknown training arm: {arm}")
+    if not 30_000 < int(target_games) <= 35_000:
+        raise ValueError("catch-up target must be between 30,001 and 35,000 games")
+    other = "R3_buffer100000" if arm == "R2_buffer50000" else "R2_buffer50000"
+    state_path, state = _read_training_state(artifact, arm)
+    other_state = _read_training_state(artifact, other)[1]
+    current = int(state["game_count"])
+    if current >= int(target_games):
+        raise ValueError(f"{arm} is already at {current}, target {target_games}")
+    if int(other_state["game_count"]) != int(target_games):
+        raise ValueError("catch-up target must equal the other arm's current game count")
+    capacity = capacities[arm]
+    events_path = artifact / "e2/results/training" / f"{arm}_replay_events.jsonl"
+    _reconcile_age_events(artifact, arm, current)
+    config = _load_e2_config(artifact, capacity)
+    result = v5_training.train_reference_arm(
+        root, arm=arm, board_size=BOARD_SIZE, n_in_row=N_IN_ROW,
+        simulations=SIMULATIONS_PER_TRAINING_MOVE, target_states=2_000_000,
+        target_games=int(target_games), milestones=[], seed=TRAINING_SEED, config=config,
+        artifact_dir=ARTIFACT / "e2", progress_experiment_id=f"{EXPERIMENT_ID}-E2",
+        on_game_complete=_age_callback(events_path, arm),
+    )
+    _, final_state = _read_training_state(artifact, arm)
+    if int(final_state["game_count"]) != int(target_games):
+        raise ValueError(f"{arm} catch-up stopped at {final_state['game_count']}")
+    events = _reconcile_age_events(artifact, arm, int(target_games))
+    expected_rows = min(capacity, 10_000 + sum(int(e["augmented_rows_added"]) for e in events))
+    if len(final_state["replay_buffer"]) != expected_rows:
+        raise ValueError("catch-up replay rows differ from recorded augmented-row events")
+    if int(target_games) in MILESTONE_GAMES:
+        _write_milestone(artifact, arm, final_state, int(target_games), capacity)
+    progress = {name: int(_read_training_state(artifact, name)[1]["game_count"])
+                for name in capacities}
+    atomic_json(artifact / "e2/results/training_progress.json", {
+        "experiment_id": f"{EXPERIMENT_ID}-E2", "arm_progress": progress,
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+    })
+    require_synchronized_counts(progress)
+    return {"arm": arm, "from_games": current, "to_games": int(target_games),
+            "progress": progress, "result": result, "replay_rows": len(final_state["replay_buffer"])}
 
 
 def _development_openings(root: Path) -> dict[str, Any]:

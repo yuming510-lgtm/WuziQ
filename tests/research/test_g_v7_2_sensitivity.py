@@ -1,6 +1,7 @@
 from src.research.alphazero_g.v7_2_sensitivity import (
     _condition_seed,
     replay_age_summary,
+    require_synchronized_counts,
 )
 
 
@@ -29,3 +30,13 @@ def test_color_pair_uses_distinct_deterministic_seeds():
     white = _condition_seed(schedule, 7, "W")
     assert black != white
     assert black == _condition_seed(schedule, 7, "B")
+
+
+def test_paired_training_guard_rejects_arm_drift_after_interruption():
+    require_synchronized_counts({"R2_buffer50000": 32_000, "R3_buffer100000": 32_000})
+    try:
+        require_synchronized_counts({"R2_buffer50000": 32_233, "R3_buffer100000": 32_125})
+    except ValueError as exc:
+        assert "not synchronized" in str(exc)
+    else:
+        raise AssertionError("divergent paired arms must not advance as one synchronized batch")

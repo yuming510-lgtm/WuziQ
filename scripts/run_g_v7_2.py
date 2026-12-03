@@ -19,6 +19,8 @@ def main() -> int:
     actions.add_argument("--prepare", action="store_true")
     actions.add_argument("--preflight", action="store_true")
     actions.add_argument("--train-batch", type=int, metavar="GAMES_PER_ARM")
+    actions.add_argument("--advance-arm", action="store_true",
+                         help="recover a lagging arm to the other arm's saved game count")
     actions.add_argument("--e1-batch", type=int, metavar="GAMES")
     actions.add_argument("--e2-batch", type=int, metavar="GAMES")
     actions.add_argument("--stage-eval", action="store_true")
@@ -45,6 +47,10 @@ def main() -> int:
         result = v72.run_preflight(args.root)
     elif args.train_batch is not None:
         result = v72.train_batch(args.root, games_per_arm=args.train_batch)
+    elif args.advance_arm:
+        if not args.arm or args.games is None:
+            parser.error("--advance-arm requires --arm and --games")
+        result = v72.advance_arm_to(args.root, arm=args.arm, target_games=args.games)
     elif args.e1_batch is not None:
         result = v72.run_e1_batch(args.root, max_new_games=args.e1_batch)
     elif args.e2_batch is not None:
