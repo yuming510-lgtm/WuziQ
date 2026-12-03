@@ -988,13 +988,24 @@ def create_snapshot(root: str | Path = ROOT, *, label: str,
         state_path = artifact / "e2/checkpoints" / arm / "training_state.pt"
         if state_path.is_file():
             include.add(state_path)
-        if kind in {"milestone", "final"}:
+        # Milestones are uploaded as separate verified Drive archives.  Keep
+        # the final recovery package focused on the current full training
+        # state; bundling every historical optimizer/replay state here can
+        # exceed the Drive connector's single-download limit.
+        if kind == "milestone":
             milestones = artifact / "e2/checkpoints" / arm / "milestones"
             if milestones.exists():
-                # A milestone archive keeps that checkpoint; final includes all of them.
+                # A milestone archive keeps only that checkpoint.
                 selected = sorted(milestones.glob("G*_training_state.pt"))
-                if kind == "milestone" and label.startswith("G"):
+                if label.startswith("G"):
                     selected = [p for p in selected if p.name.startswith(label + "_")]
+                # At a milestone, the live resumable state and the immutable
+                # milestone copy are byte-identical.  The live state is
+                # already in the archive; omitting the duplicate keeps the
+                # snapshot below Drive's single-file download limit.
+                if state_path.is_file():
+                    live_sha = sha_file(state_path)
+                    selected = [p for p in selected if sha_file(p) != live_sha]
                 include.update(selected)
     for code in (root / "src/research/alphazero_g/v7_2_sensitivity.py",
                  root / "src/research/alphazero_g/v5_training.py",
