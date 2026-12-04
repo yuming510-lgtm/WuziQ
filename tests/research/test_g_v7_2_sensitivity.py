@@ -1,5 +1,6 @@
 from src.research.alphazero_g.v7_2_sensitivity import (
     _condition_seed,
+    _registered_game_id,
     replay_age_summary,
     require_synchronized_counts,
 )
@@ -30,6 +31,16 @@ def test_color_pair_uses_distinct_deterministic_seeds():
     white = _condition_seed(schedule, 7, "W")
     assert black != white
     assert black == _condition_seed(schedule, 7, "B")
+
+
+def test_development_match_id_is_namespaced_from_final_evaluation():
+    final = _registered_game_id("R2_buffer50000_G35000", 400, "C@200ms", 2, "W")
+    development = _registered_game_id(
+        "R2_buffer50000_G35000", 400, "C@200ms", 2, "W", "dev"
+    )
+    assert final == "R2_buffer50000_G35000_PUCT400_vs_C200ms_o02_W"
+    assert development == "R2_buffer50000_G35000_PUCT400_vs_C200ms_dev_o02_W"
+    assert final != development
 
 
 def test_paired_training_guard_rejects_arm_drift_after_interruption():

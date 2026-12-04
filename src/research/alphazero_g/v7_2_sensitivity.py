@@ -695,6 +695,15 @@ def _game_path(eval_artifact: Path, game_id: str) -> Path:
     return path
 
 
+def _registered_game_id(model_id: str, budget: int, opponent: str,
+                        opening_index: int, color: str,
+                        namespace: str | None = None) -> str:
+    """Build a deterministic match ID, keeping development sets disjoint."""
+    scope = f"_{namespace}" if namespace else ""
+    return (f"{model_id}_PUCT{budget}_vs_{engine._slug(opponent)}"
+            f"{scope}_o{opening_index:02d}_{color}")
+
+
 def _verify_game_header(row: dict[str, Any], *, game_id: str, model_id: str,
                         model_sha: str, opponent: str, budget: int,
                         opening: dict[str, Any], index: int, color: str, seed: int) -> None:
@@ -712,10 +721,11 @@ def _verify_game_header(row: dict[str, Any], *, game_id: str, model_id: str,
 def _play_registered_game(root: Path, *, model_id: str, model_path: Path,
                           model_games: int, model_sha: str, opponent: str,
                           budget: int, schedule: dict[str, Any], opening_index: int,
-                          color: str, cache: dict, eval_artifact: Path) -> dict[str, Any]:
+                          color: str, cache: dict, eval_artifact: Path,
+                          namespace: str | None = None) -> dict[str, Any]:
     opening = _opening_for(schedule, opening_index)
     seed = _condition_seed(schedule, opening_index, color)
-    gid = f"{model_id}_PUCT{budget}_vs_{engine._slug(opponent)}_o{opening_index:02d}_{color}"
+    gid = _registered_game_id(model_id, budget, opponent, opening_index, color, namespace)
     path = _game_path(eval_artifact, gid)
     if path.is_file():
         row = json.loads(path.read_text(encoding="utf-8"))
@@ -888,7 +898,7 @@ def run_stage_evaluation(root: str | Path = ROOT, *, arm: str, games: int,
     cache: dict[Any, Any] = {}
     for index in range(pairs):
         for color in ("B", "W"):
-            gid = f"{model_id}_PUCT400_vs_C200ms_dev_o{index:02d}_{color}"
+            gid = _registered_game_id(model_id, 400, "C@200ms", index, color, "dev")
             path = _game_path(eval_artifact, gid)
             if path.is_file():
                 _verify_game_header(json.loads(path.read_text()), game_id=gid, model_id=model_id,
@@ -901,7 +911,7 @@ def run_stage_evaluation(root: str | Path = ROOT, *, arm: str, games: int,
             row = _play_registered_game(root, model_id=model_id, model_path=model_path,
                 model_games=games, model_sha=model_sha, opponent="C@200ms", budget=400,
                 schedule=schedule, opening_index=index, color=color,
-                cache=cache, eval_artifact=eval_artifact)
+                cache=cache, eval_artifact=eval_artifact, namespace="dev")
             added += 1; last = row["game_id"]
         if added >= max_new_games:
             break
@@ -909,6 +919,8 @@ def run_stage_evaluation(root: str | Path = ROOT, *, arm: str, games: int,
     progress = _refresh_eval_progress(eval_artifact, planned_games=8, last_game_id=last)
     if len(rows) == 8:
         summary = engine._summarize(rows, seed=int(hashlib.sha256(model_id.encode()).hexdigest()[:8], 16))
+        summary["complete"] = len(rows) == pairs * 2
+        summary["evaluation_scope"] = "development"
         atomic_json(eval_artifact / "results/summary.json", summary)
     return {"model": model_id, "new_games": added, "progress": progress}
 
@@ -1266,6 +1278,8 @@ def audit(root: str | Path = ROOT) -> dict[str, Any]:
     for path in stage_root.glob("*/results/games/*.json") if stage_root.exists() else []:
         row = json.loads(path.read_text(encoding="utf-8")); stage_rows.append(row)
         try:
+            if path.stem != row.get("game_id"):
+                raise ValueError("game filename and embedded match ID differ")
             if row["game_id"] in all_ids:
                 raise ValueError("duplicate match ID")
             all_ids.add(row["game_id"])
@@ -1311,7 +1325,8 @@ def audit(root: str | Path = ROOT) -> dict[str, Any]:
 def summarize(root: str | Path = ROOT) -> dict[str, Any]:
     root = Path(root).resolve()
     artifact = artifact_path(root)
-    summaries: dict[str, Any] = {"E1": [], "E2": [], "paired_differences": []}
+    summaries: dict[str, Any] = {"E1": [], "E2": [], "stage": [],
+                                 "paired_differences": [], "capacity_differences": []}
     for budget in PUCT_BUDGETS:
         for opponent in E1_OPPONENTS:
             rows = [r for r in _load_e1_rows(artifact, budget=budget, opponent=opponent)]
@@ -1331,6 +1346,18 @@ def summarize(root: str | Path = ROOT) -> dict[str, Any]:
                 s.update({"model_id": model_id, "opponent": opponent, "puct_budget": 400})
                 atomic_json(artifact / "e2/results/summaries" / f"{key}.json", s)
                 summaries["E2"].append(s)
+    # Intermediate checkpoints are a development-only, four-opening sample.
+    stage_root = artifact / "e2/stage_eval"
+    for result_dir in sorted(stage_root.glob("*/results")) if stage_root.exists() else []:
+        rows = [json.loads(p.read_text(encoding="utf-8"))
+                for p in sorted((result_dir / "games").glob("*.json"))]
+        if rows:
+            model_id = rows[0]["candidate_model_id"]
+            key = f"stage_{model_id}"
+            s = _paired_summary(rows, seed=int(hashlib.sha256(key.encode()).hexdigest()[:8], 16))
+            s.update({"model_id": model_id, "opponent": "C@200ms", "puct_budget": 400,
+                      "evaluation_scope": "development", "complete": len(rows) == 8})
+            summaries["stage"].append(s)
     # Same-opening paired differences isolate replay-capacity effect from opening/colour.
     for opponent in E2_OPPONENTS:
         r1 = _condition_rows(artifact, model_id="R1_G35000", opponent=opponent)
@@ -1352,6 +1379,27 @@ def summarize(root: str | Path = ROOT) -> dict[str, Any]:
                     "paired_bootstrap_ci95": _bootstrap_ci(diffs, seed=seed),
                     "difference_definition": "mean over 20 opening pairs of (challenger's two-color score - R1's two-color score)"}
             summaries["paired_differences"].append(item)
+        # Direct same-opening comparison between the two new replay capacities.
+        r2_rows = by["R2_buffer50000_G35000"]
+        r3_rows = by["R3_buffer100000_G35000"]
+        if len(r2_rows) == 40 and len(r3_rows) == 40:
+            score_by_model = {}
+            for model_id, rows in (("R2_buffer50000_G35000", r2_rows),
+                                   ("R3_buffer100000_G35000", r3_rows)):
+                score_by_model[model_id] = {
+                    key: float(np.mean([r["points"] for r in rows if r["opening_group_id"] == key]))
+                    for key in {r["opening_group_id"] for r in rows}}
+            diffs = [score_by_model["R3_buffer100000_G35000"][key]
+                     - score_by_model["R2_buffer50000_G35000"][key]
+                     for key in sorted(score_by_model["R2_buffer50000_G35000"])]
+            seed = int(hashlib.sha256(f"v72:R3-vs-R2:{opponent}".encode()).hexdigest()[:8], 16)
+            summaries["capacity_differences"].append({
+                "higher_capacity": "R3_buffer100000_G35000",
+                "lower_capacity": "R2_buffer50000_G35000", "opponent": opponent,
+                "paired_openings": len(diffs), "mean_same_opening_score_difference": float(np.mean(diffs)),
+                "paired_bootstrap_ci95": _bootstrap_ci(diffs, seed=seed),
+                "difference_definition": "R3 minus R2, each opening score averages the two color-swapped games",
+            })
     atomic_json(artifact / "results/summary.json", summaries)
     return summaries
 
@@ -1360,6 +1408,9 @@ def make_charts(root: str | Path = ROOT, summaries: dict[str, Any] | None = None
     root = Path(root).resolve()
     artifact = artifact_path(root)
     summaries = summaries or summarize(root)
+    # Ensure Chinese labels render on the Linux research runtime.
+    plt.rcParams["font.sans-serif"] = ["Noto Sans CJK SC", "DejaVu Sans"]
+    plt.rcParams["axes.unicode_minus"] = False
     chart_dir = artifact / "results/charts"
     chart_dir.mkdir(parents=True, exist_ok=True)
     paths = []
@@ -1413,6 +1464,7 @@ def make_charts(root: str | Path = ROOT, summaries: dict[str, Any] | None = None
 def write_report(root: str | Path = ROOT) -> dict[str, Any]:
     root = Path(root).resolve()
     artifact = artifact_path(root)
+    stage_root = artifact / "e2/stage_eval"
     audit_result = audit(root)
     summaries = summarize(root)
     charts = make_charts(root, summaries)
@@ -1431,19 +1483,55 @@ def write_report(root: str | Path = ROOT) -> dict[str, Any]:
     for row in summaries["paired_differences"]:
         ci = row["paired_bootstrap_ci95"]
         diff_lines.append(f"| {row['opponent']} | {row['model_id']} | {row['mean_same_opening_score_difference']:+.1%} | {ci[0]:+.1%}–{ci[1]:+.1%} |")
+    capacity_diff_lines = ["| 对手 | R3(100K)-R2(50K)同开局得分差 | 配对95%区间 |", "|---|---:|---:|"]
+    for row in summaries["capacity_differences"]:
+        ci = row["paired_bootstrap_ci95"]
+        capacity_diff_lines.append(f"| {row['opponent']} | {row['mean_same_opening_score_difference']:+.1%} | {ci[0]:+.1%}–{ci[1]:+.1%} |")
     training_rows = []
+    model_ids = ["G30000", "R1_G35000", "R2_buffer50000_G35000", "R3_buffer100000_G35000"]
     for arm in ("R2_buffer50000", "R3_buffer100000"):
-        p = artifact / "e2/checkpoints" / arm / "training_state.pt"
-        if p.exists():
-            state = torch.load(p, map_location="cpu", weights_only=False)
-            cpu = float(state["cumulative_cpu_seconds"]) - 503_594.31278602185
-            training_rows.append(f"| {arm} | {state['game_count']:,} | {state['environment_states']:,} | {state['update_count']:,} | {len(state['replay_buffer']):,} | {cpu/3600:.2f} |")
+        for games in MILESTONE_GAMES:
+            p = artifact / "e2/results/training" / f"{arm}_G{games}.json"
+            if not p.exists():
+                continue
+            meta = json.loads(p.read_text(encoding="utf-8"))
+            cpu = float(meta["cumulative_training_cpu_seconds_in_state"]) - 503_594.31278602185
+            age = meta["replay_age"]
+            training_rows.append(
+                f"| {arm} | {games:,} | {meta['environment_states']:,} | {meta['optimizer_updates']:,} | "
+                f"{meta['replay_rows']:,} | {age['mean_age_games_known_rows']:.1f}/{age['median_age_games_known_rows']:.1f} | "
+                f"{meta['loss']:.3f} | {meta['entropy']:.3f} | {cpu/3600:.2f} |")
+    e2_model_avgs = []
+    for model_id in model_ids:
+        cells = [r["score_rate"] for r in summaries["E2"] if r["model_id"] == model_id]
+        if len(cells) == len(E2_OPPONENTS):
+            e2_model_avgs.append((model_id, float(np.mean(cells))))
+    e2_average_lines = ["| 模型 | 四对手等权平均得分率 |", "|---|---:|"]
+    e2_average_lines.extend(f"| {model_id} | {score:.1%} |" for model_id, score in e2_model_avgs)
+    match_cpu_seconds = 0.0
+    for folder in (artifact / "e1/results/games", artifact / "e2/results/games", stage_root):
+        paths = folder.glob("*.json") if folder.name == "games" else folder.glob("*/results/games/*.json")
+        for game_path in paths:
+            row = json.loads(game_path.read_text(encoding="utf-8"))
+            match_cpu_seconds += float(row.get("total_cpu_seconds", 0.0))
+    training_cpu_hours = sum(
+        max(0.0, float(torch.load(artifact / "e2/checkpoints" / arm / "training_state.pt",
+                                  map_location="cpu", weights_only=False)["cumulative_cpu_seconds"])
+            - 503_594.31278602185) / 3600
+        for arm in ("R2_buffer50000", "R3_buffer100000"))
+    e1_scores = {(int(r["puct_budget"]), r["opponent"]): r["score_rate"] for r in summaries["E1"]}
+    e1_times = {(int(r["puct_budget"]), r["opponent"]): r["mean_candidate_decision_seconds"] for r in summaries["E1"]}
+    capacity_50_vs_r1_a = next(r for r in summaries["paired_differences"]
+                               if r["model_id"] == "R2_buffer50000_G35000" and r["opponent"] == "A")
+    capacity_100_vs_r1_a = next(r for r in summaries["paired_differences"]
+                                if r["model_id"] == "R3_buffer100000_G35000" and r["opponent"] == "A")
     memory_peak = None
     try:
         memory_peak = int(Path("/sys/fs/cgroup/memory.peak").read_text().strip())
     except OSError:
         pass
-    drive = json.loads((artifact / "results/drive_backup_status.json").read_text()) if (artifact / "results/drive_backup_status.json").exists() else {}
+    selfplay_archive_path = artifact / "results/selfplay_archive_manifest.json"
+    selfplay_archive = json.loads(selfplay_archive_path.read_text(encoding="utf-8")) if selfplay_archive_path.exists() else None
     report = f"""# WuziQ V7.2｜AlphaZero关键因素敏感性实验
 
 ## 实验状态与复现信息
@@ -1455,7 +1543,9 @@ def write_report(root: str | Path = ROOT) -> dict[str, Any]:
 - 当前核验：{audit_result['audited']['legal_replays']}局合法回放；E1 {audit_result['audited']['E1']}/320，E2新跑 {audit_result['audited']['E2_new']}/560、复用引用 {audit_result['audited']['E2_reused']}/80，阶段局 {audit_result['audited']['stage']}/80。完整验收：**{audit_result['complete']}**。
 - CPU预检估算（乐观/中性/保守）：{preflight.get('estimate_cpu_hours', {})} CPU小时；计算硬上限80小时。预计墙钟时间（2核配额）：{preflight.get('estimated_wall_hours_at_2_cpu_quota', {})}小时。
 - 硬件：{preflight.get('resource_snapshot', {}).get('cpu_quota', 'n/a')} CPU配额、8 GiB内存上限、CPU-only；峰值cgroup内存 `{memory_peak}` 字节。实际CPU由训练状态累计差值与每局计时分别列示。
-- Drive目录：[WuziQ V7.2 Sensitivity Recovery]({DRIVE_FOLDER_URL})。已验证快照数：{len(drive.get('snapshots', []))}；最近有效ID：`{drive.get('latest_verified_snapshot', '尚无')}`。
+- 实测新增训练CPU累计值：R2+R3 为 `{training_cpu_hours:.2f}` 小时；960份唯一比赛记录的双方CPU计时合计 `{match_cpu_seconds/3600:.2f}` 小时；两项合计 `{training_cpu_hours + match_cpu_seconds/3600:.2f}` CPU小时（不含历史R1训练和编排/备份开销）。
+- Drive恢复目录：[WuziQ V7.2 Sensitivity Recovery]({DRIVE_FOLDER_URL})；最新快照、SHA-256与恢复验证记录保存在 `results/drive_backup_status.json`。
+{f"- 完整自我对弈样本归档：[Drive ZIP]({selfplay_archive['drive_url']})；{selfplay_archive['file_count']:,}个文件（R2/R3各5,000局JSON与NPZ），原始字节{selfplay_archive['source_bytes']:,}，ZIP SHA-256 `{selfplay_archive['sha256']}`，回下载校验和ZIP CRC均通过。" if selfplay_archive else "- 完整自我对弈样本归档尚未登记。"}
 
 ## E1：冻结网络的实战搜索预算
 
@@ -1487,13 +1577,31 @@ G30000权重完全冻结，四档搜索分别对C@50ms与C@200ms。配置模拟�
 
 {chr(10).join(diff_lines)}
 
+### R3(100K)相对R2(50K)同开局得分差
+
+{chr(10).join(capacity_diff_lines)}
+
+### 四对手等权平均（描述性汇总）
+
+{chr(10).join(e2_average_lines)}
+
+该平均仅作概览；四位对手的强度和计算预算不同，不能解释为绝对棋力排名。
+
+### 中间检查点开发赛（每点4组换色，共8局）
+
+| 检查点 | 对手 | W-D-L | 得分率 | 配对95%区间 |
+|---|---|---:|---:|---:|
+{chr(10).join(f"| {r['model_id']} | {r['opponent']} | {r.get('wins',0)}-{r.get('draws',0)}-{r.get('losses',0)} | {r['score_rate']:.1%} | {r['paired_opening_bootstrap_ci95'][0]:.1%}–{r['paired_opening_bootstrap_ci95'][1]:.1%} |" for r in summaries['stage'])}
+
+阶段赛只有4组开局，用于观察波动，不作为强结论。
+
 ![回放池容量与棋力](results/charts/e2_replay_capacity_vs_score.png)
 
 ### 训练进度
 
-| 组 | 累计局数 | 累计原始状态 | 优化更新 | 缓冲行数 | V7.2新增训练CPU小时 |
-|---|---:|---:|---:|---:|---:|
-{chr(10).join(training_rows) if training_rows else '| 尚未启动 | — | — | — | — | — |'}
+| 组 | 累计局数 | 累计原始状态 | 优化更新 | 增强后缓冲行 | 年龄均值/中位数(局) | Loss | 策略熵 | 自G30累计CPU小时 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+{chr(10).join(training_rows) if training_rows else '| 尚未启动 | — | — | — | — | — | — | — | — |'}
 
 完整Adam/Replay/RNG状态和里程碑训练状态通过独立Drive恢复包保存；模型权重、训练摘要、阶段评测、逐局棋谱及本报告放在本分支。R1源于V6.9同一串行训练臂，G30000/G35000状态hash、seed、核心config hash、buffer容量和优化更新计数均一致，但历史训练中间状态缺失使得它不能用于完整的逐1K年龄重建。
 
@@ -1502,6 +1610,12 @@ G30000权重完全冻结，四档搜索分别对C@50ms与C@200ms。配置模拟�
 本实验每个回放容量只有一个训练种子，R2/R3采用同一初始化与随机状态，可形成同开局配对的容量对照，但不能估计跨种子方差。训练组间唯一区别为缓冲容量；PUCT预算的E1使用同一个G30000冻结权重。得分率是实战测量，Loss、搜索次数或单局胜负都不单独作为棋力结论。
 
 最终是否扩池由40局对手赛及配对区间共同判断：如果对R1的配对区间覆盖0，证据只支持尚未区分；若对部分对手提升而对其他对手下降，需按对手分开解释。回放年龄只对V7.2新加入的样本可精确追踪；G30000已有行是左截尾未知，报告中不会伪造其绝对年龄。
+
+### 关键发现与下一步
+
+- **实战搜索：**对C@50ms，PUCT-400得分率 `{e1_scores[(400, 'C@50ms')]:.1%}`，最高观测点PUCT-1600为 `{e1_scores[(1600, 'C@50ms')]:.1%}`，PUCT-3200回落到 `{e1_scores[(3200, 'C@50ms')]:.1%}`；平均单步CPU从 `{e1_times[(400, 'C@50ms')]:.2f}` 秒升至 `{e1_times[(3200, 'C@50ms')]:.2f}` 秒。对C@200ms，PUCT-3200为 `{e1_scores[(3200, 'C@200ms')]:.1%}`，仍远低于50%。样本下未观察到稳定突破，收益非单调且计算成本显著增加。
+- **回放容量：**R2/R3对A相对R1的配对得分分别变化 `{capacity_50_vs_r1_a['mean_same_opening_score_difference']:+.1%}`（95%区间 `{capacity_50_vs_r1_a['paired_bootstrap_ci95'][0]:+.1%}–{capacity_50_vs_r1_a['paired_bootstrap_ci95'][1]:+.1%}`）和 `{capacity_100_vs_r1_a['mean_same_opening_score_difference']:+.1%}`（`{capacity_100_vs_r1_a['paired_bootstrap_ci95'][0]:+.1%}–{capacity_100_vs_r1_a['paired_bootstrap_ci95'][1]:+.1%}`）。但相对R1对两档C的区间覆盖0；100K相对50K的直接区间亦见表。单训练种子不足以判断池容量的普遍因果效应。
+- **训练过程：**R2阶段开发分数在31K–35K之间波动，R3也有明显波动；100K池的样本年龄更大。本次小样本未证明扩大容量可以减少棋力退化。建议下一轮用多个训练种子复现实验，并预先选定A/B与C对手分别作为目标指标；不建议直接把池容量继续放大。
 
 ## 文件与审计
 

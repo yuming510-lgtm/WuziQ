@@ -1,5 +1,6 @@
-# Full optimizer/replay/RNG states and self-play replay arrays are preserved in
-# the verified V7.2 Drive snapshots; Git stores model-only checkpoints/results.
+# Full optimizer/replay/RNG states are preserved in verified Drive snapshots.
+# Raw self-play JSON/NPZ pairs are bundled in the verified Drive data archive;
+# Git stores model-only checkpoints and match/evaluation results.
 e2/checkpoints/**/*.pt
 e2/checkpoints/**/*.model
 e2/raw/selfplay/**/*.json
