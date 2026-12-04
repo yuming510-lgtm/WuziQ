@@ -1,0 +1,31 @@
+{
+  "historical_checkpoint": "Codex serial G35000",
+  "archive_path": "V7.3 recovery archive / serial_G35000.zip",
+  "archive_sha256": "ec55cf32e67f225f692981c41b68cba8eddb1ce91ccf205d0ca44ff8db5c82af",
+  "full_training_state_sha256": "91c6556a121d46de7c5cc6a70e395ee72174454cfede2766c0f3662183f5a07f",
+  "model_sha256": "48ef2fde2dbe586932276003f2c57326882f007d45fd19eda56859c1b4235eec",
+  "fields": {
+    "arm_id": "reference400_empty",
+    "config_sha256": "ed39282807bc1d6a681ffa3afdeb4452587d117b29b18d372e06cb98c079d660",
+    "board_size": 9,
+    "game_count": 35000,
+    "environment_states": 609232,
+    "update_count": 34999,
+    "base_seed": 590502,
+    "cumulative_cpu_seconds": 558483.5605733251
+  },
+  "expected_protocol_match": {
+    "same_architecture": "original CNN 32/64/128",
+    "same_training_config_sha256": "ed39282807bc1d6a681ffa3afdeb4452587d117b29b18d372e06cb98c079d660",
+    "same_seed": 590502,
+    "serial_route": true,
+    "empty_board_self_play": true,
+    "PUCT": 400,
+    "c_puct": 5,
+    "replay_capacity": 10000,
+    "batch_size": 512,
+    "augmentation": "D4 x8"
+  },
+  "reuse_decision": "Do not substitute for the registered O1 run; independently rerun from the verified G30000 state to produce this experiment’s G31K-G35K full-state milestones. Compare the resulting G35K weights with this historical checkpoint afterward.",
+  "status": "verified_as_identity_compatible_cross_check"
+}

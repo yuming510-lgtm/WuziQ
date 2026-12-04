@@ -1,0 +1,91 @@
+{
+  "experiment_id": "wuziq-alphazero-g-v7-4-e4-opening",
+  "baseline_commit": "ee21194909002628318f7b0bb546aec63e8936d0",
+  "evaluation_baseline_commit": "aa6ce6725beb98fb917ccf406db87a67599e69dd",
+  "source_training_state_sha256": "e9a44473fe788d095bb72210f9093ff60ede59dcc8e107a55708fd90917c118d",
+  "board_size": 9,
+  "n_in_row": 5,
+  "groups": {
+    "O1": {
+      "opening_policy": "100% empty board",
+      "added_games": 5000
+    },
+    "O2": {
+      "opening_policy": "50% empty board + 50% fixed-seed random balanced six-ply opening",
+      "added_games": 5000
+    }
+  },
+  "shared_training_parameters": {
+    "architecture": "original CNN 32/64/128",
+    "initialization": "both arms resume independently from the exact Codex G30000 full state",
+    "self_play": "serial, 400 PUCT simulations, c_puct=5, root noise on for self-play",
+    "replay_buffer_capacity": 10000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "weight_decay": 0.0001,
+    "learning_rate": 0.002,
+    "kl_target": 0.02,
+    "epochs_per_game": 5,
+    "adaptive_kl_learning_rate": true,
+    "d4_augmentation": 8,
+    "teacher_games": false,
+    "teacher_opening_labels": false,
+    "distillation": false,
+    "handcrafted_tactical_reward": false,
+    "seed": 590502,
+    "seed_plan": "continue the V6.9 cumulative game-index seed schedule"
+  },
+  "opening_generation": {
+    "seed": 740400,
+    "random_openings": 2500,
+    "plies": 6,
+    "black_stones": 3,
+    "white_stones": 3,
+    "d4_equivalent_deduplication": true,
+    "reject_terminal_prefix": true,
+    "reject_immediate_win_for_either_color": true,
+    "strata": [
+      "center",
+      "edge",
+      "dispersed"
+    ],
+    "training_seed_labels": false,
+    "teacher_followup_moves": false,
+    "schedule_sha256": "73d5ba1b455be06d6d90c882b44b17c195abca82ee327183390978eb3a671607",
+    "training_openings_gzip_sha256": "9b4b012de2dd8a68a826c82e27f583fb69ccab1316142020245f63bc66bb87d5"
+  },
+  "milestone_games": [
+    31000,
+    32000,
+    33000,
+    34000,
+    35000
+  ],
+  "limits": {
+    "total_cpu_hours_soft_budget": 120,
+    "training_threads_per_process": 1,
+    "parallel_arms_allowed": true,
+    "async_self_play": false
+  },
+  "evaluation": {
+    "opponents": [
+      "A",
+      "B@50ms",
+      "C@50ms",
+      "C@200ms"
+    ],
+    "models": [
+      "Codex-G30000",
+      "O1-G35000",
+      "O2-G35000"
+    ],
+    "games_per_model_opponent": 40,
+    "opening_groups": 20,
+    "side_swap": true,
+    "puct_simulations": 400,
+    "opening_seed": 740401,
+    "opening_schedule_sha256": "a099bd9fc4459dc170b13b72e75703d056e8894ad6e7240cf28f2ad0115ebaae"
+  },
+  "historical_O1_G35000_reuse_check": "Historical full state matches the specified architecture, protocol, seed and identity. O1 will still be independently rerun from G30000 so the full 31K-35K checkpoint schedule is produced in this experiment. Historical G35000 is reserved as an independent lineage cross-check.",
+  "status": "registered_before_training"
+}
