@@ -1,0 +1,49 @@
+{
+  "hardware": {
+    "cpu_affinity_count": 9,
+    "gpu": "none",
+    "available_memory_bytes": 9503858688,
+    "available_memory_gib": 8.85,
+    "disk_total_bytes": 20957446144,
+    "disk_free_bytes": 11764842496,
+    "torch_threads_per_training_process": 1,
+    "planned_parallel_training_arms": 4
+  },
+  "end_to_end_preflight": {
+    "N1_CNN": {
+      "params": 131132,
+      "one_30_move_game_cpu_s": 10.35352281,
+      "one_30_move_game_wall_s": 10.354132365,
+      "five_epoch_update_cpu_s": 1.950139036,
+      "peak_rss_mb": 483.7
+    },
+    "N2_ResNet": {
+      "params": 261148,
+      "one_30_move_game_cpu_s": 16.622195377,
+      "one_30_move_game_wall_s": 16.64363275,
+      "five_epoch_update_cpu_s": 3.252791842,
+      "peak_rss_mb": 525.32
+    },
+    "G30_CNN": {
+      "one_14_move_game_cpu_s": 5.53149037,
+      "five_epoch_update_cpu_s": 1.689082436,
+      "peak_rss_mb": 549.97
+    }
+  },
+  "single_inference_ms": {
+    "CNN_median": 0.3196255,
+    "CNN_p95": 0.50663075,
+    "ResNet_median": 0.80497,
+    "ResNet_p95": 1.106737
+  },
+  "estimated_total_training_cpu_hours_range": [
+    65,
+    90
+  ],
+  "estimated_evaluation_and_audit_cpu_hours_range": [
+    4,
+    10
+  ],
+  "hard_budget_cpu_hours": 120,
+  "note": "CPU estimates are preflight projections only. Final accounting will use actual process CPU counters; these measurements are not reported as long-run training costs."
+}

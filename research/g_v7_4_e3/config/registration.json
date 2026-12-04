@@ -1,0 +1,76 @@
+{
+  "experiment_id": "wuziq-alphazero-g-v7-4-e3-network",
+  "baseline_commit": "ee21194909002628318f7b0bb546aec63e8936d0",
+  "evaluation_baseline_commit": "aa6ce6725beb98fb917ccf406db87a67599e69dd",
+  "board_size": 9,
+  "n_in_row": 5,
+  "device": "cpu",
+  "groups": {
+    "N1": {
+      "architecture": "original CNN 32/64/128",
+      "architecture_id": "cnn32_64_128",
+      "initialization": "random",
+      "added_games": 5000
+    },
+    "N2": {
+      "architecture": "3-block ResNet, 64 channels",
+      "architecture_id": "resnet64x3",
+      "initialization": "random",
+      "added_games": 5000
+    }
+  },
+  "shared_training_parameters": {
+    "self_play": "serial, 400 PUCT simulations, c_puct=5, root noise on for self-play",
+    "replay_buffer_capacity": 10000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "weight_decay": 0.0001,
+    "learning_rate": 0.002,
+    "kl_target": 0.02,
+    "epochs_per_game": 5,
+    "adaptive_kl_learning_rate": true,
+    "d4_augmentation": 8,
+    "opening": "empty board",
+    "teacher_games": false,
+    "distillation": false,
+    "handcrafted_tactical_reward": false,
+    "seed": 590502,
+    "seed_plan": "same base seed and cumulative game-index seed schedule for both architectures"
+  },
+  "milestone_games": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+  ],
+  "limits": {
+    "total_cpu_hours_soft_budget": 120,
+    "training_threads_per_process": 1,
+    "parallel_arms_allowed": true,
+    "async_self_play": false
+  },
+  "evaluation": {
+    "opponents": [
+      "A",
+      "B@50ms",
+      "C@50ms",
+      "C@200ms"
+    ],
+    "models": [
+      "N1-G1000",
+      "N1-G3000",
+      "N1-G5000",
+      "N2-G1000",
+      "N2-G3000",
+      "N2-G5000"
+    ],
+    "games_per_model_opponent": 40,
+    "opening_groups": 20,
+    "side_swap": true,
+    "puct_simulations": 400,
+    "opening_seed": 740401,
+    "opening_schedule_sha256": "a099bd9fc4459dc170b13b72e75703d056e8894ad6e7240cf28f2ad0115ebaae"
+  },
+  "status": "registered_before_training"
+}
