@@ -53,3 +53,26 @@ def test_checkpoint_restores_architecture_optimizer_replay_and_rng(tmp_path: Pat
     assert result["valid"] is True
     assert result["optimizer_updates"] == 0
     assert result["replay_rows"] == 0
+
+
+def test_checkpoint_accepts_reference_replay_warmup_without_optimizer_steps(tmp_path: Path) -> None:
+    write_registration(tmp_path)
+    arm = "N2_ResNet"
+    model = make_model(arm)
+    config = json.loads((tmp_path / ARTIFACT / "config/experiment.json").read_text())
+    payload = _checkpoint_payload(model, arm, config["config_sha256"],
+                                  2, 59, 0, 1.0, __import__("collections").deque(maxlen=10_000),
+                                  1.0, {})
+    checkpoint = tmp_path / ARTIFACT / f"checkpoints/{arm}/training_state.pt"
+    checkpoint.parent.mkdir(parents=True)
+    torch.save(payload, checkpoint)
+    metrics = tmp_path / ARTIFACT / f"results/training/{arm}.jsonl"
+    metrics.parent.mkdir(parents=True)
+    metrics.write_text("".join(json.dumps({
+        "game_id": f"{arm}-game-{index:05d}", "optimizer_updates": 0,
+    }) + "\n" for index in range(2)))
+
+    result = validate_training_checkpoint(checkpoint, arm=arm, expected_games=2, root=tmp_path)
+    assert result["valid"] is True
+    assert result["games"] == 2
+    assert result["optimizer_updates"] == 0

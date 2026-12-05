@@ -334,8 +334,33 @@ def validate_training_checkpoint(path: str | Path, *, arm: str | None = None,
     games = int(payload.get("game_count", -1))
     if expected_games is not None and games != int(expected_games):
         raise ValueError(f"checkpoint game count mismatch: {games} != {expected_games}")
-    if int(payload.get("update_count", -1)) not in {max(games - 1, 0), games}:
-        raise ValueError("checkpoint optimizer update count differs from complete-game count")
+    update_count = int(payload.get("update_count", -1))
+    if update_count < 0 or update_count > games:
+        raise ValueError("checkpoint optimizer update count is outside the complete-game range")
+    # The upstream AlphaZero reference only starts optimizing after the replay
+    # buffer contains a full batch. Early complete games can therefore have no
+    # optimizer step; validate the counter against durable per-game metrics
+    # instead of assuming exactly one update for every game from game zero.
+    history_path = root / ARTIFACT / "results/training" / f"{expected_arm}.jsonl"
+    if games == 0:
+        if update_count != 0:
+            raise ValueError("an unplayed checkpoint has optimizer updates")
+    else:
+        if not history_path.is_file():
+            raise ValueError("checkpoint is missing its durable per-game training metrics")
+        rows = [json.loads(line) for line in history_path.read_text(encoding="utf-8").splitlines() if line]
+        if len(rows) != games:
+            raise ValueError(f"checkpoint metric row count mismatch: {len(rows)} != {games}")
+        expected_ids = [f"{expected_arm}-game-{index:05d}" for index in range(games)]
+        actual_ids = [str(row.get("game_id")) for row in rows]
+        if actual_ids != expected_ids or len(set(actual_ids)) != games:
+            raise ValueError("checkpoint metrics contain missing, reordered, or duplicate game IDs")
+        counters = [int(row.get("optimizer_updates", -1)) for row in rows]
+        if any(current < previous or current - previous not in (0, 1)
+               for previous, current in zip([0, *counters[:-1]], counters)):
+            raise ValueError("per-game optimizer update counter is not monotonic at one update per game")
+        if counters[-1] != update_count:
+            raise ValueError("checkpoint optimizer update count disagrees with durable per-game metrics")
     model = make_model(expected_arm, SEED)
     model.load_policy_param(payload["model_state"])
     model.optimizer.load_state_dict(payload["optimizer_state"])
@@ -348,7 +373,7 @@ def validate_training_checkpoint(path: str | Path, *, arm: str | None = None,
     digest = sha_file(path)
     return {"valid": True, "arm": expected_arm, "games": games,
             "environment_states": int(payload["environment_states"]),
-            "optimizer_updates": int(payload["update_count"]), "replay_rows": len(payload["replay_buffer"]),
+            "optimizer_updates": update_count, "replay_rows": len(payload["replay_buffer"]),
             "sha256": digest, "bytes": Path(path).stat().st_size,
             "cumulative_cpu_seconds": float(payload.get("cumulative_cpu_seconds", 0.0))}
 
