@@ -1,0 +1,83 @@
+{
+  "arms": [
+    {
+      "actual_first_root_visits": 399,
+      "architecture": "N1_CNN",
+      "arm": "N1_CNN",
+      "configured_simulations_per_move": 400,
+      "cpu_seconds_per_training_position": 0.45754767018421055,
+      "discarded_entropy": 4.393944263458252,
+      "discarded_loss": 4.394967555999756,
+      "mean_search_cpu_seconds": 0.457110574131579,
+      "mean_tree_depth": 3.0,
+      "one_512_batch_update_cpu_seconds": 0.7918897959999995,
+      "parameter_count": 131132,
+      "preflight_game_moves": 38,
+      "preflight_game_states": 38,
+      "selfplay_cpu_seconds": 17.386811467
+    },
+    {
+      "actual_first_root_visits": 399,
+      "architecture": "N2_ResNet",
+      "arm": "N2_ResNet",
+      "configured_simulations_per_move": 400,
+      "cpu_seconds_per_training_position": 0.6683442771428573,
+      "discarded_entropy": 4.393298625946045,
+      "discarded_loss": 4.396696090698242,
+      "mean_search_cpu_seconds": 0.6679739046071428,
+      "mean_tree_depth": 2.9642857142857144,
+      "one_512_batch_update_cpu_seconds": 1.0904611679999974,
+      "parameter_count": 261148,
+      "preflight_game_moves": 28,
+      "preflight_game_states": 28,
+      "selfplay_cpu_seconds": 18.713639760000003
+    }
+  ],
+  "conservative_cpu_hours": 92.31931088090278,
+  "cpu_budget_hours": 80.0,
+  "created_at_utc": "2026-12-05T21:45:06.912159+00:00",
+  "estimate_method": "one actual 9x9 PUCT-400 self-play game and one discarded 512-sample optimizer update per architecture; uses measured per-game CPU as normal and 0.75x/1.75x bounds; periodically recalibrate from completed training games",
+  "experiment_id": "wuziq-alphazero-g-v7-4-e3-network-codex",
+  "formal_training_started": false,
+  "hardware": {
+    "cpu_count_available": 3,
+    "cpu_count_os": 3,
+    "disk_bytes_available": 1971310592,
+    "memory_bytes": 9293246464,
+    "python": "3.12.14",
+    "pytorch": "2.15.0+cpu",
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "normal_cpu_hours": 52.753891931944445,
+  "optimistic_cpu_hours": 39.56541894895833,
+  "projected_cpu_hours_by_arm": {
+    "N1_CNN": 25.24819619861111,
+    "N2_ResNet": 27.505695733333333
+  },
+  "projected_total_training_cpu_hours": 52.753891931944445,
+  "selected_training_threads": 1,
+  "evaluation_reference": {
+    "v7_1_reference_cpu_hours": {
+      "conservative": 3.7542390648999997,
+      "normal": 2.5028260432666665,
+      "optimistic": 1.8771195324499999
+    },
+    "architecture_adjustment_factor": 1.25,
+    "eval_estimate_cpu_hours": {
+      "optimistic": 2.3463994155625,
+      "normal": 3.128532554083333,
+      "conservative": 4.692798831125
+    },
+    "combined_estimate_cpu_hours": {
+      "optimistic": 41.91181836452083,
+      "normal": 55.88242448602778,
+      "conservative": 97.01210971202778
+    },
+    "wall_clock_hours_at_single_training_thread": {
+      "optimistic": 40.347552087479166,
+      "normal": 53.79673611663889,
+      "conservative": 93.88357715794444
+    }
+  }
+}

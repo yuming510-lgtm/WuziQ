@@ -1,0 +1,811 @@
+{
+  "board_size": 9,
+  "experiment_id": "wuziq-alphazero-g-v7-4-e3-network-codex",
+  "file_sha256": "6a73310611800b42c360ef67339857f043224ee8518ace72cb49ec1c1526c255",
+  "games_per_model_opponent": 40,
+  "historical_d4_overlap": 0,
+  "history_scan": {
+    "parse_errors": [],
+    "parsed_json_files": 53161,
+    "scan_roots": [
+      "/workspace/WuziQ",
+      "/workspace/WuziQ-f-v1",
+      "/workspace/WuziQ-f-v2",
+      "/workspace/WuziQ-g-v1",
+      "/workspace/WuziQ-g-v2",
+      "/workspace/WuziQ-g-v3",
+      "/workspace/WuziQ-g-v4-1",
+      "/workspace/WuziQ-g-v4-2",
+      "/workspace/WuziQ-g-v6",
+      "/workspace/WuziQ-g-v6-1",
+      "/workspace/WuziQ-g-v6-2-selfplay-scale",
+      "/workspace/WuziQ-g-v6-5",
+      "/workspace/WuziQ-research",
+      "/workspace/WuziQ-v4b",
+      "/workspace/WuziQ-v4c",
+      "/workspace/WuziQ-v5",
+      "/workspace/WuziQ-v6",
+      "/workspace/WuziQ-v6-2",
+      "/workspace/WuziQ-v6-3"
+    ],
+    "unique_d4_openings": 11758
+  },
+  "n_in_row": 5,
+  "opening_keys_sha256": [
+    "d6156ddf148b03475b876081f377d48e0c851fbcbbc630ec1b5ec6974a5d72d2",
+    "4b66c629e18718063b2d4ac6000496ad46b3a58ce7b4908830de81de3d79de5e",
+    "65079b7ec8b679a372a2cb7fa4cba7e19cc79d71056426df4238a8227899f19b",
+    "071ee51c9668374c60882a5b633a2fcb0932178abbc5e5912939d5d68ff88eb7",
+    "add6779a2e38bdf9a9edd7a4a9c3e632d0e46fd3f511e8e4084d42364e300bbd",
+    "8a08e60ef249b9f0e5aaa10543ae4f39a30679c42379474141f96876fb7adc27",
+    "8f0004d33775f769b7552ada5d1312f947d0c5524daae8988b96559611161ade",
+    "c101f2ebb9f6d967af5cd95d1cab17a6de5c02e243bde559828cc6b757971060",
+    "5729abcdc957172e0f761ec1ad56a4e0e9276f6c5dfe56d9f9016c2a26087919",
+    "4e5ecaefa3b01826fc5435e30c2377f971d3246ba56e93181c2dd8628c79bf1d",
+    "16087bf53c51d3c57aaeadbc84c3af726602f50ff74229c462b75337295c8e41",
+    "996d8e88b4f5ff712bd086dc95c753c5d9bef0ff863dbbfb877bb81326ecf074",
+    "bdf3acbb82b71710543394180d18c5e297fb609d984d48dab20adc5b43d14897",
+    "4fc536493965622dcd736c716925aec35648c47abff4ec63a830d5bb1953611e",
+    "cfd6304b99efebbddc9a32225e24ef09fb7f33d2f665b35c931628842928e788",
+    "0df6e8c9ddf51034a24a0fa6e1f52b125c77229bef2ab728358e3daacc5cf33b",
+    "c597e0535a3f06193870816b65e217ac9cb4eec7066e0214cf14ec5fae9e96fc",
+    "451b43d24d1dcc883fde848d63c1dc970d1ccb638d3754c3923b3e41472917df",
+    "6ed90e2da3d581c77a2c4bbb87ab514f78233063c7653db42bfd395abf8e8070",
+    "7d036cce6e38364fde362f1e6f596ededff3395542c7e937ec99d0236e8fd8e9"
+  ],
+  "opening_plies": 6,
+  "openings": [
+    {
+      "moves": [
+        {
+          "col": 0,
+          "player": "B",
+          "row": 8
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 3
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 8,
+          "player": "W",
+          "row": 5
+        },
+        {
+          "col": 1,
+          "player": "B",
+          "row": 3
+        },
+        {
+          "col": 0,
+          "player": "W",
+          "row": 5
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-000",
+      "seed": 740403
+    },
+    {
+      "moves": [
+        {
+          "col": 7,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 1,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 8,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 5
+        },
+        {
+          "col": 7,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 1,
+          "player": "W",
+          "row": 8
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-001",
+      "seed": 740404
+    },
+    {
+      "moves": [
+        {
+          "col": 3,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 5,
+          "player": "B",
+          "row": 3
+        },
+        {
+          "col": 1,
+          "player": "W",
+          "row": 5
+        },
+        {
+          "col": 7,
+          "player": "B",
+          "row": 5
+        },
+        {
+          "col": 1,
+          "player": "W",
+          "row": 3
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-002",
+      "seed": 740405
+    },
+    {
+      "moves": [
+        {
+          "col": 6,
+          "player": "B",
+          "row": 5
+        },
+        {
+          "col": 8,
+          "player": "W",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 7
+        },
+        {
+          "col": 5,
+          "player": "B",
+          "row": 6
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 6
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-003",
+      "seed": 740406
+    },
+    {
+      "moves": [
+        {
+          "col": 6,
+          "player": "B",
+          "row": 3
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 3
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 3
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-004",
+      "seed": 740407
+    },
+    {
+      "moves": [
+        {
+          "col": 0,
+          "player": "B",
+          "row": 3
+        },
+        {
+          "col": 0,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 8
+        },
+        {
+          "col": 6,
+          "player": "W",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 0,
+          "player": "W",
+          "row": 0
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-005",
+      "seed": 740408
+    },
+    {
+      "moves": [
+        {
+          "col": 8,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 6,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 8
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 7
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 3
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 1
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-006",
+      "seed": 740409
+    },
+    {
+      "moves": [
+        {
+          "col": 6,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 8
+        },
+        {
+          "col": 0,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 5
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 4
+        },
+        {
+          "col": 8,
+          "player": "W",
+          "row": 0
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-007",
+      "seed": 740410
+    },
+    {
+      "moves": [
+        {
+          "col": 4,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 2
+        },
+        {
+          "col": 5,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 0,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 7,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 3
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-008",
+      "seed": 740411
+    },
+    {
+      "moves": [
+        {
+          "col": 3,
+          "player": "B",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 8
+        },
+        {
+          "col": 0,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 3
+        },
+        {
+          "col": 7,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 2
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-009",
+      "seed": 740412
+    },
+    {
+      "moves": [
+        {
+          "col": 5,
+          "player": "B",
+          "row": 8
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 4
+        },
+        {
+          "col": 6,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 8
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-010",
+      "seed": 740413
+    },
+    {
+      "moves": [
+        {
+          "col": 3,
+          "player": "B",
+          "row": 5
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 1
+        },
+        {
+          "col": 7,
+          "player": "B",
+          "row": 4
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 1
+        },
+        {
+          "col": 5,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 6
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-011",
+      "seed": 740414
+    },
+    {
+      "moves": [
+        {
+          "col": 3,
+          "player": "B",
+          "row": 2
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 8
+        },
+        {
+          "col": 0,
+          "player": "W",
+          "row": 5
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 4
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 8
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-012",
+      "seed": 740415
+    },
+    {
+      "moves": [
+        {
+          "col": 2,
+          "player": "B",
+          "row": 4
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 0,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 5
+        },
+        {
+          "col": 1,
+          "player": "B",
+          "row": 8
+        },
+        {
+          "col": 3,
+          "player": "W",
+          "row": 7
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-013",
+      "seed": 740416
+    },
+    {
+      "moves": [
+        {
+          "col": 6,
+          "player": "B",
+          "row": 5
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 2
+        },
+        {
+          "col": 7,
+          "player": "B",
+          "row": 4
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 1
+        },
+        {
+          "col": 1,
+          "player": "B",
+          "row": 3
+        },
+        {
+          "col": 8,
+          "player": "W",
+          "row": 5
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-014",
+      "seed": 740417
+    },
+    {
+      "moves": [
+        {
+          "col": 2,
+          "player": "B",
+          "row": 5
+        },
+        {
+          "col": 6,
+          "player": "W",
+          "row": 6
+        },
+        {
+          "col": 0,
+          "player": "B",
+          "row": 6
+        },
+        {
+          "col": 1,
+          "player": "W",
+          "row": 3
+        },
+        {
+          "col": 0,
+          "player": "B",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "player": "W",
+          "row": 3
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-015",
+      "seed": 740418
+    },
+    {
+      "moves": [
+        {
+          "col": 7,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 2,
+          "player": "W",
+          "row": 2
+        },
+        {
+          "col": 1,
+          "player": "B",
+          "row": 6
+        },
+        {
+          "col": 1,
+          "player": "W",
+          "row": 1
+        },
+        {
+          "col": 8,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 5
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-016",
+      "seed": 740419
+    },
+    {
+      "moves": [
+        {
+          "col": 1,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 0,
+          "player": "W",
+          "row": 8
+        },
+        {
+          "col": 5,
+          "player": "B",
+          "row": 4
+        },
+        {
+          "col": 1,
+          "player": "W",
+          "row": 2
+        },
+        {
+          "col": 0,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 6
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-017",
+      "seed": 740420
+    },
+    {
+      "moves": [
+        {
+          "col": 0,
+          "player": "B",
+          "row": 5
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 3
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 4,
+          "player": "W",
+          "row": 2
+        },
+        {
+          "col": 4,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 2,
+          "player": "W",
+          "row": 6
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-018",
+      "seed": 740421
+    },
+    {
+      "moves": [
+        {
+          "col": 5,
+          "player": "B",
+          "row": 5
+        },
+        {
+          "col": 8,
+          "player": "W",
+          "row": 2
+        },
+        {
+          "col": 6,
+          "player": "B",
+          "row": 1
+        },
+        {
+          "col": 5,
+          "player": "W",
+          "row": 7
+        },
+        {
+          "col": 2,
+          "player": "B",
+          "row": 7
+        },
+        {
+          "col": 8,
+          "player": "W",
+          "row": 5
+        }
+      ],
+      "opening_group_id": "v7.4-e3-9x9-740403-019",
+      "seed": 740422
+    }
+  ],
+  "opponent_protocol": {
+    "A": {
+      "artificial_wait": false,
+      "engine": "original rule AI"
+    },
+    "B@50ms": {
+      "alpha_beta": false,
+      "candidate_radius": 2,
+      "engine": "pure Minimax",
+      "max_depth": 4,
+      "time_limit_seconds": 0.05
+    },
+    "C@200ms": {
+      "candidate_radius": 2,
+      "engine": "Alpha-Beta",
+      "max_depth": 69,
+      "time_limit_seconds": 0.2,
+      "timeout_returns_last_complete_depth": true
+    },
+    "C@50ms": {
+      "candidate_radius": 2,
+      "engine": "Alpha-Beta",
+      "max_depth": 69,
+      "time_limit_seconds": 0.05,
+      "timeout_returns_last_complete_depth": true
+    }
+  },
+  "pairs_per_model_opponent": 20,
+  "puct_simulations": 400,
+  "same_opening_color_and_seed_across_all_six_models": true,
+  "seed": 740403,
+  "source_evaluation_commit": "aa6ce6725beb98fb917ccf406db87a67599e69dd"
+}

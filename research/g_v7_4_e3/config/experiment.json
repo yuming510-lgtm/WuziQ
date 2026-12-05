@@ -1,0 +1,102 @@
+{
+  "board_size": 9,
+  "branch": "research/alphazero-g-v7-4-e3-network-codex",
+  "checkpoint_games": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+  ],
+  "config_sha256": "46aa27f2c9d2348dad5f8e1dd8a3afa3bdd6512e653a5993ad064c820320a5ed",
+  "drive_folder": {
+    "id": "1fB2FWpjxJNiIt_ecGFEED5C0bo8QuH2S",
+    "name": "WuziQ_V7.4_E3_Network_Codex_Recovery"
+  },
+  "evaluation": {
+    "B_protocol": {
+      "algorithm": "pure Minimax",
+      "alpha_beta": false,
+      "candidate_radius": 2,
+      "max_depth": 4,
+      "time_limit_seconds": 0.05
+    },
+    "C_protocol": {
+      "algorithm": "Minimax + Alpha-Beta",
+      "candidate_radius": 2,
+      "max_depth": 69,
+      "time_limits_seconds": {
+        "C@200ms": 0.2,
+        "C@50ms": 0.05
+      },
+      "timeout_returns_last_complete_depth": true
+    },
+    "games_per_model_opponent": 40,
+    "models": [
+      "N1_CNN_G1000",
+      "N1_CNN_G3000",
+      "N1_CNN_G5000",
+      "N2_ResNet_G1000",
+      "N2_ResNet_G3000",
+      "N2_ResNet_G5000"
+    ],
+    "opening_groups": 20,
+    "opening_plies": 6,
+    "opponents": [
+      "A",
+      "B@50ms",
+      "C@50ms",
+      "C@200ms"
+    ],
+    "paired_ci": "bootstrap paired two-color opening means; 10,000 resamples, deterministic seeds",
+    "puct_simulations": 400,
+    "root_noise": false,
+    "temperature": 0.001,
+    "torch_intraop_threads": 3,
+    "total_games": 960
+  },
+  "evaluation_base_commit": "aa6ce6725beb98fb917ccf406db87a67599e69dd",
+  "evaluation_seed": 740402,
+  "experiment_id": "wuziq-alphazero-g-v7-4-e3-network-codex",
+  "format_version": 1,
+  "n_in_row": 5,
+  "network_arms": {
+    "N1_CNN": {
+      "architecture": "vendored AlphaZero_Gomoku Net, 4-plane input; 32/64/128 3x3 conv trunk; existing policy/value heads",
+      "initialization": "random"
+    },
+    "N2_ResNet": {
+      "architecture": "4-plane input; 64-channel 3x3 stem; 3 two-convolution identity residual blocks; policy/value head dimensions/semantics match N1",
+      "initialization": "random"
+    }
+  },
+  "resources": {
+    "cpu_budget_hours": 80.0,
+    "evaluation_snapshot_cpu_seconds": 7200,
+    "evaluation_snapshot_games": 40,
+    "snapshot_cpu_seconds": 10800,
+    "snapshot_games": 250
+  },
+  "training": {
+    "augmentations_per_state": 8,
+    "batch_size": 512,
+    "buffer_size_augmented_samples": 10000,
+    "c_puct": 5.0,
+    "kl_target": 0.02,
+    "learning_rate": 0.002,
+    "maximum_epochs_per_update": 5,
+    "opening_policy": "empty board, same network both colors, serial self-play",
+    "optimizer": "Adam",
+    "rng_plan": "same base seed for both arms; game seed = base_seed + game_index*10007; no parallel self-play",
+    "root_noise_alpha": 0.3,
+    "root_noise_fraction": 0.25,
+    "simulations_per_move": 400,
+    "temperature": 1.0,
+    "torch_intraop_threads": 1,
+    "update_policy": "one original KL-adaptive policy/value update after each completed game when replay > batch_size",
+    "weight_decay": 0.0001
+  },
+  "training_base_commit": "ee21194909002628318f7b0bb546aec63e8936d0",
+  "training_games_per_arm": 5000,
+  "training_seed": 740401
+}

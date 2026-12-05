@@ -1,0 +1,59 @@
+{
+  "arms": [
+    {
+      "actual_first_root_visits": 399,
+      "architecture": "N1_CNN",
+      "arm": "N1_CNN",
+      "configured_simulations_per_move": 400,
+      "cpu_seconds_per_training_position": 1.1744691266052631,
+      "discarded_entropy": 4.393944263458252,
+      "discarded_loss": 4.394967555999756,
+      "mean_search_cpu_seconds": 1.1741220431052626,
+      "mean_tree_depth": 3.0,
+      "one_512_batch_update_cpu_seconds": 1.121689105999998,
+      "parameter_count": 131132,
+      "preflight_game_moves": 38,
+      "preflight_game_states": 38,
+      "selfplay_cpu_seconds": 44.629826811
+    },
+    {
+      "actual_first_root_visits": 399,
+      "architecture": "N2_ResNet",
+      "arm": "N2_ResNet",
+      "configured_simulations_per_move": 400,
+      "cpu_seconds_per_training_position": 1.6911732073928574,
+      "discarded_entropy": 4.393298625946045,
+      "discarded_loss": 4.396696090698242,
+      "mean_search_cpu_seconds": 1.6908307856071432,
+      "mean_tree_depth": 2.9642857142857144,
+      "one_512_batch_update_cpu_seconds": 1.3648147130000012,
+      "parameter_count": 261148,
+      "preflight_game_moves": 28,
+      "preflight_game_states": 28,
+      "selfplay_cpu_seconds": 47.352849807000005
+    }
+  ],
+  "conservative_cpu_hours": 229.6125913399306,
+  "cpu_budget_hours": 80.0,
+  "created_at_utc": "2026-12-05T21:40:49.110761+00:00",
+  "estimate_method": "one actual 9x9 PUCT-400 self-play game and one discarded 512-sample optimizer update per architecture; uses measured per-game CPU as normal and 0.75x/1.75x bounds; periodically recalibrate from completed training games",
+  "experiment_id": "wuziq-alphazero-g-v7-4-e3-network-codex",
+  "formal_training_started": false,
+  "hardware": {
+    "cpu_count_available": 3,
+    "cpu_count_os": 3,
+    "disk_bytes_available": 1971326976,
+    "memory_bytes": 9313595392,
+    "python": "3.12.14",
+    "pytorch": "2.15.0+cpu",
+    "torch_interop_threads": 3,
+    "torch_threads": 3
+  },
+  "normal_cpu_hours": 131.2071950513889,
+  "optimistic_cpu_hours": 98.40539628854168,
+  "projected_cpu_hours_by_arm": {
+    "N1_CNN": 63.543772106944445,
+    "N2_ResNet": 67.66342294444446
+  },
+  "projected_total_training_cpu_hours": 131.2071950513889
+}
