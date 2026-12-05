@@ -51,8 +51,19 @@ def _paths_for_training(root: Path, arm: str, label: str) -> list[Path]:
         row = json.loads(progress.read_text(encoding="utf-8"))
         completed_games = int(row.get("games_completed", -1))
         payload = __import__("torch").load(state, map_location="cpu", weights_only=False)
-        if completed_games != int(payload.get("game_count", -2)):
-            raise ValueError("training progress and complete checkpoint counters differ at snapshot boundary")
+        checkpoint_games = int(payload.get("game_count", -2))
+        if completed_games < checkpoint_games:
+            raise ValueError("training progress is behind the complete checkpoint")
+        # Preserve complete raw games after the last optimizer checkpoint. On
+        # restore, the training loop consumes these samples in order to reproduce
+        # updates without generating/counting the games a second time.
+        raw_dir = root / training.ARTIFACT / "raw/selfplay" / arm
+        for index in range(checkpoint_games, completed_games):
+            game_id = f"{arm}-game-{index:05d}"
+            for raw_path in (raw_dir / f"{game_id}.json", raw_dir / f"{game_id}.npz"):
+                if not raw_path.is_file():
+                    raise ValueError(f"pending game {game_id} is not fully durable for snapshot")
+                files.append(raw_path)
     return [path for path in files if path.is_file()]
 
 
