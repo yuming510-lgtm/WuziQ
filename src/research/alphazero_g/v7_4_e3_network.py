@@ -528,7 +528,8 @@ def train_batch(root: str | Path = ROOT, *, arm: str, stop_games: int,
             update_started = time.process_time()
             loss, entropy, lr_multiplier = _policy_update(
                 model, replay, batch_size=int(config_training["batch_size"]),
-                epochs=int(config_training["epochs"]), learning_rate=float(config_training["learning_rate"]),
+                epochs=int(config_training["maximum_epochs_per_update"]),
+                learning_rate=float(config_training["learning_rate"]),
                 kl_target=float(config_training["kl_target"]), lr_multiplier=lr_multiplier,
             )
             update_cpu = time.process_time() - update_started
