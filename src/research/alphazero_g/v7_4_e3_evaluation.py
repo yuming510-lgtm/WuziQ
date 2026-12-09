@@ -572,6 +572,9 @@ def _write_csv(root: Path, summaries: list[dict[str, Any]], pairwise: list[dict[
 def draw_charts(root: Path, summaries: list[dict[str, Any]]) -> list[str]:
     chart_dir = artifact_path(root) / "charts"
     chart_dir.mkdir(parents=True, exist_ok=True)
+    # The default DejaVu font lacks the Chinese labels used by these figures.
+    plt.rcParams["font.family"] = ["Noto Sans CJK SC", "DejaVu Sans"]
+    plt.rcParams["axes.unicode_minus"] = False
     colors = {"A": "#2878B5", "B@50ms": "#E07B39", "C@50ms": "#32965A", "C@200ms": "#C94949"}
     by_key = {(row["model_id"], row["opponent"]): row for row in summaries}
     fig, axes = plt.subplots(2, 2, figsize=(11, 8), sharey=True)

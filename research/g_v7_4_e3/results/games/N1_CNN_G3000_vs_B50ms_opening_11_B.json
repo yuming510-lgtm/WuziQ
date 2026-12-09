@@ -1,0 +1,282 @@
+{
+  "architecture": "N1_CNN",
+  "board_size": 9,
+  "candidate_color": "B",
+  "candidate_config": {
+    "algorithm": "AlphaZero PUCT",
+    "c_puct": 5.0,
+    "configured_simulations": 400,
+    "root_action_visits_expected": 399,
+    "root_noise": false,
+    "temperature": 0.001
+  },
+  "candidate_cpu_seconds": 8.823080528999952,
+  "candidate_games": 3000,
+  "candidate_model_sha256": "6f55b2a59b1b9d90d534446abb044e8eb6c2f9fa940fd4355c31f4fc3a02e7f9",
+  "experiment_id": "wuziq-alphazero-g-v7-4-e3-network-codex",
+  "format_version": 1,
+  "game_id": "N1_CNN_G3000_vs_B50ms_opening_11_B",
+  "model_id": "N1_CNN_G3000",
+  "move_count": 16,
+  "moves": [
+    {
+      "actor": "opening",
+      "col": 3,
+      "opening": true,
+      "player": "B",
+      "row": 5
+    },
+    {
+      "actor": "opening",
+      "col": 3,
+      "opening": true,
+      "player": "W",
+      "row": 1
+    },
+    {
+      "actor": "opening",
+      "col": 7,
+      "opening": true,
+      "player": "B",
+      "row": 4
+    },
+    {
+      "actor": "opening",
+      "col": 4,
+      "opening": true,
+      "player": "W",
+      "row": 1
+    },
+    {
+      "actor": "opening",
+      "col": 5,
+      "opening": true,
+      "player": "B",
+      "row": 2
+    },
+    {
+      "actor": "opening",
+      "col": 7,
+      "opening": true,
+      "player": "W",
+      "row": 6
+    },
+    {
+      "actor": "N1_CNN_G3000",
+      "algorithm": "AlphaZero-PUCT",
+      "col": 5,
+      "configured_simulations": 400,
+      "cpu_seconds": 1.9257330389999936,
+      "elapsed_seconds": 0.9547379839932546,
+      "network_root_value": 0.37960362434387207,
+      "opening": false,
+      "player": "B",
+      "root_action_visits": 399,
+      "row": 1,
+      "search_depth": 12,
+      "search_nodes": 27290,
+      "timed_out": false
+    },
+    {
+      "actor": "B@50ms",
+      "algorithm": "pure Minimax",
+      "candidate_radius": 2,
+      "col": 2,
+      "configured_time_limit_seconds": 0.05,
+      "cpu_seconds": 0.04511272900001018,
+      "cutoffs": 0,
+      "elapsed_seconds": 0.04511520199594088,
+      "max_depth": 4,
+      "opening": false,
+      "player": "W",
+      "row": 1,
+      "search_depth": 1,
+      "search_nodes": 499,
+      "timed_out": true
+    },
+    {
+      "actor": "N1_CNN_G3000",
+      "algorithm": "AlphaZero-PUCT",
+      "col": 1,
+      "configured_simulations": 400,
+      "cpu_seconds": 1.7558316229999775,
+      "elapsed_seconds": 0.8547748480050359,
+      "network_root_value": 0.9945156574249268,
+      "opening": false,
+      "player": "B",
+      "root_action_visits": 399,
+      "row": 1,
+      "search_depth": 11,
+      "search_nodes": 26691,
+      "timed_out": false
+    },
+    {
+      "actor": "B@50ms",
+      "algorithm": "pure Minimax",
+      "candidate_radius": 2,
+      "col": 5,
+      "configured_time_limit_seconds": 0.05,
+      "cpu_seconds": 0.044922093999986146,
+      "cutoffs": 0,
+      "elapsed_seconds": 0.04514932101301383,
+      "max_depth": 4,
+      "opening": false,
+      "player": "W",
+      "row": 4,
+      "search_depth": 1,
+      "search_nodes": 419,
+      "timed_out": true
+    },
+    {
+      "actor": "N1_CNN_G3000",
+      "algorithm": "AlphaZero-PUCT",
+      "col": 2,
+      "configured_simulations": 400,
+      "cpu_seconds": 1.6855113750000044,
+      "elapsed_seconds": 0.8673549219965935,
+      "network_root_value": 0.9936542510986328,
+      "opening": false,
+      "player": "B",
+      "root_action_visits": 399,
+      "row": 2,
+      "search_depth": 9,
+      "search_nodes": 25823,
+      "timed_out": false
+    },
+    {
+      "actor": "B@50ms",
+      "algorithm": "pure Minimax",
+      "candidate_radius": 2,
+      "col": 4,
+      "configured_time_limit_seconds": 0.05,
+      "cpu_seconds": 0.04507901699997774,
+      "cutoffs": 0,
+      "elapsed_seconds": 0.04509956699621398,
+      "max_depth": 4,
+      "opening": false,
+      "player": "W",
+      "row": 3,
+      "search_depth": 1,
+      "search_nodes": 488,
+      "timed_out": true
+    },
+    {
+      "actor": "N1_CNN_G3000",
+      "algorithm": "AlphaZero-PUCT",
+      "col": 3,
+      "configured_simulations": 400,
+      "cpu_seconds": 2.050014983999972,
+      "elapsed_seconds": 0.9885144209983991,
+      "network_root_value": 0.9505575299263,
+      "opening": false,
+      "player": "B",
+      "root_action_visits": 399,
+      "row": 2,
+      "search_depth": 13,
+      "search_nodes": 20412,
+      "timed_out": false
+    },
+    {
+      "actor": "B@50ms",
+      "algorithm": "pure Minimax",
+      "candidate_radius": 2,
+      "col": 6,
+      "configured_time_limit_seconds": 0.05,
+      "cpu_seconds": 0.015293447999965792,
+      "cutoffs": 0,
+      "elapsed_seconds": 0.045082575001288205,
+      "max_depth": 4,
+      "opening": false,
+      "player": "W",
+      "row": 5,
+      "search_depth": 1,
+      "search_nodes": 170,
+      "timed_out": true
+    },
+    {
+      "actor": "N1_CNN_G3000",
+      "algorithm": "AlphaZero-PUCT",
+      "col": 4,
+      "configured_simulations": 400,
+      "cpu_seconds": 1.4059895080000047,
+      "elapsed_seconds": 0.6925523470126791,
+      "network_root_value": 0.961478054523468,
+      "opening": false,
+      "player": "B",
+      "root_action_visits": 399,
+      "row": 2,
+      "search_depth": 11,
+      "search_nodes": 12111,
+      "timed_out": false
+    },
+    {
+      "actor": "B@50ms",
+      "algorithm": "pure Minimax",
+      "candidate_radius": 2,
+      "col": 8,
+      "configured_time_limit_seconds": 0.05,
+      "cpu_seconds": 0.04508209200002966,
+      "cutoffs": 0,
+      "elapsed_seconds": 0.04508342599729076,
+      "max_depth": 4,
+      "opening": false,
+      "player": "W",
+      "row": 7,
+      "search_depth": 1,
+      "search_nodes": 463,
+      "timed_out": true
+    }
+  ],
+  "n_in_row": 5,
+  "opening": [
+    {
+      "col": 3,
+      "player": "B",
+      "row": 5
+    },
+    {
+      "col": 3,
+      "player": "W",
+      "row": 1
+    },
+    {
+      "col": 7,
+      "player": "B",
+      "row": 4
+    },
+    {
+      "col": 4,
+      "player": "W",
+      "row": 1
+    },
+    {
+      "col": 5,
+      "player": "B",
+      "row": 2
+    },
+    {
+      "col": 7,
+      "player": "W",
+      "row": 6
+    }
+  ],
+  "opening_group_id": "v7.4-e3-9x9-740403-011",
+  "opening_index": 11,
+  "opening_seed": 740414,
+  "opponent": "B@50ms",
+  "opponent_config": {
+    "alpha_beta": false,
+    "candidate_radius": 2,
+    "engine": "pure Minimax",
+    "max_depth": 4,
+    "time_limit_seconds": 0.05
+  },
+  "opponent_cpu_seconds": 0.19548937999996951,
+  "outcome": "W_win",
+  "points": 0.0,
+  "seed": 74040322,
+  "termination": "five_in_row",
+  "total_cpu_seconds": 9.022469271000006,
+  "total_wall_seconds": 4.584868154997821,
+  "winner_color": "W"
+}
