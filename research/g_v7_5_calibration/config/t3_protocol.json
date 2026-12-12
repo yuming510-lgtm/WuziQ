@@ -1,0 +1,44 @@
+{
+  "experiment_id": "wuziq-alphazero-g-v7-5-evaluation-calibration",
+  "fixed_node_selection": {
+    "high_candidates": [
+      1500,
+      3000
+    ],
+    "high_target": "C@200ms",
+    "low_candidates": [
+      300,
+      600
+    ],
+    "low_target": "C@50ms",
+    "not_selected_by": "mean node count alone",
+    "score": "abs(mean completed-depth difference) + 0.5*(1 - per-position move agreement)",
+    "tie_break": "lower node budget"
+  },
+  "max_positions_per_game": 3,
+  "phase_boundaries": {
+    "midgame_max_stones": 27,
+    "opening_max_stones": 12
+  },
+  "position_source_commits": {
+    "V7.2": "5c84e0702e86fbe4702042a09a36d0ef4646bb36",
+    "V7.3": "e6a92da95cc2e03fbdbbfa84fcc406c4d9213e7f"
+  },
+  "position_sources": [
+    "research/g_v7_1/results/games",
+    "5c84e0702e86fbe4702042a09a36d0ef4646bb36:research/g_v7_2/e1/results/games",
+    "research/g_v7_4_e3/results/games"
+  ],
+  "protocol_sha256": "6372c7541d09e6f3f46603c6b52f6b1b19abeeaf7a782240cd6866b72311ac25",
+  "registered_before_calibration_runs": true,
+  "sampling_seed": 825504,
+  "strata": [
+    "source_version",
+    "phase",
+    "side_to_move",
+    "candidate_count_tertile",
+    "tactic_class"
+  ],
+  "target_positions": 200,
+  "v7_3_exact_records_available": false
+}

@@ -1,0 +1,52 @@
+{
+  "base_ai_py_sha256": "76e0b584c6b8e58bed545d3e5074732121500584f26845df63556defa76d1cce",
+  "base_v71_evaluation_commit": "aa6ce6725beb98fb917ccf406db87a67599e69dd",
+  "base_v74_e3_commit": "839391773f1fd50ec317a2c6cf1749854262903c",
+  "board_size": 9,
+  "branch": "research/alphazero-g-v7-5-evaluation-calibration",
+  "c_puct": 5.0,
+  "config_sha256": "ce2dc2e2d2a1c25857fbffbf86dad586b4ba3c4c521893da2477b8a7527cf5e7",
+  "current_ai_py_sha256_after_optional_node_cap": "fdff36a3bbb260f2f81159273acbbc5639b64792677d7275e78d91f656004180",
+  "drive_recovery_folder_id": "1E3xqqVslM4as32h7fFcIw_op8gqloWTj",
+  "experiment_id": "wuziq-alphazero-g-v7-5-evaluation-calibration",
+  "games_per_pair": 40,
+  "model_manifest_sha256": "c6ef0a8bdb3f3a582ed4c2d7694a4160b8e4cdeb75a523e63264d31d90c2769b",
+  "model_simulations": 400,
+  "n_in_row": 5,
+  "node_search": {
+    "algorithm": "same src.ai C Alpha-Beta",
+    "candidate_radius": 2,
+    "max_depth": 69,
+    "node_budgets": [
+      300,
+      600,
+      1500,
+      3000
+    ],
+    "node_definition": "one recursive _minimax_value invocation; cumulative across iterative-deepening passes; root candidates excluded",
+    "result_on_budget": "return last fully completed iterative-deepening layer",
+    "safety_timeout_invalidates_sample": true,
+    "safety_timeout_seconds": 30.0
+  },
+  "opening_groups": 20,
+  "opening_schedule_sha256": "e7650c70c087b1ed6e1a3ece41d5e84b85e8a9f0b4c422bb6c13f57a014a313a",
+  "opening_schedule_source": "research/g_v7_1/config/opening_schedule.json",
+  "root_noise": false,
+  "seed": 750501,
+  "t1_games": 400,
+  "t3_positions": 200,
+  "t4_games": 400,
+  "time_search": {
+    "algorithm": "unchanged src.ai C Alpha-Beta",
+    "budgets_seconds": [
+      0.05,
+      0.2
+    ],
+    "candidate_radius": 2,
+    "max_depth": 69,
+    "timeout_returns_last_complete_depth": true
+  },
+  "training": false,
+  "v73_artifacts_available": false,
+  "weights_modified": false
+}

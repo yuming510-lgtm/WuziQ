@@ -1,0 +1,142 @@
+{
+  "actual_benchmarks": [
+    {
+      "cpu_seconds": 0.05999160299999984,
+      "mode": "PUCT-32",
+      "model_id": "M1",
+      "wall_seconds": 0.08851724099986313
+    },
+    {
+      "cpu_seconds": 0.03809932600000021,
+      "mode": "PUCT-32",
+      "model_id": "M2",
+      "wall_seconds": 0.03809883299982175
+    },
+    {
+      "cpu_seconds": 0.03255781400000002,
+      "mode": "PUCT-32",
+      "model_id": "M3",
+      "wall_seconds": 0.032731651999711175
+    },
+    {
+      "cpu_seconds": 0.03948793999999989,
+      "mode": "PUCT-32",
+      "model_id": "M4",
+      "wall_seconds": 0.03948758300066402
+    },
+    {
+      "cpu_seconds": 0.05809306900000033,
+      "mode": "PUCT-32",
+      "model_id": "M5",
+      "wall_seconds": 0.05971702699935122
+    },
+    {
+      "cpu_seconds": 0.04507590899999947,
+      "depth": 2,
+      "model_id": "C50",
+      "move": [
+        2,
+        3
+      ],
+      "nodes": 368,
+      "timed_out": true,
+      "wall_seconds": 0.045075938000081806
+    },
+    {
+      "cpu_seconds": 0.19476508399999926,
+      "depth": 2,
+      "model_id": "C200",
+      "move": [
+        2,
+        3
+      ],
+      "nodes": 1462,
+      "timed_out": true,
+      "wall_seconds": 0.1950585909999063
+    },
+    {
+      "cpu_seconds": 0.041856495000000216,
+      "depth": 2,
+      "model_id": "C-N300",
+      "move": [
+        2,
+        3
+      ],
+      "nodes": 300,
+      "timed_out": false,
+      "wall_seconds": 0.04185731399957149
+    },
+    {
+      "cpu_seconds": 0.08133183200000005,
+      "depth": 2,
+      "model_id": "C-N600",
+      "move": [
+        2,
+        3
+      ],
+      "nodes": 600,
+      "timed_out": false,
+      "wall_seconds": 0.08133246400029748
+    },
+    {
+      "cpu_seconds": 0.1897621590000007,
+      "depth": 2,
+      "model_id": "C-N1500",
+      "move": [
+        2,
+        3
+      ],
+      "nodes": 1500,
+      "timed_out": false,
+      "wall_seconds": 0.1899420369991276
+    },
+    {
+      "cpu_seconds": 0.33328586600000065,
+      "depth": 3,
+      "model_id": "C-N3000",
+      "move": [
+        4,
+        3
+      ],
+      "nodes": 3000,
+      "timed_out": false,
+      "wall_seconds": 0.3334574700002122
+    }
+  ],
+  "completed_at_utc": "2026-12-10T00:01:35.485016+00:00",
+  "configuration_sha256": "ce2dc2e2d2a1c25857fbffbf86dad586b4ba3c4c521893da2477b8a7527cf5e7",
+  "cpu_logical": 3,
+  "cpu_quota": "200000 100000",
+  "cpu_seconds_estimate_components": {
+    "t1": 7617.599999999999,
+    "t3": 179.24727040000033,
+    "t3_fixed_node_measured_per_position_bundle": 0.6462363520000016,
+    "t4": 8517.599999999999
+  },
+  "disk_available_bytes": 723116032,
+  "estimate": {
+    "budget_limit_cpu_hours": 15.0,
+    "central_cpu_hours": 4.531790908444444,
+    "conservative_cpu_hours": 8.1572236352,
+    "optimistic_cpu_hours": 3.6254327267555553
+  },
+  "evaluation_processes": 1,
+  "experiment_id": "wuziq-alphazero-g-v7-5-evaluation-calibration",
+  "historical_reference": {
+    "projected_puct_games_800_cpu_hours": 5.2,
+    "v7_4_e3_eval_cpu_hours_960_games": 6.22
+  },
+  "memory_available_bytes": 9527341056,
+  "models_loaded": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "started_at_utc": "2026-12-10T00:01:32.642559+00:00",
+  "torch_settings": {
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  }
+}

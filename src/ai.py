@@ -36,6 +36,9 @@ class SearchConfig:
     mcts_d2_fair_root: bool = True
     mcts_d2_tactical_rollout: bool = True
     mcts_d2_node_reuse: bool = True
+    # One node is one recursive _minimax_value invocation. Root move generation
+    # is excluded and accounted for separately by calibration diagnostics.
+    node_limit: int | None = None
 
     def __post_init__(self) -> None:
         if self.max_depth < 1:
@@ -48,6 +51,8 @@ class SearchConfig:
             raise ValueError("mcts_rollout_max_plies must be at least 1")
         if self.candidate_radius < 0:
             raise ValueError("candidate_radius cannot be negative")
+        if self.node_limit is not None and self.node_limit < 1:
+            raise ValueError("node_limit must be positive when provided")
         if self.uct_constant < 0:
             raise ValueError("uct_constant cannot be negative")
 
@@ -86,6 +91,7 @@ class SearchResult:
     root_min_visits: int = 0
     reused_nodes: int = 0
     depth_iterations: tuple[DepthIteration, ...] = field(default_factory=tuple)
+    node_budget_exhausted: bool = False
 
     @property
     def score(self) -> int:
@@ -96,6 +102,10 @@ class SearchResult:
 
 class _SearchTimeout(Exception):
     """Internal control flow for a consumed wall-clock budget."""
+
+
+class _NodeBudgetReached(Exception):
+    """Internal control flow when the recursive-node allowance is used."""
 
 
 def _other(player: Player) -> Player:
@@ -267,8 +277,12 @@ def _minimax_value(
     beta: int,
     use_alpha_beta: bool,
     counters: list[int],
+    node_limit: int | None = None,
+    nodes_before_iteration: int = 0,
 ) -> int:
     _check_deadline(deadline)
+    if node_limit is not None and nodes_before_iteration + counters[0] >= node_limit:
+        raise _NodeBudgetReached
     counters[0] += 1
     if last_move is not None and last_player is not None:
         if board.check_victory(last_move, last_player):
@@ -301,6 +315,8 @@ def _minimax_value(
                 beta,
                 use_alpha_beta,
                 counters,
+                node_limit,
+                nodes_before_iteration,
             )
         finally:
             board.undo()
@@ -327,6 +343,8 @@ def _search_root(
     deadline: float,
     use_alpha_beta: bool,
     counters: list[int],
+    node_limit: int | None = None,
+    nodes_before_iteration: int = 0,
 ) -> tuple[int, tuple[Coordinate, ...]]:
     best_value = -_INFINITY
     best_moves: list[Coordinate] = []
@@ -349,6 +367,8 @@ def _search_root(
                 beta,
                 use_alpha_beta,
                 counters,
+                node_limit,
+                nodes_before_iteration,
             )
         finally:
             board.undo()
@@ -384,6 +404,7 @@ def _search_minimax(
     depth_iterations: list[DepthIteration] = []
     root_moves: list[Coordinate] = []
     timed_out = False
+    node_budget_exhausted = False
     try:
         root_moves = _candidate_moves(
             board, player, _other(player), config.candidate_radius, deadline
@@ -410,6 +431,8 @@ def _search_minimax(
                 deadline,
                 use_alpha_beta,
                 iteration_counters,
+                config.node_limit,
+                counters[0],
             )
             # A final leaf/evaluation can finish just after the last inner deadline check.
             _check_deadline(deadline)
@@ -418,6 +441,12 @@ def _search_minimax(
             counters[0] += iteration_counters[0]
             counters[1] += iteration_counters[1]
             timed_out = True
+            break
+        except _NodeBudgetReached:
+            # Record partial work, but keep the previous complete depth result.
+            counters[0] += iteration_counters[0]
+            counters[1] += iteration_counters[1]
+            node_budget_exhausted = True
             break
         counters[0] += iteration_counters[0]
         counters[1] += iteration_counters[1]
@@ -448,6 +477,9 @@ def _search_minimax(
         optimal_moves=optimal_moves,
         root_candidates=len(root_moves),
         depth_iterations=tuple(depth_iterations),
+        node_budget_exhausted=node_budget_exhausted or (
+            config.node_limit is not None and counters[0] >= config.node_limit
+        ),
     )
 
 
@@ -739,6 +771,8 @@ def choose_move(
     opponent = _other(player)
     if board.is_full():
         raise ValueError("Board has no legal move")
+    if settings.node_limit is not None and normalized_model != "C":
+        raise ValueError("node_limit is currently supported only for Alpha-Beta model C")
 
     if normalized_model == "A":
         started = time.perf_counter()

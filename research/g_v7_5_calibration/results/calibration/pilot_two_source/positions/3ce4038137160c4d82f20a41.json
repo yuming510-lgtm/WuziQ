@@ -1,0 +1,112 @@
+{
+  "completed": true,
+  "experiment_id": "wuziq-alphazero-g-v7-5-evaluation-calibration",
+  "position_id": "3ce4038137160c4d82f20a41",
+  "position_sha256": "3ce4038137160c4d82f20a4111a4b709681275ada30c7d58371865437d70ebd6",
+  "source_game_id": "N2_ResNet_G1000_vs_C200ms_opening_19_B",
+  "source_version": "V7.4-E3",
+  "variants": [
+    {
+      "cpu_seconds": 0.04502604400000365,
+      "cutoffs": 63,
+      "depth": 2,
+      "move": [
+        6,
+        8
+      ],
+      "node_budget_exhausted": false,
+      "nodes": 191,
+      "root_candidates": 60,
+      "root_value": 1000000000000,
+      "timed_out": true,
+      "valid": true,
+      "variant": "C@50ms",
+      "wall_seconds": 0.045033358999717166
+    },
+    {
+      "cpu_seconds": 0.19503425599999957,
+      "cutoffs": 301,
+      "depth": 6,
+      "move": [
+        6,
+        8
+      ],
+      "node_budget_exhausted": false,
+      "nodes": 675,
+      "root_candidates": 60,
+      "root_value": 1000000000000,
+      "timed_out": true,
+      "valid": true,
+      "variant": "C@200ms",
+      "wall_seconds": 0.19504762700125866
+    },
+    {
+      "cpu_seconds": 0.08033659100000534,
+      "cutoffs": 117,
+      "depth": 3,
+      "move": [
+        6,
+        8
+      ],
+      "node_budget_exhausted": true,
+      "nodes": 300,
+      "root_candidates": 60,
+      "root_value": 1000000000000,
+      "timed_out": false,
+      "valid": true,
+      "variant": "C-N300",
+      "wall_seconds": 0.08033692999924824
+    },
+    {
+      "cpu_seconds": 0.1848555609999991,
+      "cutoffs": 265,
+      "depth": 5,
+      "move": [
+        6,
+        8
+      ],
+      "node_budget_exhausted": true,
+      "nodes": 600,
+      "root_candidates": 60,
+      "root_value": 1000000000000,
+      "timed_out": false,
+      "valid": true,
+      "variant": "C-N600",
+      "wall_seconds": 0.18485695100025623
+    },
+    {
+      "cpu_seconds": 0.4609332089999967,
+      "cutoffs": 707,
+      "depth": 13,
+      "move": [
+        6,
+        8
+      ],
+      "node_budget_exhausted": true,
+      "nodes": 1500,
+      "root_candidates": 60,
+      "root_value": 1000000000000,
+      "timed_out": false,
+      "valid": true,
+      "variant": "C-N1500",
+      "wall_seconds": 0.4622025600001507
+    },
+    {
+      "cpu_seconds": 1.0164307189999988,
+      "cutoffs": 1445,
+      "depth": 25,
+      "move": [
+        6,
+        8
+      ],
+      "node_budget_exhausted": true,
+      "nodes": 3000,
+      "root_candidates": 60,
+      "root_value": 1000000000000,
+      "timed_out": false,
+      "valid": true,
+      "variant": "C-N3000",
+      "wall_seconds": 1.0164577449995704
+    }
+  ]
+}

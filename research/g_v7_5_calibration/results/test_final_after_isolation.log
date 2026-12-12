@@ -1,0 +1,35 @@
+......................F....................................              [100%]
+=================================== FAILURES ===================================
+______ test_mcts_completes_rollouts_on_sparse_15_by_15_with_shared_budget ______
+
+    def test_mcts_completes_rollouts_on_sparse_15_by_15_with_shared_budget() -> None:
+        engine = _engine()
+        board = GomokuBoard(15)
+        for player, coord in [
+            ("B", (7, 7)),
+            ("W", (7, 8)),
+            ("B", (8, 7)),
+            ("W", (6, 8)),
+        ]:
+            board.place_stone(player, coord)
+        result = engine.choose_move(
+            board,
+            "B",
+            "D",
+            engine.SearchConfig(time_limit_seconds=0.05, mcts_simulations=10_000),
+            seed=1001,
+        )
+>       assert result.simulations >= 1
+E       assert 0 >= 1
+E        +  where 0 = SearchResult(move=(6, 7), root_value=0, nodes=0, completed_depth=0, cutoffs=0, simulations=0, elapsed_seconds=0.108949...simulations=0, root_candidates=36, root_min_visits=0, reused_nodes=0, depth_iterations=(), node_budget_exhausted=False).simulations
+
+tests/test_ai.py:241: AssertionError
+=============================== warnings summary ===============================
+tests/test_v7_4_e3_network.py::test_cnn_and_resnet_share_policy_value_contract
+  /workspace/WuziQ/third_party/AlphaZero_Gomoku/policy_value_net_pytorch.py:51: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+    x_act = F.log_softmax(self.act_fc1(x_act))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ai.py::test_mcts_completes_rollouts_on_sparse_15_by_15_with_shared_budget
+1 failed, 58 passed, 1 warning in 6.24s

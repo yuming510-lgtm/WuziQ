@@ -1,0 +1,44 @@
+{
+  "C_base_commit": "839391773f1fd50ec317a2c6cf1749854262903c",
+  "C_candidate_radius": 2,
+  "C_max_depth": 69,
+  "board_size": 9,
+  "c_puct": 5.0,
+  "candidate_simulations": 400,
+  "holdout_policy": "independent reserve not used in V7.5; public after delivery, so seal fresh openings before future blind selection",
+  "n_in_row": 5,
+  "node_budgets": {
+    "high": 1500,
+    "low": 300
+  },
+  "node_definition": "recursive _minimax_value calls across iterative deepening; root move generation excluded",
+  "opening_sha256": {
+    "opening_schedule.json": "c1ba1b5b0be1909096c04ca120e696a551b7eea69e2283513bbe0c256ce29646",
+    "reserve_blind_openings.json": "e61c5b9541259fc30621bb576e2d1f03c63313e32549439b6ecca6e86fb888eb"
+  },
+  "pairs_per_condition": 20,
+  "reference_numpy": "2.5.4",
+  "reference_python": "3.12.14",
+  "root_noise": false,
+  "safety_timeout_seconds": 30,
+  "seed_formula": "750501 + opening_index*10000 + (0 if model is black else 1)",
+  "source_sha256": {
+    "src/ai.py": "fdff36a3bbb260f2f81159273acbbc5639b64792677d7275e78d91f656004180",
+    "src/gomoku.py": "1002581b7b2d89d1deb33f6cda684397bce0affe48c7b7db99f48ca0c3b870cd",
+    "src/research/alphazero_g/v5_reference.py": "18c4e2f87c89b7239d675193b6124b1c0872165662f89128aca15409fbe8d217",
+    "src/research/alphazero_g/v7_4_e3_network.py": "6009b8f99058dfdbdf254ffa0f93b880ddf192a471863d844d975b7378fe9fe2",
+    "src/research/alphazero_g/v7_5_benchmark.py": "07b910f8c6cdbc3eedefce097e9a18eb5e3a17336dc6357e9e313e4566613000",
+    "src/research/alphazero_g/v7_5_calibration.py": "f56f2e90d617560bd58e1c639b8ecc6bf85af04c4eca9e0fcd8f2ff45c2a6245",
+    "third_party/AlphaZero_Gomoku/game.py": "dc68fa0837531157bc3746c4bb58e0bdaf6120cc69105d037426e8b33a777be5",
+    "third_party/AlphaZero_Gomoku/mcts_alphaZero.py": "42aad1b83276205494e56677ad7a655349c7d84cb9f1c5ece9ded71f0db1f4f6",
+    "third_party/AlphaZero_Gomoku/policy_value_net_pytorch.py": "09797bb42718a48e5d5e0c9bf15ec941ab0c472f650d04ceb53c6bdefacd0c21"
+  },
+  "standard_id": "WuziQ-V7.5-C-fixed-node-v1",
+  "statistics": "score=(wins+draws/2)/games; paired opening bootstrap percentile CI",
+  "temperature": 0.001,
+  "time_compatibility_seconds": [
+    0.05,
+    0.2
+  ],
+  "timeout_policy": "exclude and retain last completed search layer"
+}

@@ -1,0 +1,30 @@
+...........................................F...............              [100%]
+=================================== FAILURES ===================================
+_ test_minimax_models_take_the_frozen_immediate_win_or_forced_block[C-attack_open_four] _
+
+position_id = 'attack_open_four', model = 'C'
+
+    @pytest.mark.parametrize("position_id", ["attack_open_four", "defense_block_four"])
+    @pytest.mark.parametrize("model", ["B", "C"])
+    def test_minimax_models_take_the_frozen_immediate_win_or_forced_block(
+        position_id: str, model: str
+    ) -> None:
+        runner = _module()
+        config = runner.load_config(CONFIG_PATH)
+        position = next(row for row in config["positions"] if row["position_id"] == position_id)
+
+        result = runner._run_one(config, "test-config", "test-code", position, model, 50)
+
+>       assert result["tactical_move_matches_expected"] is True
+E       assert False is True
+
+tests/test_abc_search_v4.py:59: AssertionError
+=============================== warnings summary ===============================
+tests/test_v7_4_e3_network.py::test_cnn_and_resnet_share_policy_value_contract
+  /workspace/WuziQ/third_party/AlphaZero_Gomoku/policy_value_net_pytorch.py:51: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+    x_act = F.log_softmax(self.act_fc1(x_act))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_abc_search_v4.py::test_minimax_models_take_the_frozen_immediate_win_or_forced_block[C-attack_open_four]
+1 failed, 58 passed, 1 warning in 5.50s
