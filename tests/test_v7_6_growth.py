@@ -3,6 +3,7 @@ import csv
 from pathlib import Path
 
 from src.research.alphazero_g import v7_5_benchmark as benchmark, v7_6_growth as growth
+from src.research.alphazero_g.v7_6_report import _pct
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,3 +62,8 @@ def test_delta_csv_is_flat_numeric_table(tmp_path):
     assert data[0]["comparison"] == "N300"
     assert data[0]["ci95_low"] == "-0.2"
     assert "{" not in path.read_text(encoding="utf-8-sig")
+
+
+def test_report_rounds_half_percentage_points_consistently():
+    assert _pct(0.3625) == "36.3%"
+    assert _pct(0.2125) == "21.3%"

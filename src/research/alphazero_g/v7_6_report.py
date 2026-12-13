@@ -2,13 +2,27 @@
 from __future__ import annotations
 
 import json
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 from . import v7_6_growth as growth
 
 
 def _pct(value: float | None, digits: int = 1) -> str:
-    return "—" if value is None else f"{value * 100:.{digits}f}%"
+    if value is None:
+        return "—"
+    quant = Decimal("1").scaleb(-digits)
+    rounded = Decimal(str(value * 100)).quantize(quant, rounding=ROUND_HALF_UP)
+    return f"{rounded:.{digits}f}%"
+
+
+def _number(value: float, digits: int) -> str:
+    quant = Decimal("1").scaleb(-digits)
+    return f"{Decimal(str(value)).quantize(quant, rounding=ROUND_HALF_UP):.{digits}f}"
+
+
+def _signed_number(value: float, digits: int) -> str:
+    return ("+" if value >= 0 else "") + _number(value, digits)
 
 
 def _ci(ci) -> str:
@@ -74,7 +88,8 @@ def render(root: Path = growth.ROOT) -> Path:
         cells = []
         for mode in ("N300", "N1500", "composite"):
             ci = growth._ci_bounds(d[mode]["paired_ci95"])
-            cells.append(f"{d[mode]['paired_score_delta_vs_G30000'] * 100:+.1f}pp [{ci[0] * 100:+.1f}, {ci[1] * 100:+.1f}]pp")
+            delta = d[mode]["paired_score_delta_vs_G30000"] * 100
+            cells.append(f"{_signed_number(delta, 1)}pp [{_signed_number(ci[0] * 100, 1)}, {_signed_number(ci[1] * 100, 1)}]pp")
         delta_lines.append(f"| {model_id} | " + " | ".join(cells) + " |")
 
     composite_by_id = {m["model_id"]: m["composite_opening_scores"] for m in models}
@@ -89,8 +104,8 @@ def render(root: Path = growth.ROOT) -> Path:
             diffs, growth.calibration.SEED + game_count_by_id[candidate] + game_count_by_id[baseline])
         bounds = growth._ci_bounds(ci)
         comparison_lines.append(
-            f"| {candidate} − {baseline} | {sum(diffs) / len(diffs) * 100:+.2f}pp | "
-            f"[{bounds[0] * 100:+.2f}, {bounds[1] * 100:+.2f}]pp |"
+            f"| {candidate} − {baseline} | {_signed_number(sum(diffs) / len(diffs) * 100, 2)}pp | "
+            f"[{_signed_number(bounds[0] * 100, 2)}, {_signed_number(bounds[1] * 100, 2)}]pp |"
         )
 
     historical_lines = []
