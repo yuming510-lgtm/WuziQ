@@ -1,0 +1,38 @@
+{
+  "historical_anchor": "V7.5 M1/M2 exact fixed-node records, same 20-opening protocol",
+  "historical_performance": {
+    "C-N300": {
+      "sample_games": 80,
+      "mean_cpu_seconds": 6.569689458299997,
+      "median_cpu_seconds": 5.567586524500001,
+      "p90_cpu_seconds": 11.415686808999993
+    },
+    "C-N1500": {
+      "sample_games": 80,
+      "mean_cpu_seconds": 9.228298718300001,
+      "median_cpu_seconds": 8.917462984999997,
+      "p90_cpu_seconds": 13.328534251999997
+    }
+  },
+  "planned_new_games": 800,
+  "forecast_cpu_hours": {
+    "optimistic_median_per_game": 1.6094499454999998,
+    "central_mean_per_game": 1.755332019622222,
+    "conservative_p90_plus_15pct": 3.161761580016665
+  },
+  "forecast_wall_hours_single_process": {
+    "optimistic": 1.6094499454999998,
+    "central": 1.755332019622222,
+    "conservative": 3.161761580016665
+  },
+  "resources": {
+    "cpu_count_visible": 3,
+    "cpu_model": "see lscpu",
+    "cpu_quota": "200000 100000",
+    "memory_limit_bytes": "8589934592",
+    "disk_free_bytes": 600403968,
+    "python": "3.12.14",
+    "numpy": "2.5.4"
+  },
+  "created_at_utc": "2026-12-13T04:23:37.904566+00:00"
+}

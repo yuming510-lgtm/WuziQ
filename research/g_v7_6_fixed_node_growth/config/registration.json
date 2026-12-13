@@ -1,0 +1,43 @@
+{
+  "experiment_id": "wuziq-alphazero-g-v7-6-fixed-node-growth",
+  "branch": "research/alphazero-g-v7-6-fixed-node-growth",
+  "base_commit": "7f99647e6bb789c905a07aedece282ff92dff409",
+  "created_at_utc": "2026-12-13T04:23:32.414003+00:00",
+  "no_training_or_weight_changes": true,
+  "planned_models": [
+    5000,
+    8000,
+    10000,
+    12000,
+    16000,
+    20000,
+    25000,
+    30000,
+    35000,
+    40000,
+    45000,
+    50000
+  ],
+  "benchmark_standard_id": "WuziQ-V7.5-C-fixed-node-v1",
+  "benchmark_standard_sha256": "1d1dafd8619315e31eb6b079ac90f1749795876e9e16b45c4b48c544da72e452",
+  "opening_schedule_sha256": "c1ba1b5b0be1909096c04ca120e696a551b7eea69e2283513bbe0c256ce29646",
+  "opening_pairs": 20,
+  "games_per_condition": 40,
+  "modes": {
+    "N300": 300,
+    "N1500": 1500
+  },
+  "reuse_policy": "Reuse only V7.5 fixed-node G5000/M1 and G30000/M2 records after replay and identity/config/opening/seed validation; 160 games total.",
+  "planned_reused_games": 160,
+  "planned_new_games": 800,
+  "planned_total_games": 960,
+  "drive_recovery_folder_id": "1pahX3xcA4kuHv3v6qfINpJQEw9oz5TLP",
+  "drive_snapshot_policy": "after every 40 newly completed games or 2 cumulative CPU hours; upload/readback/hash/empty-restore validation before pruning; keep last two rolling plus final",
+  "opening_source": "V7.5 frozen development schedule, same bytes and seed formula",
+  "model_manifest_sha256": "d3f10b33262938fcfec2fee5761c064b79be005245973425b11117b790c11b25",
+  "checkpoint_sources": {
+    "G5000-G20000": "V6.8 source commit; same original serial CNN checkpoints",
+    "G25000-G50000": "V6.9 serial source commit, carried by V7.1 manifest"
+  },
+  "statistics": "20 paired opening clusters; 10,000-replicate percentile cluster bootstrap; unadjusted exploratory model comparisons; score=(wins+draws/2)/40"
+}

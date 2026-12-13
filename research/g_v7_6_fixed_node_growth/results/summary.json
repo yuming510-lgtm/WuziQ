@@ -1,0 +1,1799 @@
+{
+  "experiment_id": "wuziq-alphazero-g-v7-6-fixed-node-growth",
+  "complete": true,
+  "audit": {
+    "experiment_id": "wuziq-alphazero-g-v7-6-fixed-node-growth",
+    "record_files": 960,
+    "unique_game_ids": 960,
+    "new_games": 800,
+    "reused_games": 160,
+    "expected_complete_games": 960,
+    "missing_pair_count": 0,
+    "missing_pair_examples": [],
+    "invalid_records": [],
+    "legal_replay_successes": 960,
+    "complete": true
+  },
+  "models": [
+    {
+      "model_id": "G5000",
+      "games": 5000,
+      "training_states": 87999,
+      "training_cpu_hours": 48.26764210510249,
+      "N300": {
+        "model_id": "G5000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 5,
+        "draws": 0,
+        "losses": 35,
+        "score_rate": 0.125,
+        "paired_ci95": [
+          0.05,
+          0.225
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.15,
+        "white_score_rate": 0.1,
+        "mean_game_cpu_seconds": 6.3512704768749995,
+        "mean_candidate_cpu_seconds": 5.717962499025001,
+        "mean_C_cpu_seconds": 0.6313268719250035,
+        "mean_candidate_search_depth": null,
+        "mean_candidate_search_nodes": null,
+        "mean_C_search_depth": 1.641304347826087,
+        "mean_C_search_nodes": 300.0,
+        "points_by_opening": {
+          "0": 0.5,
+          "1": 0.5,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.5,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.5,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "N1500": {
+        "model_id": "G5000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 4,
+        "draws": 0,
+        "losses": 36,
+        "score_rate": 0.1,
+        "paired_ci95": [
+          0.0,
+          0.225
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.15,
+        "white_score_rate": 0.05,
+        "mean_game_cpu_seconds": 9.038367971175001,
+        "mean_candidate_cpu_seconds": 5.9987691098750044,
+        "mean_C_cpu_seconds": 3.0371419518000047,
+        "mean_candidate_search_depth": null,
+        "mean_candidate_search_nodes": null,
+        "mean_C_search_depth": 2.3126293995859215,
+        "mean_C_search_nodes": 1500.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 1.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.5,
+          "9": 0.5,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.1125,
+      "composite_opening_scores": {
+        "0": 0.25,
+        "1": 0.25,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.75,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.25,
+        "9": 0.25,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.25,
+        "14": 0.25,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0,
+        "19": 0.0
+      },
+      "composite_ci95": [
+        0.0375,
+        0.2
+      ]
+    },
+    {
+      "model_id": "G8000",
+      "games": 8000,
+      "training_states": 139884,
+      "training_cpu_hours": 64.54661518196441,
+      "N300": {
+        "model_id": "G8000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 7,
+        "draws": 0,
+        "losses": 33,
+        "score_rate": 0.175,
+        "paired_ci95": [
+          0.075,
+          0.275
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.3,
+        "white_score_rate": 0.05,
+        "mean_game_cpu_seconds": 6.646752671425001,
+        "mean_candidate_cpu_seconds": 6.003859558675002,
+        "mean_C_cpu_seconds": 0.6408499422000011,
+        "mean_candidate_search_depth": 8.457831325301205,
+        "mean_candidate_search_nodes": 19278.221686746987,
+        "mean_C_search_depth": 1.6121495327102804,
+        "mean_C_search_nodes": 300.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.5,
+          "9": 0.5,
+          "10": 0.0,
+          "11": 0.5,
+          "12": 0.5,
+          "13": 0.5,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.5
+        }
+      },
+      "N1500": {
+        "model_id": "G8000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 3,
+        "draws": 1,
+        "losses": 36,
+        "score_rate": 0.0875,
+        "paired_ci95": [
+          0.0125,
+          0.175
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.15,
+        "white_score_rate": 0.025,
+        "mean_game_cpu_seconds": 10.709791139424997,
+        "mean_candidate_cpu_seconds": 7.144390905649994,
+        "mean_C_cpu_seconds": 3.5624242049499975,
+        "mean_candidate_search_depth": 8.572614107883817,
+        "mean_candidate_search_nodes": 18504.92531120332,
+        "mean_C_search_depth": 2.7334669338677355,
+        "mean_C_search_nodes": 1495.623246492986,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.25,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.5,
+          "8": 0.5,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.5,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.13125,
+      "composite_opening_scores": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.125,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.25,
+        "8": 0.5,
+        "9": 0.25,
+        "10": 0.0,
+        "11": 0.5,
+        "12": 0.25,
+        "13": 0.25,
+        "14": 0.25,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0,
+        "19": 0.25
+      },
+      "composite_ci95": [
+        0.0625,
+        0.20625
+      ]
+    },
+    {
+      "model_id": "G10000",
+      "games": 10000,
+      "training_states": 174367,
+      "training_cpu_hours": 73.9041793644886,
+      "N300": {
+        "model_id": "G10000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 9,
+        "draws": 2,
+        "losses": 29,
+        "score_rate": 0.25,
+        "paired_ci95": [
+          0.15,
+          0.35
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.25,
+        "white_score_rate": 0.25,
+        "mean_game_cpu_seconds": 7.697235640950001,
+        "mean_candidate_cpu_seconds": 6.967872372900001,
+        "mean_C_cpu_seconds": 0.7266749959500016,
+        "mean_candidate_search_depth": 9.45796460176991,
+        "mean_candidate_search_nodes": 17651.453539823007,
+        "mean_C_search_depth": 2.0108459869848154,
+        "mean_C_search_nodes": 299.8872017353579,
+        "points_by_opening": {
+          "0": 0.25,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.5,
+          "4": 0.0,
+          "5": 0.5,
+          "6": 0.25,
+          "7": 0.5,
+          "8": 0.0,
+          "9": 0.5,
+          "10": 0.5,
+          "11": 0.5,
+          "12": 0.5,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.5
+        }
+      },
+      "N1500": {
+        "model_id": "G10000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 6,
+        "draws": 0,
+        "losses": 34,
+        "score_rate": 0.15,
+        "paired_ci95": [
+          0.05,
+          0.25
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.25,
+        "white_score_rate": 0.05,
+        "mean_game_cpu_seconds": 9.757952019400003,
+        "mean_candidate_cpu_seconds": 6.578097759474997,
+        "mean_C_cpu_seconds": 3.1775089152249896,
+        "mean_candidate_search_depth": 8.929705215419501,
+        "mean_candidate_search_nodes": 19539.131519274375,
+        "mean_C_search_depth": 2.2175824175824177,
+        "mean_C_search_nodes": 1500.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.5,
+          "2": 0.0,
+          "3": 0.5,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.5,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.5,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.5,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.2,
+      "composite_opening_scores": {
+        "0": 0.125,
+        "1": 0.25,
+        "2": 0.0,
+        "3": 0.5,
+        "4": 0.0,
+        "5": 0.25,
+        "6": 0.375,
+        "7": 0.25,
+        "8": 0.0,
+        "9": 0.25,
+        "10": 0.25,
+        "11": 0.5,
+        "12": 0.25,
+        "13": 0.0,
+        "14": 0.5,
+        "15": 0.25,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0,
+        "19": 0.25
+      },
+      "composite_ci95": [
+        0.125,
+        0.275
+      ]
+    },
+    {
+      "model_id": "G12000",
+      "games": 12000,
+      "training_states": 209807,
+      "training_cpu_hours": 81.42093061534665,
+      "N300": {
+        "model_id": "G12000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 14,
+        "draws": 1,
+        "losses": 25,
+        "score_rate": 0.3625,
+        "paired_ci95": [
+          0.225,
+          0.5
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.475,
+        "white_score_rate": 0.25,
+        "mean_game_cpu_seconds": 7.504100533175,
+        "mean_candidate_cpu_seconds": 6.779399336399993,
+        "mean_C_cpu_seconds": 0.7218863245750021,
+        "mean_candidate_search_depth": 8.832985386221294,
+        "mean_candidate_search_nodes": 18550.484342379958,
+        "mean_C_search_depth": 1.7706611570247934,
+        "mean_C_search_nodes": 299.94628099173553,
+        "points_by_opening": {
+          "0": 0.5,
+          "1": 0.5,
+          "2": 1.0,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 1.0,
+          "6": 0.0,
+          "7": 0.5,
+          "8": 0.5,
+          "9": 0.25,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.5,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.5
+        }
+      },
+      "N1500": {
+        "model_id": "G12000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 6,
+        "draws": 1,
+        "losses": 33,
+        "score_rate": 0.1625,
+        "paired_ci95": [
+          0.05,
+          0.3
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.225,
+        "white_score_rate": 0.1,
+        "mean_game_cpu_seconds": 14.161100854475,
+        "mean_candidate_cpu_seconds": 9.586559557275027,
+        "mean_C_cpu_seconds": 4.570580514925008,
+        "mean_candidate_search_depth": 8.81629116117851,
+        "mean_candidate_search_nodes": 18397.341421143847,
+        "mean_C_search_depth": 2.5406779661016947,
+        "mean_C_search_nodes": 1497.922033898305,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 1.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.5,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.75,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.5
+        }
+      },
+      "equal_weight_composite_score_rate": 0.2625,
+      "composite_opening_scores": {
+        "0": 0.25,
+        "1": 0.25,
+        "2": 1.0,
+        "3": 0.0,
+        "4": 0.25,
+        "5": 0.75,
+        "6": 0.0,
+        "7": 0.25,
+        "8": 0.25,
+        "9": 0.125,
+        "10": 0.625,
+        "11": 0.0,
+        "12": 0.25,
+        "13": 0.0,
+        "14": 0.5,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.25,
+        "19": 0.5
+      },
+      "composite_ci95": [
+        0.15,
+        0.39375
+      ]
+    },
+    {
+      "model_id": "G16000",
+      "games": 16000,
+      "training_states": 279472,
+      "training_cpu_hours": 97.56261416820718,
+      "N300": {
+        "model_id": "G16000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 9,
+        "draws": 1,
+        "losses": 30,
+        "score_rate": 0.2375,
+        "paired_ci95": [
+          0.1125,
+          0.375
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.325,
+        "white_score_rate": 0.15,
+        "mean_game_cpu_seconds": 8.69400375685,
+        "mean_candidate_cpu_seconds": 7.886707856174999,
+        "mean_C_cpu_seconds": 0.8046141579000036,
+        "mean_candidate_search_depth": 9.679324894514767,
+        "mean_candidate_search_nodes": 18177.972573839663,
+        "mean_C_search_depth": 1.7913223140495869,
+        "mean_C_search_nodes": 299.94628099173553,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.5,
+          "2": 0.5,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 1.0,
+          "9": 0.0,
+          "10": 0.75,
+          "11": 0.0,
+          "12": 0.5,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.5,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.5
+        }
+      },
+      "N1500": {
+        "model_id": "G16000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 5,
+        "draws": 1,
+        "losses": 34,
+        "score_rate": 0.1375,
+        "paired_ci95": [
+          0.05,
+          0.2375
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.225,
+        "white_score_rate": 0.05,
+        "mean_game_cpu_seconds": 13.300675331599995,
+        "mean_candidate_cpu_seconds": 9.040078641849991,
+        "mean_C_cpu_seconds": 4.256818972875003,
+        "mean_candidate_search_depth": 9.608156028368795,
+        "mean_candidate_search_nodes": 18431.590425531915,
+        "mean_C_search_depth": 2.4930795847750864,
+        "mean_C_search_nodes": 1497.878892733564,
+        "points_by_opening": {
+          "0": 0.5,
+          "1": 0.5,
+          "2": 0.5,
+          "3": 0.5,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.25,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.1875,
+      "composite_opening_scores": {
+        "0": 0.25,
+        "1": 0.5,
+        "2": 0.5,
+        "3": 0.25,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.5,
+        "9": 0.0,
+        "10": 0.5,
+        "11": 0.0,
+        "12": 0.25,
+        "13": 0.0,
+        "14": 0.25,
+        "15": 0.25,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.25,
+        "19": 0.25
+      },
+      "composite_ci95": [
+        0.1,
+        0.275
+      ]
+    },
+    {
+      "model_id": "G20000",
+      "games": 20000,
+      "training_states": 348216,
+      "training_cpu_hours": 110.29881289047333,
+      "N300": {
+        "model_id": "G20000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 8,
+        "draws": 0,
+        "losses": 32,
+        "score_rate": 0.2,
+        "paired_ci95": [
+          0.075,
+          0.325
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.25,
+        "white_score_rate": 0.15,
+        "mean_game_cpu_seconds": 7.621232954699998,
+        "mean_candidate_cpu_seconds": 6.929599200574995,
+        "mean_C_cpu_seconds": 0.6894876010750048,
+        "mean_candidate_search_depth": 8.64795918367347,
+        "mean_candidate_search_nodes": 19575.313775510203,
+        "mean_C_search_depth": 1.6336633663366336,
+        "mean_C_search_nodes": 300.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.5,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 1.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.5,
+          "10": 0.0,
+          "11": 0.5,
+          "12": 0.5,
+          "13": 0.5,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "N1500": {
+        "model_id": "G20000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 4,
+        "draws": 0,
+        "losses": 36,
+        "score_rate": 0.1,
+        "paired_ci95": [
+          0.025,
+          0.2
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.15,
+        "white_score_rate": 0.05,
+        "mean_game_cpu_seconds": 9.976086622549998,
+        "mean_candidate_cpu_seconds": 6.696080554199995,
+        "mean_C_cpu_seconds": 3.277593905199999,
+        "mean_candidate_search_depth": 8.600877192982455,
+        "mean_candidate_search_nodes": 19231.043859649122,
+        "mean_C_search_depth": 2.2838983050847457,
+        "mean_C_search_nodes": 1500.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.5,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.5,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.5,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.5,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.15,
+      "composite_opening_scores": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.5,
+        "3": 0.0,
+        "4": 0.25,
+        "5": 0.5,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.25,
+        "9": 0.25,
+        "10": 0.0,
+        "11": 0.5,
+        "12": 0.25,
+        "13": 0.25,
+        "14": 0.0,
+        "15": 0.25,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0,
+        "19": 0.0
+      },
+      "composite_ci95": [
+        0.075,
+        0.2375
+      ]
+    },
+    {
+      "model_id": "G25000",
+      "games": 25000,
+      "training_states": 434579,
+      "training_cpu_hours": 126.22354266736441,
+      "N300": {
+        "model_id": "G25000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 13,
+        "draws": 0,
+        "losses": 27,
+        "score_rate": 0.325,
+        "paired_ci95": [
+          0.2,
+          0.45
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.4,
+        "white_score_rate": 0.25,
+        "mean_game_cpu_seconds": 10.621084080925002,
+        "mean_candidate_cpu_seconds": 9.857590869025003,
+        "mean_C_cpu_seconds": 0.7559953807499886,
+        "mean_candidate_search_depth": 9.244604316546763,
+        "mean_candidate_search_nodes": 19078.20623501199,
+        "mean_C_search_depth": 1.634433962264151,
+        "mean_C_search_nodes": 300.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.5,
+          "2": 0.0,
+          "3": 0.5,
+          "4": 0.5,
+          "5": 0.5,
+          "6": 0.0,
+          "7": 0.5,
+          "8": 0.0,
+          "9": 0.5,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 1.0,
+          "13": 0.5,
+          "14": 0.5,
+          "15": 0.5,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.5
+        }
+      },
+      "N1500": {
+        "model_id": "G25000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 6,
+        "draws": 1,
+        "losses": 33,
+        "score_rate": 0.1625,
+        "paired_ci95": [
+          0.0625,
+          0.2625
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.275,
+        "white_score_rate": 0.05,
+        "mean_game_cpu_seconds": 14.191272255325003,
+        "mean_candidate_cpu_seconds": 9.602587835874994,
+        "mean_C_cpu_seconds": 4.58524480427498,
+        "mean_candidate_search_depth": 9.220039292730846,
+        "mean_candidate_search_nodes": 18849.874263261296,
+        "mean_C_search_depth": 2.5402298850574714,
+        "mean_C_search_nodes": 1497.6513409961685,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 0.5,
+          "6": 0.0,
+          "7": 0.25,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.5,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.5
+        }
+      },
+      "equal_weight_composite_score_rate": 0.24375,
+      "composite_opening_scores": {
+        "0": 0.0,
+        "1": 0.25,
+        "2": 0.0,
+        "3": 0.25,
+        "4": 0.5,
+        "5": 0.5,
+        "6": 0.0,
+        "7": 0.375,
+        "8": 0.0,
+        "9": 0.25,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.75,
+        "13": 0.25,
+        "14": 0.5,
+        "15": 0.25,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.5,
+        "19": 0.5
+      },
+      "composite_ci95": [
+        0.14375,
+        0.35
+      ]
+    },
+    {
+      "model_id": "G30000",
+      "games": 30000,
+      "training_states": 522270,
+      "training_cpu_hours": 139.8873091072283,
+      "N300": {
+        "model_id": "G30000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 10,
+        "draws": 2,
+        "losses": 28,
+        "score_rate": 0.275,
+        "paired_ci95": [
+          0.15,
+          0.4125
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.35,
+        "white_score_rate": 0.2,
+        "mean_game_cpu_seconds": 6.788108439724995,
+        "mean_candidate_cpu_seconds": 6.112103834249998,
+        "mean_C_cpu_seconds": 0.673674578199998,
+        "mean_candidate_search_depth": null,
+        "mean_candidate_search_nodes": null,
+        "mean_C_search_depth": 2.065173116089613,
+        "mean_C_search_nodes": 299.0590631364562,
+        "points_by_opening": {
+          "0": 0.5,
+          "1": 0.0,
+          "2": 0.5,
+          "3": 0.5,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.5,
+          "7": 1.0,
+          "8": 0.75,
+          "9": 0.0,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.25,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.0
+        }
+      },
+      "N1500": {
+        "model_id": "G30000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 8,
+        "draws": 1,
+        "losses": 31,
+        "score_rate": 0.2125,
+        "paired_ci95": [
+          0.1125,
+          0.3125
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.325,
+        "white_score_rate": 0.1,
+        "mean_game_cpu_seconds": 9.418229465425,
+        "mean_candidate_cpu_seconds": 6.268096458525003,
+        "mean_C_cpu_seconds": 3.1477064259000036,
+        "mean_candidate_search_depth": null,
+        "mean_candidate_search_nodes": null,
+        "mean_C_search_depth": 2.532,
+        "mean_C_search_nodes": 1497.548,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.25,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 0.5,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.5,
+          "9": 0.5,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.5,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.5
+        }
+      },
+      "equal_weight_composite_score_rate": 0.24375,
+      "composite_opening_scores": {
+        "0": 0.25,
+        "1": 0.125,
+        "2": 0.25,
+        "3": 0.25,
+        "4": 0.25,
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.5,
+        "8": 0.625,
+        "9": 0.25,
+        "10": 0.25,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.375,
+        "14": 0.5,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.5,
+        "19": 0.25
+      },
+      "composite_ci95": [
+        0.1625,
+        0.325
+      ]
+    },
+    {
+      "model_id": "G35000",
+      "games": 35000,
+      "training_states": 609232,
+      "training_cpu_hours": 155.1343223814792,
+      "N300": {
+        "model_id": "G35000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 10,
+        "draws": 0,
+        "losses": 30,
+        "score_rate": 0.25,
+        "paired_ci95": [
+          0.125,
+          0.4
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.3,
+        "white_score_rate": 0.2,
+        "mean_game_cpu_seconds": 8.314809588274997,
+        "mean_candidate_cpu_seconds": 7.554645036250006,
+        "mean_C_cpu_seconds": 0.7577285575249935,
+        "mean_candidate_search_depth": 9.109756097560975,
+        "mean_candidate_search_nodes": 18707.990243902437,
+        "mean_C_search_depth": 1.5976190476190477,
+        "mean_C_search_nodes": 300.0,
+        "points_by_opening": {
+          "0": 1.0,
+          "1": 0.5,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 0.0,
+          "6": 0.5,
+          "7": 0.0,
+          "8": 1.0,
+          "9": 0.0,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.5,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "N1500": {
+        "model_id": "G35000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 5,
+        "draws": 1,
+        "losses": 34,
+        "score_rate": 0.1375,
+        "paired_ci95": [
+          0.05,
+          0.2375
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.175,
+        "white_score_rate": 0.1,
+        "mean_game_cpu_seconds": 13.920877021249993,
+        "mean_candidate_cpu_seconds": 9.525119870000008,
+        "mean_C_cpu_seconds": 4.391622922824975,
+        "mean_candidate_search_depth": 9.00207039337474,
+        "mean_candidate_search_nodes": 18123.25258799172,
+        "mean_C_search_depth": 2.5090543259557343,
+        "mean_C_search_nodes": 1497.533199195171,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.25,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.5,
+          "9": 0.0,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.5,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.19375,
+      "composite_opening_scores": {
+        "0": 0.5,
+        "1": 0.375,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.5,
+        "5": 0.0,
+        "6": 0.25,
+        "7": 0.0,
+        "8": 0.75,
+        "9": 0.0,
+        "10": 0.5,
+        "11": 0.0,
+        "12": 0.25,
+        "13": 0.25,
+        "14": 0.5,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0,
+        "19": 0.0
+      },
+      "composite_ci95": [
+        0.09375,
+        0.3
+      ]
+    },
+    {
+      "model_id": "G40000",
+      "games": 40000,
+      "training_states": 696082,
+      "training_cpu_hours": 168.93996469718869,
+      "N300": {
+        "model_id": "G40000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 10,
+        "draws": 1,
+        "losses": 29,
+        "score_rate": 0.2625,
+        "paired_ci95": [
+          0.15,
+          0.3875
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.325,
+        "white_score_rate": 0.2,
+        "mean_game_cpu_seconds": 9.921553900599998,
+        "mean_candidate_cpu_seconds": 9.010048410825018,
+        "mean_C_cpu_seconds": 0.9079502769499996,
+        "mean_candidate_search_depth": 8.799107142857142,
+        "mean_candidate_search_nodes": 18568.02901785714,
+        "mean_C_search_depth": 1.785557986870897,
+        "mean_C_search_nodes": 299.9431072210066,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.5,
+          "2": 0.0,
+          "3": 0.75,
+          "4": 0.0,
+          "5": 0.5,
+          "6": 0.5,
+          "7": 0.0,
+          "8": 0.5,
+          "9": 0.5,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.5,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.0
+        }
+      },
+      "N1500": {
+        "model_id": "G40000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 5,
+        "draws": 0,
+        "losses": 35,
+        "score_rate": 0.125,
+        "paired_ci95": [
+          0.05,
+          0.225
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.2,
+        "white_score_rate": 0.05,
+        "mean_game_cpu_seconds": 15.692505645424998,
+        "mean_candidate_cpu_seconds": 10.858874475349975,
+        "mean_C_cpu_seconds": 4.829437053924968,
+        "mean_candidate_search_depth": 8.757238307349667,
+        "mean_candidate_search_nodes": 19794.81737193764,
+        "mean_C_search_depth": 2.2758620689655173,
+        "mean_C_search_nodes": 1500.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.5,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.5,
+          "9": 0.0,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.5,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.19375,
+      "composite_opening_scores": {
+        "0": 0.0,
+        "1": 0.5,
+        "2": 0.0,
+        "3": 0.375,
+        "4": 0.25,
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.0,
+        "8": 0.5,
+        "9": 0.25,
+        "10": 0.5,
+        "11": 0.0,
+        "12": 0.25,
+        "13": 0.0,
+        "14": 0.5,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.25,
+        "19": 0.0
+      },
+      "composite_ci95": [
+        0.1125,
+        0.28125
+      ]
+    },
+    {
+      "model_id": "G45000",
+      "games": 45000,
+      "training_states": 782629,
+      "training_cpu_hours": 183.5867800411443,
+      "N300": {
+        "model_id": "G45000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 9,
+        "draws": 0,
+        "losses": 31,
+        "score_rate": 0.225,
+        "paired_ci95": [
+          0.125,
+          0.325
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.25,
+        "white_score_rate": 0.2,
+        "mean_game_cpu_seconds": 11.530321716649997,
+        "mean_candidate_cpu_seconds": 10.558186026100003,
+        "mean_C_cpu_seconds": 0.9687369659249996,
+        "mean_candidate_search_depth": 9.33630289532294,
+        "mean_candidate_search_nodes": 19819.913140311804,
+        "mean_C_search_depth": 1.6347826086956523,
+        "mean_C_search_nodes": 300.0,
+        "points_by_opening": {
+          "0": 0.5,
+          "1": 0.0,
+          "2": 0.5,
+          "3": 0.0,
+          "4": 0.5,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.5,
+          "8": 0.5,
+          "9": 0.5,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.5,
+          "14": 0.0,
+          "15": 0.5,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "N1500": {
+        "model_id": "G45000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 1,
+        "draws": 1,
+        "losses": 38,
+        "score_rate": 0.0375,
+        "paired_ci95": [
+          0.0,
+          0.1
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.075,
+        "white_score_rate": 0.0,
+        "mean_game_cpu_seconds": 18.175785871375005,
+        "mean_candidate_cpu_seconds": 12.661956038249977,
+        "mean_C_cpu_seconds": 5.5088478186250205,
+        "mean_candidate_search_depth": 9.084745762711865,
+        "mean_candidate_search_nodes": 19142.099811676082,
+        "mean_C_search_depth": 2.5245901639344264,
+        "mean_C_search_nodes": 1497.766848816029,
+        "points_by_opening": {
+          "0": 0.5,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.25,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.13125,
+      "composite_opening_scores": {
+        "0": 0.5,
+        "1": 0.0,
+        "2": 0.25,
+        "3": 0.0,
+        "4": 0.25,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.25,
+        "8": 0.25,
+        "9": 0.375,
+        "10": 0.25,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.25,
+        "14": 0.0,
+        "15": 0.25,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0,
+        "19": 0.0
+      },
+      "composite_ci95": [
+        0.06859375000000015,
+        0.2
+      ]
+    },
+    {
+      "model_id": "G50000",
+      "games": 50000,
+      "training_states": 868295,
+      "training_cpu_hours": 196.07470858690883,
+      "N300": {
+        "model_id": "G50000",
+        "opponent": "C-N300",
+        "games": 40,
+        "wins": 9,
+        "draws": 1,
+        "losses": 30,
+        "score_rate": 0.2375,
+        "paired_ci95": [
+          0.125,
+          0.35
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.475,
+        "white_score_rate": 0.0,
+        "mean_game_cpu_seconds": 13.701447212274996,
+        "mean_candidate_cpu_seconds": 12.533704932249982,
+        "mean_C_cpu_seconds": 1.1637401821500095,
+        "mean_candidate_search_depth": 9.09691629955947,
+        "mean_candidate_search_nodes": 18354.574889867843,
+        "mean_C_search_depth": 1.8146551724137931,
+        "mean_C_search_nodes": 299.9439655172414,
+        "points_by_opening": {
+          "0": 0.5,
+          "1": 0.5,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.5,
+          "7": 0.25,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.5,
+          "11": 0.0,
+          "12": 0.5,
+          "13": 0.5,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.5,
+          "18": 0.5,
+          "19": 0.5
+        }
+      },
+      "N1500": {
+        "model_id": "G50000",
+        "opponent": "C-N1500",
+        "games": 40,
+        "wins": 8,
+        "draws": 0,
+        "losses": 32,
+        "score_rate": 0.2,
+        "paired_ci95": [
+          0.075,
+          0.325
+        ],
+        "paired_opening_pairs": 20,
+        "black_score_rate": 0.3,
+        "white_score_rate": 0.1,
+        "mean_game_cpu_seconds": 14.710699957400005,
+        "mean_candidate_cpu_seconds": 10.374865884574987,
+        "mean_C_cpu_seconds": 4.332434434699991,
+        "mean_candidate_search_depth": 8.900249376558603,
+        "mean_candidate_search_nodes": 19748.1072319202,
+        "mean_C_search_depth": 2.2590799031476996,
+        "mean_C_search_nodes": 1500.0,
+        "points_by_opening": {
+          "0": 0.0,
+          "1": 0.5,
+          "2": 0.5,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.5,
+          "7": 1.0,
+          "8": 0.5,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.5,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.5,
+          "19": 0.0
+        }
+      },
+      "equal_weight_composite_score_rate": 0.21875,
+      "composite_opening_scores": {
+        "0": 0.25,
+        "1": 0.5,
+        "2": 0.25,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.5,
+        "7": 0.625,
+        "8": 0.25,
+        "9": 0.0,
+        "10": 0.25,
+        "11": 0.0,
+        "12": 0.25,
+        "13": 0.5,
+        "14": 0.0,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.25,
+        "18": 0.5,
+        "19": 0.25
+      },
+      "composite_ci95": [
+        0.13125,
+        0.3125
+      ]
+    }
+  ],
+  "paired_deltas_vs_G30000": [
+    {
+      "model_id": "G5000",
+      "games": 5000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.15,
+        "paired_ci95": [
+          -0.325,
+          0.0125
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.1125,
+        "paired_ci95": [
+          -0.225,
+          0.0
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.13125,
+        "paired_ci95": [
+          -0.225,
+          -0.025
+        ]
+      }
+    },
+    {
+      "model_id": "G8000",
+      "games": 8000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.1,
+        "paired_ci95": [
+          -0.2875,
+          0.0875
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.125,
+        "paired_ci95": [
+          -0.2625,
+          0.025
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.1125,
+        "paired_ci95": [
+          -0.2,
+          -0.0125
+        ]
+      }
+    },
+    {
+      "model_id": "G10000",
+      "games": 10000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.025,
+        "paired_ci95": [
+          -0.1875,
+          0.1375
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.0625,
+        "paired_ci95": [
+          -0.225,
+          0.1
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.04375,
+        "paired_ci95": [
+          -0.1625,
+          0.06875
+        ]
+      }
+    },
+    {
+      "model_id": "G12000",
+      "games": 12000,
+      "N300": {
+        "paired_score_delta_vs_G30000": 0.0875,
+        "paired_ci95": [
+          -0.075,
+          0.2625
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.05,
+        "paired_ci95": [
+          -0.2,
+          0.125
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": 0.01875,
+        "paired_ci95": [
+          -0.1,
+          0.15
+        ]
+      }
+    },
+    {
+      "model_id": "G16000",
+      "games": 16000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.0375,
+        "paired_ci95": [
+          -0.2125,
+          0.1375
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.075,
+        "paired_ci95": [
+          -0.225,
+          0.075
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.05625,
+        "paired_ci95": [
+          -0.15625,
+          0.04375
+        ]
+      }
+    },
+    {
+      "model_id": "G20000",
+      "games": 20000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.075,
+        "paired_ci95": [
+          -0.2875,
+          0.1375
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.1125,
+        "paired_ci95": [
+          -0.2625,
+          0.0375
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.09375,
+        "paired_ci95": [
+          -0.2125,
+          0.03125
+        ]
+      }
+    },
+    {
+      "model_id": "G25000",
+      "games": 25000,
+      "N300": {
+        "paired_score_delta_vs_G30000": 0.05,
+        "paired_ci95": [
+          -0.15,
+          0.25
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.05,
+        "paired_ci95": [
+          -0.15,
+          0.05
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": 0.0,
+        "paired_ci95": [
+          -0.11875,
+          0.11875
+        ]
+      }
+    },
+    {
+      "model_id": "G30000",
+      "games": 30000,
+      "N300": {
+        "paired_score_delta_vs_G30000": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "model_id": "G35000",
+      "games": 35000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.025,
+        "paired_ci95": [
+          -0.1875,
+          0.125
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.075,
+        "paired_ci95": [
+          -0.2,
+          0.05
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.05,
+        "paired_ci95": [
+          -0.15625,
+          0.05
+        ]
+      }
+    },
+    {
+      "model_id": "G40000",
+      "games": 40000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.0125,
+        "paired_ci95": [
+          -0.175,
+          0.1375
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.0875,
+        "paired_ci95": [
+          -0.2,
+          0.025
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.05,
+        "paired_ci95": [
+          -0.14375,
+          0.0375
+        ]
+      }
+    },
+    {
+      "model_id": "G45000",
+      "games": 45000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.05,
+        "paired_ci95": [
+          -0.1875,
+          0.0875
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.175,
+        "paired_ci95": [
+          -0.2875,
+          -0.05
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.1125,
+        "paired_ci95": [
+          -0.20625,
+          -0.025
+        ]
+      }
+    },
+    {
+      "model_id": "G50000",
+      "games": 50000,
+      "N300": {
+        "paired_score_delta_vs_G30000": -0.0375,
+        "paired_ci95": [
+          -0.2125,
+          0.125
+        ]
+      },
+      "N1500": {
+        "paired_score_delta_vs_G30000": -0.0125,
+        "paired_ci95": [
+          -0.175,
+          0.15
+        ]
+      },
+      "composite": {
+        "paired_score_delta_vs_G30000": -0.025,
+        "paired_ci95": [
+          -0.11875,
+          0.075
+        ]
+      }
+    }
+  ],
+  "multiple_comparisons": "未作多重比较校正，所有差异区间均为探索性描述区间。",
+  "created_at_utc": "2026-12-13T12:02:44.639067+00:00"
+}
