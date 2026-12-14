@@ -14,6 +14,8 @@ from .v7_8_common import ROOT, atomic_json, sha_file
 
 def make_training_snapshot(artifact: str | Path, arm: str, games: int) -> Path:
     artifact = Path(artifact)
+    if not artifact.is_absolute():
+        artifact = (ROOT / artifact).resolve()
     arm_dir = artifact / "checkpoints" / arm
     state = arm_dir / "training_state.pt"
     payload = torch.load(state, map_location="cpu", weights_only=False)
@@ -25,7 +27,7 @@ def make_training_snapshot(artifact: str | Path, arm: str, games: int) -> Path:
         arm_dir / f"node_games_{games}.pt",
         artifact / "config/registration.json",
         artifact / "config/reference_training_config.json",
-        artifact / "config/preflight.json",
+        artifact / "results/preflight.json",
         artifact / "results/training_progress.json",
         artifact / "results/training" / f"{arm}.jsonl",
         artifact / "results/training" / f"{arm}_metrics.jsonl",
