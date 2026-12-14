@@ -1,0 +1,94 @@
+{
+  "code_defect_confirmed": false,
+  "findings": [
+    {
+      "evidence": "Board.current_state encodes own/opponent stones in planes 0/1, last move in plane 2, and flips the row axis; plane 3 is set from move-count parity.",
+      "item": "state_encoding",
+      "limitation": "plane 3 is correct for the registered default start_player=0; a non-default starting color would not be represented by parity alone.",
+      "status": "correct_for_registered_start_player_0",
+      "test": "test_state_encoding_current_player_and_action_index_mapping"
+    },
+    {
+      "evidence": "policy/value input is side-to-move relative; winner targets are +1 for winner-to-move and -1 for loser-to-move in upstream Game.start_self_play.",
+      "item": "current_player_and_color_view",
+      "status": "consistent",
+      "test": "test_state_encoding_current_player_and_action_index_mapping; test_terminal_detection_and_value_target_perspective"
+    },
+    {
+      "evidence": "internal action is row*width+col; board move conversion is inverse; legal policy values are indexed by those internal actions. D4 augmentation applies the inverse vertical flip around the transformed state.",
+      "item": "policy_action_index",
+      "status": "consistent",
+      "test": "test_state_encoding_current_player_and_action_index_mapping; test_rotation_reflection_augmentation_keeps_policy_on_stone_location"
+    },
+    {
+      "evidence": "upstream assigns winner_z by equality of current_players and winner; draw is 0.",
+      "item": "value_label_sign",
+      "status": "correct",
+      "test": "test_terminal_detection_and_value_target_perspective"
+    },
+    {
+      "evidence": "_playout passes -leaf_value into TreeNode.update_recursive; recursive backup alternates sign by parent edge. Terminal value is first expressed for side to move.",
+      "item": "mcts_value_backup_sign",
+      "status": "correct",
+      "test": "test_puct_backup_flips_value_to_action_maker; tests/test_alphazero_g_puct.py"
+    },
+    {
+      "evidence": "the stored state and action vector use complementary vertical flips; eight D4 transforms are generated.",
+      "item": "rotation_mirror_augmentation",
+      "status": "correct_in_tested_mapping",
+      "test": "test_rotation_reflection_augmentation_keeps_policy_on_stone_location"
+    },
+    {
+      "evidence": "Board.has_a_winner checks five directions; game_end handles a full board; sampled self-play terminal outcomes are replay checked.",
+      "item": "terminal_detection",
+      "status": "correct_for_replayed_complete_games",
+      "test": "test_terminal_detection_and_value_target_perspective; D5 1000-game replay audit"
+    },
+    {
+      "evidence": "policy_value_fn filters action priors to board.availables; the policy head itself remains a softmax over all 81 actions.",
+      "item": "illegal_action_mask",
+      "status": "legal_moves_only_in_MCTS_prior_list",
+      "test": "test_legal_action_mask_excludes_occupied_cells"
+    },
+    {
+      "evidence": "self-play retains the played child and detaches it as root; non-self-play resets the root after each move.",
+      "item": "tree_reuse",
+      "status": "correct",
+      "test": "test_tree_reuse_preserves_selected_subtree_and_resets_unknown_move"
+    },
+    {
+      "evidence": "random.sample(replay,batch_size) samples rows without replacement. Each game contributes 8 augmented rows per state and the deque capacity is 10000.",
+      "item": "replay_sampling",
+      "status": "uniform_over_augmented_state_rows_not_games",
+      "test": "test_replay_sampling_without_replacement_matches_upstream_semantics"
+    },
+    {
+      "evidence": "training stops after KL>4*target; multiplier divides by 1.5 if KL>2*target, multiplies by 1.5 if KL<target/2, bounded by 0.1 and 10.",
+      "item": "kl_adaptive_learning_rate",
+      "status": "matches_registered_rule",
+      "test": "test_policy_update_loss_and_kl_adaptation_rules"
+    },
+    {
+      "evidence": "policy cross-entropy to MCTS visit distribution plus MSE to terminal winner target; Adam weight_decay=1e-4 applies L2 regularization.",
+      "item": "policy_value_loss",
+      "status": "standard_objective",
+      "test": "test_policy_update_loss_and_kl_adaptation_rules"
+    },
+    {
+      "evidence": "network softmax is over all 81 actions and policy_value_fn filters occupied cells without renormalizing remaining legal priors; PUCT uses the raw prior values.",
+      "item": "legal_prior_renormalization",
+      "measured_effect": "D2 reports legal-policy mass; this is an implementation/search-scale concern, not a proven sole cause of weak play.",
+      "status": "confirmed_search_characteristic_and_candidate_issue",
+      "test": "D3 raw-vs-renormalized legal-prior ablation"
+    }
+  ],
+  "source_sha256": {
+    "src/research/alphazero_g/v5_training.py": "c3f4dca88c6b8a207001cd8a3e3f7e8a42270b22295b046ec5bc1410412727fe",
+    "src/research/alphazero_g/v6_9_training.py": "c305d62f592030729d02a731956793322b0e496f0a13f67791202c1afd0552f8",
+    "third_party/AlphaZero_Gomoku/game.py": "dc68fa0837531157bc3746c4bb58e0bdaf6120cc69105d037426e8b33a777be5",
+    "third_party/AlphaZero_Gomoku/mcts_alphaZero.py": "42aad1b83276205494e56677ad7a655349c7d84cb9f1c5ece9ded71f0db1f4f6",
+    "third_party/AlphaZero_Gomoku/policy_value_net_pytorch.py": "09797bb42718a48e5d5e0c9bf15ec941ab0c472f650d04ceb53c6bdefacd0c21"
+  },
+  "training_checkpoint_or_weights_modified": false,
+  "verified_behavior_concern": "the current upstream PUCT uses unnormalized legal priors after masking, which reduces total exploration prior mass as illegal-action probability grows"
+}

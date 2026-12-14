@@ -1,0 +1,76 @@
+{
+  "base_training_commit": "ee21194909002628318f7b0bb546aec63e8936d0",
+  "board_size": 9,
+  "branch": "research/alphazero-g-v7-7-e0-bottleneck-diagnosis",
+  "cpu_budget_hours": 20,
+  "d4_symmetry_dedup": true,
+  "diagnostic_search_simulations": [
+    400,
+    1600
+  ],
+  "drive_folder_id": "1jjapigUbC8OTz0A8OV_8ru_luy8A4icP",
+  "experiment_id": "WuziQ-V7.7-E0-bottleneck-diagnosis",
+  "fixed_node_commit": "7f99647e6bb789c905a07aedece282ff92dff409",
+  "g30k_c_loss_audit_minimum": 60,
+  "historical_selfplay_source_games_expected": 30000,
+  "models": [
+    {
+      "environment_states": 87999,
+      "id": "G5K",
+      "optimizer_updates": 4999,
+      "path": "research/g_v6_8/models/G5000.pt",
+      "sha256": "cc383f0667cfe02b8e8ccbaecf51eccc2c4f088d56c836a4e91e016cfae3ee97",
+      "training_games": 5000
+    },
+    {
+      "environment_states": 209807,
+      "id": "G12K",
+      "optimizer_updates": 11999,
+      "path": "research/g_v6_8/models/G12000.pt",
+      "sha256": "19a12ca8a860275cd3253e10d68cacf445965acd75dc1587ad614c2515e03bd2",
+      "training_games": 12000
+    },
+    {
+      "environment_states": 522270,
+      "id": "G30K",
+      "optimizer_updates": 29999,
+      "path": "research/g_v7_1/models/G30000.pt",
+      "sha256": "fe8bfbac45ba1dcce090c48aedcbf7b1cac457ad3c21621192ad6f2dabc2cb2c",
+      "training_games": 30000
+    },
+    {
+      "environment_states": 868295,
+      "id": "G50K",
+      "optimizer_updates": 49999,
+      "path": "research/g_v7_1/models/G50000.pt",
+      "sha256": "e6ace3ea35fe078a64ad961b1110892ebafc600e79b816cb26f86065d2abecf3",
+      "training_games": 50000
+    }
+  ],
+  "n_in_row": 5,
+  "preflight": {
+    "cgroup_cpu_max": "200000 100000",
+    "disk_free_bytes": 575930368,
+    "estimated_full_d3_cpu_hours_conservative": 1.01,
+    "estimated_full_d3_cpu_hours_mean": 0.852,
+    "estimated_total_cpu_hours_conservative": 3.0,
+    "estimated_total_cpu_hours_mean": 1.5,
+    "memory_available_kib": 9319628,
+    "puct1600_max_cpu_seconds_per_position_5_positions": 5.5862,
+    "puct1600_mean_cpu_seconds_per_position_5_positions": 4.8613,
+    "puct400_max_cpu_seconds_per_position_5_positions": 1.6412,
+    "puct400_mean_cpu_seconds_per_position_5_positions": 1.2754,
+    "visible_cpus": 3
+  },
+  "proof_policy": "exact exhaustive one-ply wins/blocks; exact verified double-threat proofs; deeper forcing lines unknown unless proved",
+  "puct_c": 5.0,
+  "puzzle_dataset_sha256": "bf07adabe3aae4138b182d72a98548d96e02585176c47610bc27d83c710c9bbc",
+  "root_noise": false,
+  "selfplay_audit_sample_games": 1000,
+  "target_tactical_positions": 500,
+  "training": false,
+  "training_search_simulations": 400,
+  "weight_changes": false,
+  "workspace_base_commit": "ca16e00fd0fa455ca72ae38cfe96d1a4eb22cfe3",
+  "registration_sha256": "d5ef0c5e565274810b4fc812cc0758ac38b0afb62ade14b744bb3416f388c464"
+}
