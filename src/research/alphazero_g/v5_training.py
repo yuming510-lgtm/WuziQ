@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import random
 import time
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 import torch
@@ -80,12 +80,22 @@ def _run_game(
     game_id: str,
     seed: int,
     opening: list[dict[str, Any]] | None = None,
-) -> tuple[dict[str, Any], np.ndarray, np.ndarray, np.ndarray]:
+    capture_distributions: bool = False,
+    tactical_audit: bool = False,
+    player_factory=None,
+) -> tuple[dict[str, Any], np.ndarray, np.ndarray, np.ndarray] | tuple[
+    dict[str, Any], np.ndarray, np.ndarray, np.ndarray, np.ndarray
+]:
     opening = list(opening or [])
     np.random.seed(int(seed) & 0xFFFFFFFF)
     board = make_board(size, n_in_row, 0)
-    player = instrumented_player(model.policy_value_fn, c_puct=5.0,
-                                 n_playout=simulations, is_selfplay=True)
+    factory = player_factory or instrumented_player
+    if capture_distributions and player_factory is None:
+        raise ValueError("distribution capture requires a V7.8 audit player factory")
+    player = (factory(model.policy_value_fn, c_puct=5.0, n_playout=simulations,
+                      is_selfplay=True, capture_distributions=True)
+              if capture_distributions else
+              factory(model.policy_value_fn, c_puct=5.0, n_playout=simulations, is_selfplay=True))
     player.reset_player()
     expected_player = 1
     for move in opening:
@@ -103,11 +113,23 @@ def _run_game(
     states: list[np.ndarray] = []
     policies: list[np.ndarray] = []
     current_players: list[int] = []
+    sampling_distributions: list[np.ndarray] = []
     moves = [{"player": str(move["player"]), "row": int(move["row"]), "col": int(move["col"]),
               "opening": True} for move in opening]
     move_metrics: list[dict[str, Any]] = []
     started_wall, started_cpu = time.perf_counter(), time.process_time()
     while True:
+        tactical_category = None
+        tactical_targets: list[int] = []
+        if tactical_audit:
+            from .v7_7_e0_diagnosis import winning_moves
+            own_wins = winning_moves(board, int(board.current_player))
+            if own_wins:
+                tactical_category, tactical_targets = "immediate_win", own_wins
+            else:
+                opposing_wins = winning_moves(board, 3 - int(board.current_player))
+                if len(opposing_wins) == 1:
+                    tactical_category, tactical_targets = "mandatory_block", opposing_wins
         action, action_probs = player.get_action(board, temp=1.0, return_prob=1)
         if int(action) not in board.availables:
             raise AssertionError("upstream MCTS returned an illegal action")
@@ -117,6 +139,19 @@ def _run_game(
         color = "B" if int(board.current_player) == 1 else "W"
         h, w = divmod(int(action), size)
         metrics = dict(player.last_search_stats)
+        if capture_distributions:
+            sampled = np.zeros(size * size, dtype=np.float32)
+            for sampled_action, probability in metrics.get("sampling_policy", []):
+                sampled[int(sampled_action)] = float(probability)
+            sampling_distributions.append(sampled)
+        metrics.pop("pre_noise_policy", None)
+        metrics.pop("sampling_policy", None)
+        metrics["training_state_index"] = len(states)
+        metrics["sampled_action"] = int(metrics.get("sampled_action", action))
+        if tactical_audit and tactical_category is not None:
+            metrics["tactical_category"] = tactical_category
+            metrics["tactical_target_actions"] = [int(x) for x in tactical_targets]
+            metrics["tactical_correct"] = int(action) in tactical_targets
         moves.append({"player": color, "row": h, "col": w, "opening": False,
                       "move_index": len(moves), **metrics})
         move_metrics.append(metrics)
@@ -152,7 +187,10 @@ def _run_game(
                 "mean_search_cpu_seconds": float(np.mean([m.get("search_cpu_seconds", 0.0) for m in move_metrics])) if move_metrics else 0.0,
                 "mean_tree_depth": float(np.mean([m.get("tree_depth", 0) for m in move_metrics])) if move_metrics else 0.0,
             }
-            return record, np.stack(states), np.stack(policies), values
+            base = (record, np.stack(states), np.stack(policies), values)
+            if capture_distributions:
+                return (*base, np.stack(sampling_distributions))
+            return base
 
 
 def _artifact_root(root: Path, artifact_dir: str | Path | None) -> Path:
@@ -165,11 +203,17 @@ def _artifact_root(root: Path, artifact_dir: str | Path | None) -> Path:
 
 def _save_game(root: Path, arm: str, record: dict[str, Any], states: np.ndarray,
                policies: np.ndarray, values: np.ndarray,
-               artifact_dir: str | Path | None = None) -> tuple[Path, Path]:
+               artifact_dir: str | Path | None = None,
+               sampling_distributions: np.ndarray | None = None) -> tuple[Path, Path]:
     base = _artifact_root(root, artifact_dir) / "raw/selfplay" / arm
     game_path = base / f"{record['game_id']}.json"
     sample_path = base / f"{record['game_id']}.npz"
-    _atomic_npz(sample_path, states=states.astype(np.float16), policies=policies.astype(np.float16), values=values.astype(np.int8))
+    arrays = {"states": states.astype(np.float16), "policies": policies.astype(np.float16),
+              "values": values.astype(np.int8)}
+    if sampling_distributions is not None:
+        arrays["sampling_policies"] = np.asarray(sampling_distributions, dtype=np.float32)
+        arrays["pre_noise_policies"] = np.asarray(policies, dtype=np.float32)
+    _atomic_npz(sample_path, **arrays)
     _atomic_json(game_path, record)
     return game_path, sample_path
 
@@ -253,8 +297,10 @@ def _policy_update(
     learning_rate: float,
     kl_target: float,
     lr_multiplier: float,
+    batch_sampler: Callable[[deque, int], list[tuple[np.ndarray, np.ndarray, float]]] | None = None,
 ) -> tuple[float, float, float]:
-    batch = random.sample(replay, int(batch_size))
+    batch = (random.sample(replay, int(batch_size)) if batch_sampler is None
+             else batch_sampler(replay, int(batch_size)))
     states = np.asarray([row[0] for row in batch], dtype=np.float32)
     probs = np.asarray([row[1] for row in batch], dtype=np.float32)
     winners = np.asarray([row[2] for row in batch], dtype=np.float32)
@@ -291,6 +337,11 @@ def train_reference_arm(
     stop_at_cpu_seconds: float | None = None,
     artifact_dir: str | Path | None = None,
     progress_experiment_id: str | None = None,
+    batch_sampler: Callable[[deque, int], list[tuple[np.ndarray, np.ndarray, float]]] | None = None,
+    game_milestones: list[int] | None = None,
+    capture_distributions: bool = False,
+    tactical_audit: bool = False,
+    player_factory=None,
 ) -> dict[str, Any]:
     """Train one independent reference model, checkpointing after each game."""
     root = Path(root)
@@ -344,6 +395,7 @@ def train_reference_arm(
     stage_path = artifact_root / "results/training" / f"{arm}_metrics.jsonl"
     stage_path.parent.mkdir(parents=True, exist_ok=True)
     seen_milestones: set[int] = set()
+    seen_game_milestones: set[int] = set()
     seen_games: set[str] = set()
     if history_path.exists():
         for line in history_path.read_text(encoding="utf-8").splitlines():
@@ -352,7 +404,27 @@ def train_reference_arm(
     if stage_path.exists():
         for line in stage_path.read_text(encoding="utf-8").splitlines():
             if line:
-                seen_milestones.add(int(json.loads(line)["milestone_states"]))
+                previous = json.loads(line)
+                if "milestone_states" in previous:
+                    seen_milestones.add(int(previous["milestone_states"]))
+                if "milestone_games" in previous:
+                    seen_game_milestones.add(int(previous["milestone_games"]))
+    for milestone in game_milestones or []:
+        milestone = int(milestone)
+        checkpoint_path = arm_dir / f"training_state_games_{milestone}.pt"
+        if milestone <= game_count and checkpoint_path.exists():
+            seen_game_milestones.add(milestone)
+        elif milestone == game_count and not checkpoint_path.exists():
+            payload = _checkpoint_payload(
+                model, arm=arm, config_hash=config_hash, game_count=game_count,
+                state_count=state_count, update_count=update_count,
+                lr_multiplier=lr_multiplier, replay=replay, base_seed=seed,
+                cumulative_cpu_seconds=cumulative_cpu_seconds,
+            )
+            _atomic_torch_save(checkpoint_path, payload)
+            seen_game_milestones.add(milestone)
+        elif milestone < game_count and not checkpoint_path.exists():
+            raise ValueError(f"missing exact full-state milestone at completed game {milestone}")
     loss = entropy = 0.0
     while state_count < int(target_states) and (
         target_games is None or game_count < int(target_games)
@@ -367,11 +439,19 @@ def train_reference_arm(
         else:
             game_seed = int(seed + game_count * 10007)
             opening = opening_provider(game_count, game_seed) if opening_provider else []
-            record, states, probs, values = _run_game(
+            game_result = _run_game(
                 size=board_size, n_in_row=n_in_row, simulations=simulations, model=model,
                 game_id=game_id, seed=game_seed, opening=opening,
+                capture_distributions=capture_distributions, tactical_audit=tactical_audit,
+                player_factory=player_factory,
             )
-            _save_game(root, arm, record, states, probs, values, artifact_dir=artifact_root)
+            if capture_distributions:
+                record, states, probs, values, sampling_distributions = game_result
+            else:
+                record, states, probs, values = game_result
+                sampling_distributions = None
+            _save_game(root, arm, record, states, probs, values, artifact_dir=artifact_root,
+                       sampling_distributions=sampling_distributions)
             play_data = [(states[i], probs[i], float(values[i])) for i in range(len(values))]
         replay.extend(augment_reference_data(play_data))
         loss = entropy = 0.0
@@ -383,16 +463,19 @@ def train_reference_arm(
                 learning_rate=float(config["training"]["learning_rate"]),
                 kl_target=float(config["training"]["kl_target"]),
                 lr_multiplier=lr_multiplier,
+                batch_sampler=batch_sampler,
             )
             update_count += 1
         game_count += 1
         state_count += int(record["training_state_count"])
         if game_id not in seen_games:
+            sampler_metrics = dict(getattr(batch_sampler, "last_metrics", {})) if batch_sampler is not None else {}
             with history_path.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps({"game_id": game_id, "loss": loss, "entropy": entropy,
                                          "policy_loss": float(getattr(model, "last_policy_loss", 0.0)),
                                          "value_loss": float(getattr(model, "last_value_loss", 0.0)),
-                                         "lr_multiplier": lr_multiplier, "update_count": update_count},
+                                         "lr_multiplier": lr_multiplier, "update_count": update_count,
+                                         "sampling": sampler_metrics},
                                         ensure_ascii=False) + "\n")
                 handle.flush()
                 os.fsync(handle.fileno())
@@ -435,6 +518,30 @@ def train_reference_arm(
                     }, ensure_ascii=False) + "\n")
                     handle.flush(); os.fsync(handle.fileno())
                 seen_milestones.add(milestone)
+        for milestone in game_milestones or []:
+            if game_count >= int(milestone) and int(milestone) not in seen_game_milestones:
+                sampler_metrics = dict(getattr(batch_sampler, "last_metrics", {})) if batch_sampler is not None else {}
+                checkpoint_path = arm_dir / f"training_state_games_{int(milestone)}.pt"
+                _atomic_torch_save(checkpoint_path, payload)
+                _atomic_torch_save(arm_dir / f"node_games_{int(milestone)}.pt", {
+                    "format_version": 1, "arm_id": arm, "board_size": board_size,
+                    "n_in_row": n_in_row, "simulations_per_move": simulations,
+                    "environment_states": state_count, "games_completed": game_count,
+                    "model_state": {k: v.detach().cpu() for k, v in model.get_policy_param().items()},
+                    "config_sha256": config_hash,
+                })
+                with stage_path.open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps({
+                        "arm_id": arm, "milestone_games": int(milestone),
+                        "actual_states": state_count, "game_count": game_count,
+                        "update_count": update_count, "loss": loss, "entropy": entropy,
+                        "lr_multiplier": lr_multiplier,
+                        "training_cpu_seconds": float(record["runner_cpu_seconds"]),
+                        "cumulative_cpu_seconds": total_cpu_seconds,
+                        "sampling": sampler_metrics,
+                    }, ensure_ascii=False) + "\n")
+                    handle.flush(); os.fsync(handle.fileno())
+                seen_game_milestones.add(int(milestone))
     for milestone in milestones:
         if state_count >= milestone and milestone not in seen_milestones:
             checkpoint_path = arm_dir / f"node_{milestone}.pt"

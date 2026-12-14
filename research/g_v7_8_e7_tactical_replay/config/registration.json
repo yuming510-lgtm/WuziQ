@@ -1,0 +1,112 @@
+{
+  "experiment_id": "WuziQ-V7.8-E7-tactical-replay",
+  "branch": "research/alphazero-g-v7-8-e7-tactical-replay",
+  "base_commit": "a89545fe2de9b4b936b71d9d2a0d7026b71699d3",
+  "training_baseline_commit": "ee21194909002628318f7b0bb546aec63e8936d0",
+  "fixed_node_standard_commit": "7f99647e6bb789c905a07aedece282ff92dff409",
+  "growth_baseline_commit": "ca16e00fd0fa455ca72ae38cfe96d1a4eb22cfe3",
+  "diagnosis_commit": "a89545fe2de9b4b936b71d9d2a0d7026b71699d3",
+  "source_training_state_sha256": "e9a44473fe788d095bb72210f9093ff60ede59dcc8e107a55708fd90917c118d",
+  "source_model_sha256": "fe8bfbac45ba1dcce090c48aedcbf7b1cac457ad3c21621192ad6f2dabc2cb2c",
+  "source_games": 30000,
+  "source_states": 522270,
+  "source_updates": 29999,
+  "source_replay_rows": 10000,
+  "board_size": 9,
+  "n_in_row": 5,
+  "simulations_per_training_move": 400,
+  "batch_size": 512,
+  "replay_capacity_augmented_rows": 10000,
+  "seed": 590502,
+  "game_seed_formula": "590502 + cumulative_game_count * 10007",
+  "arms": {
+    "S0": {
+      "sampler": "original Python random.sample uniformly over replay rows",
+      "additional_games": 1000
+    },
+    "S1": {
+      "sampler": "50% uniform rows, 30% unique D4 mandatory-block families, 20% unique D4 immediate-win families; shortage falls back to uniform rows",
+      "additional_games": 1000
+    }
+  },
+  "milestone_cumulative_games": [
+    30250,
+    30500,
+    30750,
+    31000
+  ],
+  "only_treatment_difference": "replay sample-index selection",
+  "policy_value_labels_unchanged": true,
+  "teacher_or_handcrafted_training_input": false,
+  "tactical_classification": "exact exhaustive current-player one-move wins first; only if none, exactly one opponent immediate winning cell is a mandatory block",
+  "independent_tactical_validation": {
+    "file": "config/tactical_validation_independent.jsonl",
+    "sha256": "a356723dec8698c26849a9906e7cbf59a062bb77e637e4aff2924690b606c2ea",
+    "positions": 200,
+    "immediate_wins": 100,
+    "mandatory_blocks": 100,
+    "source_games": 123,
+    "E0_source_games_excluded": 407,
+    "D4_deduplicated": true,
+    "source_kind": "held-out V7.1/V7.4/V7.6 evaluation matches only; no D4 self-play games"
+  },
+  "evaluation": {
+    "fixed_node_standard": "WuziQ-V7.5-C-fixed-node-v1",
+    "nodes": [
+      300,
+      1500
+    ],
+    "candidate_search": 400,
+    "opening_schedule_sha256": "c1ba1b5b0be1909096c04ca120e696a551b7eea69e2283513bbe0c256ce29646",
+    "pairs_per_opponent": 20,
+    "games_per_model": 80,
+    "black_white_swapped": true
+  },
+  "drive_root_folder_id": "1NaZkB5yyxWEUwMc5jR7ETXYJdM3jAsxR",
+  "drive_e7_folder_id": "1kDW9LW-3Uwfp8VN0GBOcqRv1G_ynBz1f",
+  "preflight": "results/preflight.json",
+  "created_at_utc": "2026-12-14T13:30:38Z",
+  "preflight_sha256": "81df28b9e5ac72e08089c2a90765ccf73f54760ae767784ee2e3f29f5751478d",
+  "tactical_validation_manifest_sha256": "4aae0b4f68569f356f2f9afa68dccbcd0147fab9560deb1a005a4fb57de27c24",
+  "E0_tactical_dataset_sha256": "bf07adabe3aae4138b182d72a98548d96e02585176c47610bc27d83c710c9bbc",
+  "E0_report_sha256": "86668fe1c5d22ef1537a4ef2d1a2613eb262606e9864dfeaf112e3b307338566",
+  "source_restore_check": {
+    "state_path": "/workspace/WuziQ/research/g_v6_9/checkpoints/reference400_empty/training_state_games_30000.pt",
+    "state_sha256": "e9a44473fe788d095bb72210f9093ff60ede59dcc8e107a55708fd90917c118d",
+    "model_path": "/workspace/WuziQ/research/g_v6_9/models/G30000.pt",
+    "model_sha256": "fe8bfbac45ba1dcce090c48aedcbf7b1cac457ad3c21621192ad6f2dabc2cb2c",
+    "game_count": 30000,
+    "environment_states": 522270,
+    "update_count": 29999,
+    "replay_rows": 10000,
+    "optimizer_slots": 16,
+    "cumulative_training_cpu_seconds": 503594.31278602185,
+    "checks": {
+      "games": true,
+      "states": true,
+      "updates": true,
+      "replay_rows": true,
+      "adam_present": true,
+      "rng_present": true,
+      "model_matches_node": true,
+      "reference_config": true
+    },
+    "valid": true
+  },
+  "drive_initial_snapshot": {
+    "drive_root_folder_id": "1NaZkB5yyxWEUwMc5jR7ETXYJdM3jAsxR",
+    "drive_folder_id": "1kDW9LW-3Uwfp8VN0GBOcqRv1G_ynBz1f",
+    "file_id": "10IMGBJJApRBXS9Dqpf39Wnf15g5jRjSo",
+    "file_name": "E7_initial_G30K_restore_v2.zip",
+    "url": "https://drive.google.com/file/d/10IMGBJJApRBXS9Dqpf39Wnf15g5jRjSo/view",
+    "archive_sha256": "7b67278e1ef92ac9a6d398080c5aad40ccaf6b22179fc76fb20f22e1d2463b4f",
+    "bytes": 24389733,
+    "download_sha256_match": true,
+    "metadata_sha256_match": true,
+    "empty_directory_extract": true,
+    "member_hashes_verified": true,
+    "full_training_state_loaded": true,
+    "state_sha256": "e9a44473fe788d095bb72210f9093ff60ede59dcc8e107a55708fd90917c118d",
+    "verified_at_utc": "2026-12-14T13:35:23Z"
+  }
+}

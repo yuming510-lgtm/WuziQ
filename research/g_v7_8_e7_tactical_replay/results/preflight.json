@@ -1,0 +1,88 @@
+{
+  "experiment_id": "WuziQ-V7.8-E7-E6-E9-sequential",
+  "timestamp_utc": "2026-12-14T13:22:19Z",
+  "base_commit": "a89545fe2de9b4b936b71d9d2a0d7026b71699d3",
+  "training_baseline": "ee21194909002628318f7b0bb546aec63e8936d0",
+  "g30_state_sha256": "e9a44473fe788d095bb72210f9093ff60ede59dcc8e107a55708fd90917c118d",
+  "g30_model_sha256": "fe8bfbac45ba1dcce090c48aedcbf7b1cac457ad3c21621192ad6f2dabc2cb2c",
+  "hardware": {
+    "visible_cpus": 3,
+    "cgroup_cpu_max": "200000 100000",
+    "memory_available_kib": 9319628,
+    "disk_free_bytes_at_start": 516423680,
+    "torch_threads": 1,
+    "device": "CPU"
+  },
+  "measured_selfplay_games": [
+    {
+      "simulations": 400,
+      "games": 1,
+      "moves": 12,
+      "cpu_seconds": 15.908836813999999,
+      "seconds_per_move": 1.324315183250001
+    },
+    {
+      "simulations": 800,
+      "games": 1,
+      "moves": 23,
+      "cpu_seconds": 56.380595539999995,
+      "seconds_per_move": 2.4502562130434793
+    },
+    {
+      "simulations": 1600,
+      "games": 1,
+      "moves": 12,
+      "cpu_seconds": 68.389973578,
+      "seconds_per_move": 5.698147266333334
+    }
+  ],
+  "measured_optimizer_update": {
+    "updates": 1,
+    "epochs_max": 5,
+    "batch_size": 512,
+    "cpu_seconds": 5.301140338
+  },
+  "historical_mean_training_states_per_game": 17.409,
+  "normal_cpu_hours_per_1000_games": {
+    "400": {
+      "estimated_cpu_seconds_per_game_normal": 28.356143363199248,
+      "estimated_cpu_hours_per_1000_games_normal": 7.876706489777569,
+      "optimistic_hours": 5.907529867333176,
+      "conservative_hours": 11.027389085688595
+    },
+    "800": {
+      "estimated_cpu_seconds_per_game_normal": 47.957650750873924,
+      "estimated_cpu_hours_per_1000_games_normal": 13.321569653020534,
+      "optimistic_hours": 9.9911772397654,
+      "conservative_hours": 18.650197514228747
+    },
+    "1600": {
+      "estimated_cpu_seconds_per_game_normal": 104.500186097597,
+      "estimated_cpu_hours_per_1000_games_normal": 29.02782947155472,
+      "optimistic_hours": 21.77087210366604,
+      "conservative_hours": 40.63896126017661
+    }
+  },
+  "projected_training_only_cpu_hours": {
+    "E7_S0_plus_S1": 15.753412979555138,
+    "E6_Q1": 13.321569653020534,
+    "E6_Q2": 29.02782947155472,
+    "total_if_all_four_arms": 58.10281210413039
+  },
+  "evaluation_reserve_cpu_hours": {
+    "E7_stage_and_final": 2.0,
+    "E6_stage_and_final": 1.5,
+    "E9_frozen_ablation": 2.5,
+    "audit_and_backup": 1.0
+  },
+  "total_projected_cpu_hours": {
+    "optimistic": 47.58,
+    "normal": 65.1,
+    "conservative": 89.34
+  },
+  "registered_cpu_budget_hours": 45.0,
+  "decision": "Expected full 400/800/1600 design exceeds 45 CPUh. Execute complete E7 pair, complete Q1 versus reusable S0/Q0, then E9 if budget remains; Q2 is pre-registered as budget-contingent and will not be started unless its full 1,000-game training plus required evaluations fit the remaining budget.",
+  "benchmark_standard_sha256": "1d1dafd8619315e31eb6b079ac90f1749795876e9e16b45c4b48c544da72e452",
+  "opening_schedule_sha256": "c1ba1b5b0be1909096c04ca120e696a551b7eea69e2283513bbe0c256ce29646",
+  "preflight_sha256": "3ad6b32e13027b7ac09c6a6c68ba9c2122ff8082043b9d519ceea4b854db40a3"
+}
