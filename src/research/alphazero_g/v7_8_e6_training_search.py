@@ -189,6 +189,9 @@ def snapshot(arm: str, destination: str | Path | None = None) -> dict:
     metric_path = art / "results/training" / f"{arm}_metrics.jsonl"
     files = [state_path, reg_path, art / "config/reference_training_config.json", progress_path,
              log_path, metric_path, art / "config/v7_8_e6_training_search.py"]
+    for ledger in (art / "results/training_segments.jsonl", art / "results/recovery_log.jsonl"):
+        if ledger.is_file():
+            files.append(ledger)
     start = max(START_GAMES, game_count - 250)
     raw_dir = art / "raw/selfplay" / arm
     files += [p for p in raw_dir.glob(f"{arm}-game-*.json")
