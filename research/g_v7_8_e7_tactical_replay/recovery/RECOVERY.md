@@ -8,3 +8,5 @@ PYTHONPATH=.:third_party python -m src.research.alphazero_g.v7_8_e7_tactical_rep
 ```
 
 The CLI must be invoked serially. `training_state_games_<N>.pt` files are full-state milestones, not weights-only snapshots. Raw game JSON/NPZ pairs are uniquely keyed by arm and cumulative game count; do not count an incomplete game. The G30K source checkpoint is read-only.
+
+Final S0/S1 checkpoints and the frozen game/tactical results are archived under the V7.8 E7 Google Drive folder `https://drive.google.com/drive/folders/1kDW9LW-3Uwfp8VN0GBOcqRv1G_ynBz1f`. The final result package and training-state package are both downloadable and have SHA-256 manifests recorded in `REPORT.md`; each was downloaded, restored into an empty directory, and member hashes were checked.

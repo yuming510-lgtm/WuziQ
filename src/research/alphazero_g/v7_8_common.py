@@ -57,6 +57,13 @@ def atomic_json(path: str | Path, value: Any) -> None:
 
 
 def load_frozen_model(path: str | Path, seed: int = 590502) -> ReferencePolicyValueNet:
+    # Match the frozen V7.5 evaluator's single-thread CPU execution for fair
+    # wall/CPU-cost logging across every model and recovery environment.
+    torch.set_num_threads(1)
+    try:
+        torch.set_num_interop_threads(1)
+    except RuntimeError:
+        pass
     path = Path(path)
     payload = torch.load(path, map_location="cpu", weights_only=False)
     state = payload.get("model_state", payload)

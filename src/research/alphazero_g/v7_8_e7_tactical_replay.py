@@ -271,7 +271,8 @@ def verify_arm(arm: str, expected_games: int = TARGET_GAMES) -> dict[str, Any]:
             "state_games": int(state["game_count"]), "training_states": int(state["environment_states"]),
             "raw_training_states": states_total, "recorded_move_count": moves_total,
             "optimizer_updates": int(state["update_count"]), "replay_rows": len(state["replay_buffer"]),
-            "full_training_state_sha256": sha_file(path), "model_sha256": sha_file(ARTIFACT / "checkpoints" / arm / "final.model"),
+            "full_training_state_sha256": sha_file(ARTIFACT / "checkpoints" / arm / "training_state.pt"),
+            "model_sha256": sha_file(ARTIFACT / "checkpoints" / arm / "final.model"),
             "legal_game_replay": True, "sampling_distributions_present": True}
 
 
