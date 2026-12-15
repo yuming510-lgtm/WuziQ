@@ -1,0 +1,78 @@
+{
+  "arms": {
+    "Q0": {
+      "reused_from": {
+        "config_sha256": "ed39282807bc1d6a681ffa3afdeb4452587d117b29b18d372e06cb98c079d660",
+        "games": 31000,
+        "model_sha256": "d89ba011043069de2f9448134d375c0434c9fee22012b38e2411e3bc0a04ec0b",
+        "progress_complete": true,
+        "sampler": "original Python random.sample uniformly over replay rows",
+        "seed": 590502,
+        "simulations_per_move": 400,
+        "source_arm": "S0",
+        "source_branch": "research/alphazero-g-v7-8-e7-tactical-replay",
+        "source_commit": "24d9376054b752bc5e3fc6130a7f7cda3ddccd74",
+        "states": 539410,
+        "training_state_sha256": "03092c8e295316e34dd420ec6bdab26facc87a17fb7805f7eb0f1a74f42791cf",
+        "updates": 30999
+      },
+      "simulations_per_move": 400
+    },
+    "Q1": {
+      "initial_drive_snapshot": {
+        "download_sha256_match": true,
+        "empty_directory_restore": true,
+        "id": "1ve6JGAFOMNoE51WoRBL1MXU50-T7rhjM",
+        "sha256": "53aa59462872b92800058b1cd4ef0bc54ea8016a996952c5bf42520d7e8b561e",
+        "state_sha256": "f014e8a830699a942cab5e73919826d12cb103441682b1b5290e655f4236290c",
+        "url": "https://drive.google.com/file/d/1ve6JGAFOMNoE51WoRBL1MXU50-T7rhjM/view"
+      },
+      "new_games": 1000,
+      "simulations_per_move": 800
+    },
+    "Q2": {
+      "budget_contingent": true,
+      "initial_drive_snapshot": {
+        "download_sha256_match": true,
+        "empty_directory_restore": true,
+        "id": "1jyjC9NDMykyGi_gAmHT8dPr_j8O6s0GB",
+        "sha256": "374c1e2c467ff4842cbbe5ebc0fcef8b8854660d56bcbeda9f4d72a105d96bdf",
+        "state_sha256": "d21f8d9c8c317f3071b1a26cf2810e931ba0c4c2a7b724c15d71f789454a163a",
+        "url": "https://drive.google.com/file/d/1jyjC9NDMykyGi_gAmHT8dPr_j8O6s0GB/view"
+      },
+      "new_games": 1000,
+      "simulations_per_move": 1600
+    }
+  },
+  "base_commit": "a89545fe2de9b4b936b71d9d2a0d7026b71699d3",
+  "branch": "research/alphazero-g-v7-8-e6-training-search",
+  "config_sha256": "ed39282807bc1d6a681ffa3afdeb4452587d117b29b18d372e06cb98c079d660",
+  "experiment_id": "WuziQ-V7.8-E6-training-search",
+  "fixed_parameters": {
+    "batch_size": 512,
+    "board_size": 9,
+    "c_puct": 5.0,
+    "epochs": 5,
+    "learning_rate": 0.002,
+    "n_in_row": 5,
+    "network": "original CNN 32/64/128",
+    "opening": "empty board",
+    "optimizer": "restored Adam",
+    "replay_capacity_augmented_rows": 10000,
+    "sampler": "uniform replay rows",
+    "weight_decay": 0.0001
+  },
+  "game_seed_formula": "590502 + cumulative_game_count * 10007",
+  "milestones": [
+    30250,
+    30500,
+    30750,
+    31000
+  ],
+  "recovery_folder_id": "1qc6VOyPAo0GqfKJtMMSl4eyECmmuy1ZX",
+  "seed": 590502,
+  "source_games": 30000,
+  "source_model_sha256": "fe8bfbac45ba1dcce090c48aedcbf7b1cac457ad3c21621192ad6f2dabc2cb2c",
+  "source_training_state_sha256": "e9a44473fe788d095bb72210f9093ff60ede59dcc8e107a55708fd90917c118d",
+  "training_baseline_commit": "ee21194909002628318f7b0bb546aec63e8936d0"
+}
