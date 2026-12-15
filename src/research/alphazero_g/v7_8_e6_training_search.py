@@ -11,7 +11,8 @@ import zipfile
 
 import torch
 
-from .v5_training import train_reference_arm
+from .v5_reference import ReferencePolicyValueNet
+from .v5_training import load_training_checkpoint, train_reference_arm
 from .v7_8_common import (ROOT, audited_player, atomic_json, copy_full_state_for_arm,
                           sha_file, verified_training_state)
 
@@ -108,6 +109,8 @@ def run_arm(arm: str, *, max_cpu_seconds: float = 6900.0) -> dict:
     checkpoint_path = ARTIFACT / "checkpoints" / arm / "training_state.pt"
     payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     current = int(payload["game_count"])
+    start_states, start_updates = int(payload["environment_states"]), int(payload["update_count"])
+    start_cumulative_cpu = float(payload["cumulative_cpu_seconds"])
     if current >= TARGET_GAMES:
         return verify_checkpoint(arm)
     next_milestone = next(x for x in MILESTONES if x > current)
@@ -125,13 +128,32 @@ def run_arm(arm: str, *, max_cpu_seconds: float = 6900.0) -> dict:
     result["segment_target_games"] = next_milestone
     result["segment_completed"] = int(result["game_count"]) >= next_milestone
     result["completed"] = int(result["game_count"]) >= TARGET_GAMES
-    atomic_json(ARTIFACT / "results/training_progress.json", {
+    progress = {
         "experiment_id": EXPERIMENT_ID, "active_arm": arm if not result["completed"] else None,
         "arm_game_count": int(result["game_count"]), "environment_states": int(result["environment_states"]),
         "optimizer_updates": int(result["update_count"]), "replay_rows": int(result["replay_rows"]),
+        "cumulative_cpu_seconds": float(result["cumulative_cpu_seconds"]),
         "session_cpu_seconds": result["session_cpu_seconds"], "simulations": ARM_SIMS[arm],
         "completed": bool(result["completed"]), "phase": "self_play_training",
-    })
+    }
+    atomic_json(ARTIFACT / "results/training_progress.json", progress)
+    last = _read_jsonl(ARTIFACT / "results/training" / f"{arm}.jsonl")[-1]
+    segment = {
+        "arm": arm, "simulations": ARM_SIMS[arm], "from_games": current,
+        "to_games": int(result["game_count"]), "games": int(result["game_count"]) - current,
+        "from_states": start_states, "to_states": int(result["environment_states"]),
+        "state_delta": int(result["environment_states"]) - start_states,
+        "from_updates": start_updates, "to_updates": int(result["update_count"]),
+        "cpu_seconds": float(result["cumulative_cpu_seconds"]) - start_cumulative_cpu,
+        "session_cpu_seconds": float(result["session_cpu_seconds"]),
+        "last_loss": last.get("loss"), "last_entropy": last.get("entropy"),
+        "completed_target": bool(result["segment_completed"]),
+    }
+    segment_path = ARTIFACT / "results/training_segments.jsonl"
+    segment_path.parent.mkdir(parents=True, exist_ok=True)
+    with segment_path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(segment, ensure_ascii=False, sort_keys=True) + "\n")
+        f.flush(); os.fsync(f.fileno())
     verify_checkpoint(arm)
     return result
 
@@ -206,8 +228,16 @@ def restore_snapshot(archive_path: str | Path, restore_dir: str | Path) -> dict:
     state = torch.load(restored, map_location="cpu", weights_only=False)
     if state["game_count"] != manifest["game_count"] or len(state["replay_buffer"]) != 10000:
         raise ValueError("recovered state counters/replay do not match archive manifest")
+    config = json.loads((target / "config/reference_training_config.json").read_text(encoding="utf-8"))
+    model = ReferencePolicyValueNet(9, seed=SEED)
+    restored_counters = load_training_checkpoint(
+        restored, model=model, arm=manifest["arm"], config_hash=config["config_sha256"], buffer_size=10000)
+    if (restored_counters[0] != manifest["game_count"] or restored_counters[2] != manifest["game_count"] - 1 or
+            len(restored_counters[4]) != 10000 or restored_counters[5] != SEED):
+        raise ValueError("recovered model, Adam, replay or RNG failed the training loader")
     return {"valid": True, "arm": manifest["arm"], "game_count": manifest["game_count"],
-            "sha256": sha_file(restored), "files": len(manifest["files"])}
+            "sha256": sha_file(restored), "files": len(manifest["files"]),
+            "optimizer_loaded": True, "rng_loaded": True, "replay_rows": len(restored_counters[4])}
 
 
 def main() -> None:

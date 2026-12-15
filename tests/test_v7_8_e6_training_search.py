@@ -15,7 +15,9 @@ def test_e6_plan_reuses_uniform_s0_and_changes_only_search_budget():
 
 def test_e6_initial_snapshot_roundtrip(tmp_path):
     archive = tmp_path / "q1.zip"
-    made = snapshot("Q1", archive)
+    # Q2 is not the active training arm in the sequential run, so this is a
+    # race-free point-in-time snapshot while Q1 may still be advancing.
+    made = snapshot("Q2", archive)
     restored = restore_snapshot(archive, tmp_path / "empty")
     assert made["state"]["game_count"] == 30000
     assert restored["valid"]
