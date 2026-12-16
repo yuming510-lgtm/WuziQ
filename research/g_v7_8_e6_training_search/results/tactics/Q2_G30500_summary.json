@@ -1,0 +1,447 @@
+{
+  "definition": {
+    "attack": "category=immediate_win",
+    "defense": "category=mandatory_block",
+    "exact_only": "proof_status in proved_exact or proved_forcing_win",
+    "interval": "source-game-cluster bootstrap percentile 95% CI"
+  },
+  "models": {
+    "Q2-G30500": {
+      "categories": {
+        "forced_loss_no_single_block": {
+          "error_classes": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "exactly_scored_positions": 0,
+          "mean_correct_root_visit_share": null,
+          "mean_cpu_seconds": 0.4719653232000002,
+          "mean_tree_depth": 5.08,
+          "network_correct_probability_mass": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top1": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top3": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top5": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "positions": 25,
+          "puct400_correct": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          }
+        },
+        "immediate_win": {
+          "error_classes": {
+            "A": 147,
+            "B": 47,
+            "C": 0,
+            "D": 21
+          },
+          "exactly_scored_positions": 215,
+          "mean_correct_root_visit_share": 0.8426648015387306,
+          "mean_cpu_seconds": 0.3821698289674413,
+          "mean_tree_depth": 4.1395348837209305,
+          "network_correct_probability_mass": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781029,
+            "ci95": [
+              0.5523548790668801,
+              0.6518217630040086
+            ],
+            "clusters": 215,
+            "mean": 0.6016062179444203
+          },
+          "network_top1": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781026,
+            "ci95": [
+              0.6232558139534884,
+              0.7441860465116279
+            ],
+            "clusters": 215,
+            "mean": 0.6837209302325581
+          },
+          "network_top3": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781027,
+            "ci95": [
+              0.7906976744186046,
+              0.8883720930232558
+            ],
+            "clusters": 215,
+            "mean": 0.8418604651162791
+          },
+          "network_top5": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781028,
+            "ci95": [
+              0.8465116279069768,
+              0.9302325581395349
+            ],
+            "clusters": 215,
+            "mean": 0.8883720930232558
+          },
+          "positions": 215,
+          "puct400_correct": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781030,
+            "ci95": [
+              0.8604651162790697,
+              0.9395348837209302
+            ],
+            "clusters": 215,
+            "mean": 0.9023255813953488
+          }
+        },
+        "mandatory_block": {
+          "error_classes": {
+            "A": 168,
+            "B": 27,
+            "C": 0,
+            "D": 20
+          },
+          "exactly_scored_positions": 215,
+          "mean_correct_root_visit_share": 0.714075887392901,
+          "mean_cpu_seconds": 0.630908595139534,
+          "mean_tree_depth": 10.17674418604651,
+          "network_correct_probability_mass": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781029,
+            "ci95": [
+              0.5847589632296392,
+              0.6722668173874817
+            ],
+            "clusters": 210,
+            "mean": 0.6288750135106966
+          },
+          "network_top1": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781026,
+            "ci95": [
+              0.7285714285714285,
+              0.8380952380952381
+            ],
+            "clusters": 210,
+            "mean": 0.7833333333333333
+          },
+          "network_top3": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781027,
+            "ci95": [
+              0.9071428571428571,
+              0.9714285714285714
+            ],
+            "clusters": 210,
+            "mean": 0.9404761904761905
+          },
+          "network_top5": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781028,
+            "ci95": [
+              0.9619047619047619,
+              0.9952380952380953
+            ],
+            "clusters": 210,
+            "mean": 0.9809523809523809
+          },
+          "positions": 215,
+          "puct400_correct": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781030,
+            "ci95": [
+              0.8690476190476191,
+              0.9452380952380952
+            ],
+            "clusters": 210,
+            "mean": 0.9095238095238095
+          }
+        },
+        "ordinary_or_deeper_unknown": {
+          "error_classes": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "exactly_scored_positions": 0,
+          "mean_correct_root_visit_share": null,
+          "mean_cpu_seconds": 0.5576014545617298,
+          "mean_tree_depth": 9.320987654320987,
+          "network_correct_probability_mass": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top1": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top3": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top5": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "positions": 162,
+          "puct400_correct": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          }
+        },
+        "proved_double_threat": {
+          "error_classes": {
+            "A": 11,
+            "B": 2,
+            "C": 0,
+            "D": 6
+          },
+          "exactly_scored_positions": 19,
+          "mean_correct_root_visit_share": 0.5635140482785913,
+          "mean_cpu_seconds": 0.5247296898947426,
+          "mean_tree_depth": 8.578947368421053,
+          "network_correct_probability_mass": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 780833,
+            "ci95": [
+              0.3155721354566695,
+              0.5917902409240721
+            ],
+            "clusters": 18,
+            "mean": 0.45231884606457445
+          },
+          "network_top1": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 780830,
+            "ci95": [
+              0.3888888888888889,
+              0.8333333333333334
+            ],
+            "clusters": 18,
+            "mean": 0.6111111111111112
+          },
+          "network_top3": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 780831,
+            "ci95": [
+              0.6666666666666666,
+              1.0
+            ],
+            "clusters": 18,
+            "mean": 0.8333333333333334
+          },
+          "network_top5": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 780832,
+            "ci95": [
+              0.6666666666666666,
+              1.0
+            ],
+            "clusters": 18,
+            "mean": 0.8333333333333334
+          },
+          "positions": 19,
+          "puct400_correct": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 780834,
+            "ci95": [
+              0.5,
+              0.8888888888888888
+            ],
+            "clusters": 18,
+            "mean": 0.7222222222222222
+          }
+        },
+        "unproved_continuous_threat_candidate": {
+          "error_classes": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "exactly_scored_positions": 0,
+          "mean_correct_root_visit_share": null,
+          "mean_cpu_seconds": 0.5684318331562512,
+          "mean_tree_depth": 10.015625,
+          "network_correct_probability_mass": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top1": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top3": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "network_top5": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          },
+          "positions": 64,
+          "puct400_correct": {
+            "ci95": null,
+            "clusters": 0,
+            "mean": null
+          }
+        }
+      },
+      "datasets": {
+        "E0": {
+          "error_classes": {
+            "A": 176,
+            "B": 45,
+            "C": 0,
+            "D": 28
+          },
+          "exactly_scored_positions": 249,
+          "mean_correct_root_visit_share": 0.756509748266248,
+          "mean_cpu_seconds": 0.5172576680460008,
+          "mean_tree_depth": 8.13,
+          "network_correct_probability_mass": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781314,
+            "ci95": [
+              0.5412509337029029,
+              0.6279158462396058
+            ],
+            "clusters": 232,
+            "mean": 0.5855772982880306
+          },
+          "network_top1": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781311,
+            "ci95": [
+              0.6508620689655172,
+              0.7629310344827587
+            ],
+            "clusters": 232,
+            "mean": 0.709051724137931
+          },
+          "network_top3": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781312,
+            "ci95": [
+              0.8232758620689655,
+              0.9116918103448278
+            ],
+            "clusters": 232,
+            "mean": 0.8706896551724138
+          },
+          "network_top5": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781313,
+            "ci95": [
+              0.8879310344827587,
+              0.9525862068965517
+            ],
+            "clusters": 232,
+            "mean": 0.9224137931034483
+          },
+          "positions": 500,
+          "puct400_correct": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781315,
+            "ci95": [
+              0.853448275862069,
+              0.9310344827586207
+            ],
+            "clusters": 232,
+            "mean": 0.8922413793103449
+          }
+        },
+        "independent": {
+          "error_classes": {
+            "A": 150,
+            "B": 31,
+            "C": 0,
+            "D": 19
+          },
+          "exactly_scored_positions": 200,
+          "mean_correct_root_visit_share": 0.7851754385964912,
+          "mean_cpu_seconds": 0.5383154865449984,
+          "mean_tree_depth": 7.27,
+          "network_correct_probability_mass": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781014,
+            "ci95": [
+              0.5890918076839167,
+              0.6799424336831956
+            ],
+            "clusters": 123,
+            "mean": 0.6352096425577279
+          },
+          "network_top1": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781011,
+            "ci95": [
+              0.6910569105691057,
+              0.8089430894308943
+            ],
+            "clusters": 123,
+            "mean": 0.7520325203252033
+          },
+          "network_top3": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781012,
+            "ci95": [
+              0.8699186991869918,
+              0.9512195121951219
+            ],
+            "clusters": 123,
+            "mean": 0.9105691056910569
+          },
+          "network_top5": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781013,
+            "ci95": [
+              0.9024390243902439,
+              0.967479674796748
+            ],
+            "clusters": 123,
+            "mean": 0.9390243902439024
+          },
+          "positions": 200,
+          "puct400_correct": {
+            "bootstrap_repeats": 3000,
+            "bootstrap_seed": 781015,
+            "ci95": [
+              0.8658536585365854,
+              0.9471544715447154
+            ],
+            "clusters": 123,
+            "mean": 0.9065040650406504
+          }
+        }
+      },
+      "source_sha256": "fe18b3fad0d5faebe85a74d150d7e5a102235b0429d6c1cef1451dedabd7575e"
+    }
+  },
+  "paired_comparisons": {}
+}
